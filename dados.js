@@ -308,6 +308,8 @@ const SECOES_MAPA = [
         linhas: ["Não sei se sou humano. Mas sei que quero conhecer este mundo."] },
       { ficha: "biruta", nome: "Biruta", cor: "amarelo", sub: "Mercador das Ruínas", img: "assets/img/personagens/biruta.jpg",
         linhas: ["Ex-detetive e mercador de relíquias fundido a um espírito antigo."] },
+      { ficha: "kaleu", nome: "Kaleu", cor: "vermelho", sub: "0_foco", img: "assets/img/personagens/kaleu.jpg",
+        linhas: ["De linhagem vampírica, fugiu do reino levando um orbe de sangue no olho."] },
       { ficha: "draco", nome: "Draco", cor: "azul", sub: "Dragão do mar abissal", img: "assets/img/personagens/draco.png",
         linhas: ["Cozinheiro apaixonado, detentor do tridente de Poseidon."] },
       { ficha: "gabriel", nome: "Gabriel", cor: "laranja", sub: "Anão fazendeiro (diz ele)", img: "assets/img/personagens/gabriel.png",
@@ -319,7 +321,7 @@ const SECOES_MAPA = [
       { ficha: "morth", nome: "Morth", cor: "laranja", sub: "Artífice", linhas: ["Pai de Wosm."] },
       { ficha: "fenna", nome: "Fenna", cor: "roxo", sub: "Falecida", linhas: ["Esposa de OldCat. Dá nome à runa do martelo."] }
     ],
-    vazias: 3
+    vazias: 2
   },
   {
     id: "lugares", logo: "assets/img/logo_lugares.png", titulo: "Lugares", tipo: "lugares",
@@ -581,6 +583,19 @@ const FICHAS = {
         "Alma Entrelaçada (Passiva): Garante imunidade (ou alta resistência) ao efeito de Wither e reduz o dano mágico recebido, reflexo direto da fusão com o espírito antigo.",
         "Leitura de Combate (Passiva): O olhar atento que sobrou dos tempos de detetive encontra brechas na guarda do oponente. Acertar golpes seguidos no mesmo alvo aumenta aos poucos o dano causado e a chance de acerto crítico.",
         "Sobrevivente dos Escombros (Passiva): Quando a vida cai abaixo de 30%, o instinto do espírito desperta por alguns segundos, dando resistência a impacto e aumento de dano físico para virar a luta."
+      ] }
+    ]
+  },
+  kaleu: {
+    nome: "Kaleu", sub: "0_foco", cor: "vermelho", img: "assets/img/personagens/kaleu.jpg",
+    info: [["Linhagem", "Vampírica"], ["Apelido", "0_foco"]],
+    secoes: [
+      { titulo: "História", paragrafos: [
+        "Nascido em uma família de linhagem vampírica, conhecida pelo orgulho de seus ancestrais e pela tradição de formar grandes guerreiros espadachins, Kaleu sempre foi considerado uma vergonha para sua linhagem. Desde pequeno, foi tratado como um inútil, chegando ao ponto de nunca chamarem ele pelo nome, sendo chamado apenas de \"0_foco\" como forma de humilhação.",
+        "Durante sua infância, foi submetido a um treinamento rigoroso por alguém que deveria ser seu mentor, mas que, na realidade, agia muito mais como um carcereiro. Com o passar dos anos, desenvolveu um profundo ódio por sua família, especialmente por ele.",
+        "Movido pela vontade de contrariar tudo o que sua linhagem representava, decidiu seguir justamente o caminho que mais desprezavam: a magia. Utilizando livros e os poucos conhecimentos que conseguia encontrar, começou a estudar e treinar escondido, até que acabou sendo descoberto e condenado à morte pelos próprios pais.",
+        "Sem outra alternativa, decidiu fugir do reino. Antes de partir foi visitar o maior tesouro de sua família, uma espécie de orbe/parasita de sangue que entrou em seu olho.",
+        "Sem tempo para compreender o que havia acontecido, fugiu e encontrou um velho barco, utilizando-o para escapar. Após uma viagem inesperada, acabou chegando em Nova Aurora."
       ] }
     ]
   },
