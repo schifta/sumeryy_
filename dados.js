@@ -113,9 +113,12 @@ const ARMAS = [
     evolucao: "Evolui com Escamas de Leviatã. Elas têm 10% de chance de cair quando alguém mata a Cornélia usando o tridente (não precisa dar o último golpe)."
   },
   {
-    id: "foice_ancestral", nome: "Foice Ancestral", tipo: "Foice", cor: "#5fd38a",
+    dono: "Gabriel", id: "foice_ancestral", nome: "Foice Ancestral", tipo: "Foice", cor: "#5fd38a",
     img: "assets/img/armas/foice_ancestral.png", simbolo: "☾",
-    lore: null,
+    lore: [
+      "A gigantesca foice de guerra que Gabriel herdou do pai, um grande guerreiro da linha de frente do reino anão.",
+      "O velho guerreiro a forjou na tentativa desajeitada de fazer uma ferramenta de roça para o filho. Saiu pesada demais para a lavoura e marcada por uma runa de colheita que, por ironia, só funciona na hora da briga."
+    ],
     descricao: "Maior que quem a carrega e pesada como uma árvore antiga. Ela não só corta: gira, arrasta e prende. Quando a lâmina dá a volta completa, vinhas sobem do chão, envolvem os inimigos da cabeça aos pés e brotam em espinhos venenosos. E quanto mais ferido estiver quem a empunha, mais difícil é derrubá-lo.",
     resumo: "Foice grande, maior que um jogador. Se você ficar parado por 5 segundos, o personagem a apoia ao lado do corpo.",
     habilidades: [
@@ -410,7 +413,7 @@ const FICHAS = {
     ] }]
   },
   gabriel: {
-    nome: "Gabriel", sub: "Anão fazendeiro (diz ele)", cor: "laranja", img: "assets/img/personagens/gabriel.png",
+    nome: "Gabriel", sub: "Anão fazendeiro (diz ele)", cor: "laranja", img: "assets/img/personagens/gabriel.png", arma: "foice_ancestral",
     secoes: [
       { titulo: "História", paragrafos: [
         "Filho de um grande guerreiro da linha de frente do reino anão, ele chegou a se aventurar quando jovem, mas decidiu largar as aventuras de lado para provar que conseguia viver só da terra. Passou quinze anos insistindo numa fazenda que só deu prejuízo, embora jure até hoje que a culpa foi da seca, dos impostos ou de praga, dependendo de quem pergunta.",
