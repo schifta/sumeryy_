@@ -414,6 +414,7 @@ const FICHAS = {
   },
   gabriel: {
     nome: "Gabriel", sub: "Anão fazendeiro (diz ele)", cor: "laranja", img: "assets/img/personagens/gabriel.png", arma: "foice_ancestral",
+    downloads: [["Skin CPM (Gabriel_Anao.cpmmodel)", "assets/downloads/Gabriel_Anao.cpmmodel"]],
     secoes: [
       { titulo: "História", paragrafos: [
         "Filho de um grande guerreiro da linha de frente do reino anão, ele chegou a se aventurar quando jovem, mas decidiu largar as aventuras de lado para provar que conseguia viver só da terra. Passou quinze anos insistindo numa fazenda que só deu prejuízo, embora jure até hoje que a culpa foi da seca, dos impostos ou de praga, dependendo de quem pergunta.",

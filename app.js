@@ -189,6 +189,11 @@ function abrirFicha(id) {
     if (paragrafos) html += paragrafos.map((p) => `<p>${esc(p)}</p>`).join("");
     if (s.lista) html += `<ul>${s.lista.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>`;
   }
+  if (f.downloads) {
+    html += `<h4>Downloads</h4>` + f.downloads.map(([nome, url]) =>
+      `<p><a class="botao" href="${esc(url)}" download>⬇ ${esc(nome)}</a></p>`).join("") +
+      `<p class="nota">Coloque o arquivo na pasta <code>player_models</code> da instância e escolha o modelo no menu do Customizable Player Models.</p>`;
+  }
   if (arma) html += `<p style="margin-top:20px"><button class="botao" data-abrir-arma="${esc(arma.id)}">Ver a arma: ${esc(arma.nome)}</button></p>`;
 
   document.getElementById("wiki-conteudo").innerHTML = html;
@@ -203,6 +208,18 @@ function prepararWiki() {
   wiki.querySelector(".fechar").addEventListener("click", () => wiki.close());
   // Clicar fora da caixa fecha
   wiki.addEventListener("click", (e) => { if (e.target === wiki) wiki.close(); });
+}
+
+// ------------------------------------------------------------ Skins CPM (das fichas)
+function montarSkins() {
+  const lista = document.getElementById("lista-skins");
+  for (const f of Object.values(FICHAS)) {
+    for (const [nome, url] of f.downloads || []) {
+      const item = document.createElement("li");
+      item.innerHTML = `<a href="${esc(url)}" download>${esc(f.nome)}</a><span class="versao-mod">${esc(nome)}</span>`;
+      lista.appendChild(item);
+    }
+  }
 }
 
 // ------------------------------------------------------------ Mods manuais
@@ -222,6 +239,7 @@ function montarManuais() {
 // Cada página só tem algumas partes: monta só o que existe nela.
 const existe = (id) => document.getElementById(id);
 if (existe("lista-manuais")) montarManuais();
+if (existe("lista-skins")) montarSkins();
 if (existe("mapa-nos")) montarMapa();
 if (existe("grade-armas")) montarArmas();
 if (existe("wiki")) prepararWiki();
