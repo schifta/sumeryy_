@@ -303,7 +303,7 @@ const SECOES_MAPA = [
       { ficha: "berreta", nome: "Berreta", cor: "rosa", sub: "O Sorriso Costurado", linhas: ["Morto-vivo da Horda que mata pela reação."] },
       { ficha: "schifta", nome: "Schifta", cor: "roxo", sub: "O bardo",
         linhas: ["Sua alma está vinculada à Black Lily."] },
-      { ficha: "suetam", nome: "Suetam", cor: "azul", sub: "suetam7w7", linhas: ["O homem fadado a morrer todos os dias para continuar vivendo."] },
+      { ficha: "suetam", nome: "Suetam", cor: "azul", sub: "suetam7w7", img: "assets/img/personagens/suetam.png", linhas: ["O homem fadado a morrer todos os dias para continuar vivendo."] },
       { ficha: "draco", nome: "Draco", cor: "azul", sub: "Dragão do mar abissal", img: "assets/img/personagens/draco.png",
         linhas: ["Cozinheiro apaixonado, detentor do tridente de Poseidon."] },
       { ficha: "gabriel", nome: "Gabriel", cor: "laranja", sub: "Anão fazendeiro (diz ele)", img: "assets/img/personagens/gabriel.png",
@@ -517,7 +517,7 @@ const FICHAS = {
     secoes: [{ titulo: "História", paragrafos: null, daArma: true }]
   },
   suetam: {
-    nome: "Suetam", sub: "suetam7w7", cor: "azul", arma: "arco_lua",
+    nome: "Suetam", sub: "suetam7w7", cor: "azul", arma: "arco_lua", img: "assets/img/personagens/suetam.png",
     frase: "O homem fadado a morrer todos os dias para continuar vivendo...",
     secoes: [
       { titulo: "Resumo", paragrafos: [
