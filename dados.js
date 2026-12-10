@@ -72,11 +72,15 @@ const LORE_NOVA_AURORA = {
 // ---------------------------------------------------------------------
 const ARMAS = [
   {
-    id: "black_lily", nome: "Black Lily", tipo: "Espada", cor: "#a77bff",
+    dono: "Schifta", id: "black_lily", nome: "Black Lily", tipo: "Rapieira", cor: "#a77bff",
     img: "assets/img/armas/black_lily.png", simbolo: "✦",
-    lore: null,
+    lore: [
+      "Schifta, o bardo, teve de tocar uma música alegre para os assassinos de sua família para sobreviver.",
+      "Depois de ser resgatado por uma patrulha do rei de seu reino, ficou tão triste que suas músicas viraram sofrimento. Para se vingar dos assassinos, tocou a pior e mais dolorosa música por horas, amaldiçoando todos eles.",
+      "Mas isso veio com um custo: as maldições deixaram Schifta sem felicidade e vincularam sua alma à Black Lily, uma rapieira que dá a habilidade de ultra velocidade e tem uma lâmina tão afiada que penetra armadura."
+    ],
     descricao: "Uma lâmina tão negra que parece beber a luz ao redor. Na forma negra, o lírio da guarda dorme fechado em botão. Quando a espada floresce, as pétalas se abrem, a lâmina embranquece e passa a brilhar. Pétalas flutuam em espiral em volta do fio, e cada corte deixa um rastro violeta. Quem a empunha troca a proteção da armadura pela chance de nunca ser tocado.",
-    resumo: "Espada rápida com duas formas: a preta, que parece sugar a luz, e a branca, que emite luz.",
+    resumo: "Rapieira rápida com duas formas: a preta, que parece sugar a luz, e a branca, que emite luz.",
     habilidades: [
       { nome: "Sangramento", desc: "Os golpes fazem o inimigo sangrar: 10% do dano da arma por segundo, durante 3 segundos." },
       { nome: "Habilidade ativa", desc: "Por 10 segundos você perde os efeitos da armadura (ela continua no corpo), mas ganha 90% de chance de esquiva e uma aura de invisibilidade. A cada golpe a velocidade de ataque sobe, até +1,5. Recarga de 60 s." },
@@ -297,6 +301,8 @@ const SECOES_MAPA = [
       { ficha: "luminus", nome: "Luminus", cor: "azul", sub: "Caçador de relíquias", linhas: ["Perdeu as memórias e acordou num barco a caminho de Aurora."] },
       { ficha: "slime_san", nome: "Slime San", cor: "verde", sub: "F. Arcano", linhas: ["Antigo Rei do Conhecimento, hoje metade slime, metade ghoul."] },
       { ficha: "berreta", nome: "Berreta", cor: "rosa", sub: "O Sorriso Costurado", linhas: ["Morto-vivo da Horda que mata pela reação."] },
+      { ficha: "schifta", nome: "Schifta", cor: "roxo", sub: "O bardo",
+        linhas: ["Sua alma está vinculada à Black Lily."] },
       { ficha: "draco", nome: "Draco", cor: "azul", sub: "Dragão do mar abissal", img: "assets/img/personagens/draco.png",
         linhas: ["Cozinheiro apaixonado, detentor do tridente de Poseidon."] },
       { ficha: "gabriel", nome: "Gabriel", cor: "laranja", sub: "Anão fazendeiro (diz ele)", img: "assets/img/personagens/gabriel.png",
@@ -308,7 +314,7 @@ const SECOES_MAPA = [
       { ficha: "morth", nome: "Morth", cor: "laranja", sub: "Artífice", linhas: ["Pai de Wosm."] },
       { ficha: "fenna", nome: "Fenna", cor: "roxo", sub: "Falecida", linhas: ["Esposa de OldCat. Dá nome à runa do martelo."] }
     ],
-    vazias: 1
+    vazias: 0
   },
   {
     id: "lugares", logo: "assets/img/logo_lugares.png", titulo: "Lugares", tipo: "lugares",
@@ -404,6 +410,10 @@ const FICHAS = {
         "Espetáculo Macabro: com 4 cargas de veneno, todo ataque envenena e inimigos com medo sofrem muito mais. Depois, o corpo dele \"ri\" e se desfaz um pouco."
       ] }
     ]
+  },
+  schifta: {
+    nome: "Schifta", sub: "O bardo", cor: "roxo", arma: "black_lily",
+    secoes: [{ titulo: "História", paragrafos: null, daArma: true }]
   },
   draco: {
     nome: "Draco", sub: "Dragão do mar abissal", cor: "azul", img: "assets/img/personagens/draco.png",
