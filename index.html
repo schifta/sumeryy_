@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nova Aurora</title>
+  <meta name="description" content="Nova Aurora: modpack, servidor, mapa da lore e as armas da cidade.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ceu" aria-hidden="true"></div>
+
+  <header class="topo">
+    <a class="marca" href="#inicio">Nova Aurora</a>
+    <nav>
+      <a href="#baixar">Baixar</a>
+      <a href="#mapa">Mapa da lore</a>
+      <a href="#armas">Armas</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="inicio" class="heroi">
+      <p class="pre">Modpack dos Subs</p>
+      <h1>Nova Aurora</h1>
+      <p class="lead">Um local com uma concentração grande de magia antiga, onde até os mais fracos sentem que não era uma vila normal.</p>
+      <div class="acoes">
+        <a class="botao" href="#baixar">Baixar o modpack</a>
+        <a class="botao fantasma" href="#mapa">Conhecer a história</a>
+      </div>
+    </section>
+
+    <section id="baixar">
+      <h2>Baixar</h2>
+      <p class="sub">Os arquivos ficam na página de versões (Releases) do GitHub. O site mostra sempre a versão mais nova.</p>
+      <p id="versao" class="versao">Procurando a versão mais nova…</p>
+      <div class="cartoes">
+        <article class="cartao">
+          <h3>Modpack (para jogar)</h3>
+          <p>O pacote completo para instalar no seu launcher.</p>
+          <a id="dl-cliente" class="botao desativado" aria-disabled="true">Em breve</a>
+          <details>
+            <summary>Como instalar</summary>
+            <ol>
+              <li>Baixe o arquivo do modpack.</li>
+              <li>No Modrinth App, clique em <b>+</b> (criar instância) e escolha <b>Importar de arquivo</b>. Se for um <code>.zip</code>, crie uma instância NeoForge 1.21.1 e extraia o conteúdo dentro da pasta dela.</li>
+              <li>Abra o jogo pela instância nova.</li>
+            </ol>
+          </details>
+        </article>
+        <article class="cartao">
+          <h3>Servidor</h3>
+          <p>Os mods e configs para rodar o servidor, sem os mods que só funcionam no cliente.</p>
+          <a id="dl-servidor" class="botao desativado" aria-disabled="true">Em breve</a>
+          <details>
+            <summary>Como montar o servidor</summary>
+            <ol>
+              <li>Instale o servidor NeoForge para Minecraft 1.21.1.</li>
+              <li>Extraia o conteúdo do arquivo dentro da pasta do servidor (pastas <code>mods</code> e <code>config</code>).</li>
+              <li>Inicie o servidor e aceite o EULA.</li>
+            </ol>
+          </details>
+        </article>
+      </div>
+      <p class="sub pequeno"><a id="todas-versoes" href="https://github.com/schifta/sumeryy_/releases">Ver todas as versões</a></p>
+    </section>
+
+    <section id="mapa">
+      <h2>Mapa da lore</h2>
+      <p class="sub">Clique em cada parte para ler.</p>
+      <div class="mapa-area">
+        <div id="mapa-nos" class="mapa"></div>
+        <aside id="mapa-painel" class="painel" aria-live="polite">
+          <p class="dica">Escolha um ponto do mapa.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="armas">
+      <h2>Armas</h2>
+      <p class="sub">As armas do mod Schifta's Swords. Clique numa arma para abrir a mini wiki.</p>
+      <div id="grade-armas" class="grade"></div>
+    </section>
+  </main>
+
+  <dialog id="wiki" class="wiki">
+    <button class="fechar" aria-label="Fechar">×</button>
+    <div id="wiki-conteudo"></div>
+  </dialog>
+
+  <footer class="rodape">
+    <p>Nova Aurora · Modpack dos Subs</p>
+  </footer>
+
+  <script src="dados.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

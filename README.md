@@ -1,0 +1,22 @@
+# Nova Aurora
+
+Site do Modpack dos Subs: downloads do modpack e do servidor, mapa da lore de Nova Aurora e mini wiki das armas.
+
+## Como editar
+
+- **Textos, lore e armas:** tudo fica em `dados.js`. Para adicionar uma arma, copie um bloco da lista `ARMAS` e troque os valores. Imagens vão em `assets/img/`.
+- **Visual:** `style.css`.
+- **Lógica (mapa, wiki, downloads):** `app.js`.
+
+## Downloads
+
+Os botões de download leem a release mais nova do repositório (aba *Releases*):
+
+- arquivo com `server` ou `servidor` no nome → botão **Servidor**;
+- primeiro `.mrpack` ou `.zip` restante → botão **Modpack**.
+
+Basta publicar uma release nova com esses arquivos e o site se atualiza sozinho.
+
+## Ver localmente
+
+Abra um terminal na pasta e rode `python -m http.server`, depois acesse http://localhost:8000.

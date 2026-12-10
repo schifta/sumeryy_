@@ -1,0 +1,176 @@
+// Monta o site a partir de dados.js. Não precisa mexer aqui para mudar textos.
+
+const REPO = "schifta/sumeryy_";
+
+function esc(texto) {
+  return String(texto).replace(/[&<>"']/g, (c) => (
+    { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]
+  ));
+}
+
+function imagemDaArma(arma) {
+  if (arma.img) {
+    return `<img src="${esc(arma.img)}" alt="${esc(arma.nome)}" class="${arma.pixel ? "pixel" : ""}" loading="lazy">`;
+  }
+  return `<span class="simbolo" aria-hidden="true">${esc(arma.simbolo || "✦")}</span>`;
+}
+
+// ------------------------------------------------------------ Downloads
+// Procura a release mais nova do repositório e liga os botões aos arquivos.
+// Arquivo com "server" ou "servidor" no nome vai para o botão do servidor;
+// o primeiro .mrpack ou .zip que sobrar vai para o botão do modpack.
+async function carregarDownloads() {
+  const aviso = document.getElementById("versao");
+  try {
+    const resp = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`);
+    if (!resp.ok) throw new Error("sem release");
+    const release = await resp.json();
+    aviso.textContent = `Versão mais nova: ${release.name || release.tag_name}`;
+
+    const arquivos = release.assets || [];
+    const ehServidor = (a) => /server|servidor/i.test(a.name);
+    const servidor = arquivos.find(ehServidor);
+    const cliente = arquivos.find((a) => !ehServidor(a) && /\.(mrpack|zip)$/i.test(a.name));
+
+    ligarBotao("dl-cliente", cliente);
+    ligarBotao("dl-servidor", servidor);
+  } catch (e) {
+    aviso.textContent = "Os arquivos ainda não foram publicados. Volte em breve!";
+  }
+}
+
+function ligarBotao(id, arquivo) {
+  if (!arquivo) return;
+  const botao = document.getElementById(id);
+  const mb = (arquivo.size / 1024 / 1024).toFixed(0);
+  botao.href = arquivo.browser_download_url;
+  botao.textContent = `Baixar (${mb} MB)`;
+  botao.classList.remove("desativado");
+  botao.removeAttribute("aria-disabled");
+}
+
+// ------------------------------------------------------------ Mapa mental
+function montarMapa() {
+  const area = document.getElementById("mapa-nos");
+  const porId = Object.fromEntries(LORE_NOVA_AURORA.nos.map((n) => [n.id, n]));
+
+  // Linhas primeiro, para ficarem atrás dos nós
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("aria-hidden", "true");
+  for (const [de, para] of LORE_NOVA_AURORA.ligacoes) {
+    const a = porId[de], b = porId[para];
+    const linha = document.createElementNS(ns, "line");
+    linha.setAttribute("x1", a.x + "%"); linha.setAttribute("y1", a.y + "%");
+    linha.setAttribute("x2", b.x + "%"); linha.setAttribute("y2", b.y + "%");
+    linha.dataset.de = de; linha.dataset.para = para;
+    svg.appendChild(linha);
+  }
+  area.appendChild(svg);
+
+  for (const no of LORE_NOVA_AURORA.nos) {
+    const botao = document.createElement("button");
+    botao.className = `no ${no.tipo}`;
+    botao.style.left = no.x + "%";
+    botao.style.top = Math.min(no.y, 94) + "%";
+    botao.dataset.id = no.id;
+    botao.innerHTML = esc(no.titulo) + (no.subtitulo ? `<small>${esc(no.subtitulo)}</small>` : "");
+    botao.addEventListener("click", () => mostrarNo(no));
+    area.appendChild(botao);
+  }
+
+  mostrarNo(porId.nova_aurora);
+}
+
+function mostrarNo(no) {
+  document.querySelectorAll(".no").forEach((b) => b.classList.toggle("ativo", b.dataset.id === no.id));
+  document.querySelectorAll(".mapa line").forEach((l) =>
+    l.classList.toggle("ativa", l.dataset.de === no.id || l.dataset.para === no.id));
+
+  const tipos = { centro: "Lugar", lugar: "Lugar", personagem: "Personagem", grupo: "Grupo", armas: "Armas" };
+  let html = `<p class="tipo">${tipos[no.tipo] || ""}</p><h3>${esc(no.titulo)}</h3><p>${esc(no.texto)}</p>`;
+
+  if (no.arma) {
+    const arma = ARMAS.find((a) => a.id === no.arma);
+    html += `<p><a href="#armas" class="ligacao" data-arma="${esc(arma.id)}">Arma: ${esc(arma.nome)} →</a></p>`;
+  }
+  if (no.link) html += `<p><a href="${esc(no.link)}">${esc(no.linkTexto)} →</a></p>`;
+
+  const painel = document.getElementById("mapa-painel");
+  painel.innerHTML = html;
+  const link = painel.querySelector("[data-arma]");
+  if (link) link.addEventListener("click", (e) => { e.preventDefault(); abrirWiki(link.dataset.arma); });
+}
+
+// ------------------------------------------------------------ Armas
+function montarArmas() {
+  const grade = document.getElementById("grade-armas");
+  for (const arma of ARMAS) {
+    const cartao = document.createElement("button");
+    cartao.className = "arma";
+    cartao.style.setProperty("--cor", arma.cor);
+    cartao.innerHTML = `
+      <div class="imagem">${imagemDaArma(arma)}</div>
+      <h3>${esc(arma.nome)}</h3>
+      <p class="tipo">${esc(arma.tipo)}</p>`;
+    cartao.addEventListener("click", () => abrirWiki(arma.id));
+    grade.appendChild(cartao);
+  }
+}
+
+function abrirWiki(id) {
+  const arma = ARMAS.find((a) => a.id === id);
+  if (!arma) return;
+  const wiki = document.getElementById("wiki");
+  wiki.style.setProperty("--cor", arma.cor);
+
+  const dono = arma.dono && LORE_NOVA_AURORA.nos.find((n) => n.id === arma.dono);
+
+  let html = `
+    <div class="wiki-topo">
+      <div class="imagem">${imagemDaArma(arma)}</div>
+      <div>
+        <p class="tipo">${esc(arma.tipo)}${dono ? " · de " + esc(dono.titulo) : ""}</p>
+        <h2>${esc(arma.nome)}</h2>
+        <p>${esc(arma.resumo)}</p>
+      </div>
+    </div>`;
+
+  html += `<h4>História</h4>`;
+  html += arma.lore
+    ? arma.lore.map((p) => `<p>${esc(p)}</p>`).join("")
+    : `<p class="vazio">História ainda não escrita.</p>`;
+
+  if (arma.partes) {
+    html += `<h4>Partes</h4><table>` +
+      arma.partes.map(([n, d]) => `<tr><th>${esc(n)}</th><td>${esc(d)}</td></tr>`).join("") +
+      `</table>`;
+  }
+
+  html += `<h4>Habilidades</h4>` + arma.habilidades.map((h) =>
+    `<div class="habilidade"><b>${esc(h.nome)}</b><span>${esc(h.desc)}</span></div>`).join("");
+
+  if (arma.numeros.length) {
+    html += `<h4>Números</h4><table><tr><th></th><th class="num">Nível 1</th><th class="num">Nível 5</th></tr>` +
+      arma.numeros.map(([n, a, b]) => `<tr><td>${esc(n)}</td><td class="num">${esc(a)}</td><td class="num">${esc(b)}</td></tr>`).join("") +
+      `</table><p class="nota">Valores da configuração do mod. Podem mudar com o balanceamento.</p>`;
+  }
+
+  html += `<h4>Evolução</h4><p>${esc(arma.evolucao)}</p>`;
+
+  document.getElementById("wiki-conteudo").innerHTML = html;
+  wiki.showModal();
+  wiki.scrollTop = 0;
+}
+
+function prepararWiki() {
+  const wiki = document.getElementById("wiki");
+  wiki.querySelector(".fechar").addEventListener("click", () => wiki.close());
+  // Clicar fora da caixa fecha
+  wiki.addEventListener("click", (e) => { if (e.target === wiki) wiki.close(); });
+}
+
+montarMapa();
+montarArmas();
+prepararWiki();
+carregarDownloads();
