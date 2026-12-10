@@ -296,6 +296,8 @@ const SECOES_MAPA = [
       { ficha: "berreta", nome: "Berreta", cor: "rosa", sub: "O Sorriso Costurado", linhas: ["Morto-vivo da Horda que mata pela reação."] },
       { ficha: "draco", nome: "Draco", cor: "azul", sub: "Dragão do mar abissal", img: "assets/img/personagens/draco.png",
         linhas: ["Cozinheiro apaixonado, detentor do tridente de Poseidon."] },
+      { ficha: "gabriel", nome: "Gabriel", cor: "laranja", sub: "Anão fazendeiro (diz ele)", img: "assets/img/personagens/gabriel.png",
+        linhas: ["Filho de um guerreiro anão. Carrega a foice de guerra do pai."] },
       { ficha: "wosm", nome: "Wosm", cor: "amarelo", sub: "Monge", img: "assets/img/cores_do_monge.png", pixel: true,
         linhas: ["Monge da Ca'ahp-Oei'rah, 28 anos."] },
       { ficha: "oldcat", nome: "OldCat", cor: "laranja", sub: "Ferreiro arcano", img: "assets/img/martelo_oldcat.png",
@@ -303,7 +305,7 @@ const SECOES_MAPA = [
       { ficha: "morth", nome: "Morth", cor: "laranja", sub: "Artífice", linhas: ["Pai de Wosm."] },
       { ficha: "fenna", nome: "Fenna", cor: "roxo", sub: "Falecida", linhas: ["Esposa de OldCat. Dá nome à runa do martelo."] }
     ],
-    vazias: 2
+    vazias: 1
   },
   {
     id: "lugares", logo: "assets/img/logo_lugares.png", titulo: "Lugares", tipo: "lugares",
@@ -406,6 +408,19 @@ const FICHAS = {
     secoes: [{ titulo: "História", paragrafos: [
       "\"Sou um dragão do mar abissal que vive nos fundos do mar. Um certo dia apareceu um humano na minha vila: um vendedor de comida da superfície. Desde então fiquei apaixonado por cozinhar, testei muitas receitas e decidi explorar a superfície para aprender mais sobre os humanos e a comida. Fui principalmente para uma vila chamada Nova Aurora.\""
     ] }]
+  },
+  gabriel: {
+    nome: "Gabriel", sub: "Anão fazendeiro (diz ele)", cor: "laranja", img: "assets/img/personagens/gabriel.png",
+    secoes: [
+      { titulo: "História", paragrafos: [
+        "Filho de um grande guerreiro da linha de frente do reino anão, ele chegou a se aventurar quando jovem, mas decidiu largar as aventuras de lado para provar que conseguia viver só da terra. Passou quinze anos insistindo numa fazenda que só deu prejuízo, embora jure até hoje que a culpa foi da seca, dos impostos ou de praga, dependendo de quem pergunta.",
+        "Orgulhoso demais para voltar pra casa e ouvir que anão não presta pra enxada, tirou do baú a gigantesca foice de guerra que herdou do pai e partiu em busca de um recomeço. Ainda não sabe direito como foi parar naquele barco até Nova Aurora.",
+        "Depois de tanto tempo parado, está completamente enferrujado, mas não larga a pose nem a teimosia de se dizer fazendeiro."
+      ] },
+      { titulo: "Arma: a foice de guerra do pai", paragrafos: [
+        "Forjada pelo velho guerreiro na tentativa desajeitada de fazer uma ferramenta de roça para o filho. Pesada demais para a lavoura e marcada por uma runa de colheita que, por ironia, só funciona na hora da briga."
+      ] }
+    ]
   },
   wosm: {
     nome: "Wosm", sub: "Monge da Ca'ahp-Oei'rah", cor: "amarelo", arma: "cores_do_monge",
