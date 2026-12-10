@@ -181,6 +181,10 @@ code { background: #221d40; padding: 1px 6px; border-radius: 6px; }
 .wiki .descricao { font-style: italic; color: var(--texto); border-left: 3px solid var(--cor); padding: 2px 0 2px 14px; margin: 4px 0 8px; }
 .wiki ul { padding-left: 20px; margin: 0 0 10px; }
 .wiki li { margin-bottom: 6px; }
+.wiki .livro { background: #120f24; border: 1px solid var(--borda); border-radius: 10px; padding: 12px 18px; }
+.wiki .livro summary { cursor: pointer; color: var(--cor); font-weight: 600; }
+.wiki .livro h5 { margin: 22px 0 8px; font-size: 1rem; color: var(--cor); text-transform: uppercase; letter-spacing: .12em; }
+.wiki .livro p { font-family: Georgia, "Times New Roman", serif; line-height: 1.7; }
 .wiki .vazio { color: var(--texto-2); font-style: italic; }
 .habilidade { border-left: 3px solid var(--cor); padding: 4px 0 4px 12px; margin-bottom: 12px; }
 .habilidade b { display: block; }
