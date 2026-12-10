@@ -9,10 +9,13 @@ function esc(texto) {
 }
 
 function imagemDaArma(arma) {
+  const simbolo = `<span class="simbolo" aria-hidden="true">${esc(arma.simbolo || "✦")}</span>`;
   if (arma.img) {
-    return `<img src="${esc(arma.img)}" alt="${esc(arma.nome)}" class="${arma.pixel ? "pixel" : ""}" loading="lazy">`;
+    // Se a imagem não carregar, mostra o símbolo da arma no lugar
+    return `<img src="${esc(arma.img)}" alt="${esc(arma.nome)}" class="${arma.pixel ? "pixel" : ""}" loading="lazy"
+      onerror="this.outerHTML=this.dataset.reserva" data-reserva="${esc(simbolo)}">`;
   }
-  return `<span class="simbolo" aria-hidden="true">${esc(arma.simbolo || "✦")}</span>`;
+  return simbolo;
 }
 
 // ------------------------------------------------------------ Downloads
@@ -124,17 +127,18 @@ function abrirWiki(id) {
   const wiki = document.getElementById("wiki");
   wiki.style.setProperty("--cor", arma.cor);
 
-  const dono = arma.dono && LORE_NOVA_AURORA.nos.find((n) => n.id === arma.dono);
 
   let html = `
     <div class="wiki-topo">
       <div class="imagem">${imagemDaArma(arma)}</div>
       <div>
-        <p class="tipo">${esc(arma.tipo)}${dono ? " · de " + esc(dono.titulo) : ""}</p>
+        <p class="tipo">${esc(arma.tipo)}${arma.dono ? " · de " + esc(arma.dono) : ""}</p>
         <h2>${esc(arma.nome)}</h2>
         <p>${esc(arma.resumo)}</p>
       </div>
     </div>`;
+
+  if (arma.descricao) html += `<p class="descricao">${esc(arma.descricao)}</p>`;
 
   html += `<h4>História</h4>`;
   html += arma.lore
@@ -159,7 +163,35 @@ function abrirWiki(id) {
   html += `<h4>Evolução</h4><p>${esc(arma.evolucao)}</p>`;
 
   document.getElementById("wiki-conteudo").innerHTML = html;
-  wiki.showModal();
+  if (!wiki.open) wiki.showModal();
+  wiki.scrollTop = 0;
+}
+
+// Ficha de personagem (mapa grande): usa a mesma janela da wiki
+function abrirFicha(id) {
+  const f = FICHAS[id];
+  if (!f) return;
+  const corF = (typeof CORES !== "undefined" && CORES[f.cor]) || f.cor;
+  const arma = f.arma && ARMAS.find((a) => a.id === f.arma);
+  const wiki = document.getElementById("wiki");
+  wiki.style.setProperty("--cor", corF);
+
+  let html = `<div class="wiki-topo"><div class="imagem"><span class="simbolo" style="--cor:${esc(corF)}">${esc(f.nome[0])}</span></div>
+    <div><p class="tipo">Personagem</p><h2>${esc(f.nome)}</h2><p>${esc(f.sub || "")}</p></div></div>`;
+  if (f.frase) html += `<p class="descricao">“${esc(f.frase)}”</p>`;
+  if (f.info) html += `<table>${f.info.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</table>`;
+  for (const s of f.secoes) {
+    html += `<h4>${esc(s.titulo)}</h4>`;
+    const paragrafos = s.daArma && arma ? arma.lore : s.paragrafos;
+    if (paragrafos) html += paragrafos.map((p) => `<p>${esc(p)}</p>`).join("");
+    if (s.lista) html += `<ul>${s.lista.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>`;
+  }
+  if (arma) html += `<p style="margin-top:20px"><button class="botao" data-abrir-arma="${esc(arma.id)}">Ver a arma: ${esc(arma.nome)}</button></p>`;
+
+  document.getElementById("wiki-conteudo").innerHTML = html;
+  const botao = wiki.querySelector("[data-abrir-arma]");
+  if (botao) botao.addEventListener("click", () => abrirWiki(botao.dataset.abrirArma));
+  if (!wiki.open) wiki.showModal();
   wiki.scrollTop = 0;
 }
 

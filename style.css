@@ -178,6 +178,9 @@ code { background: #221d40; padding: 1px 6px; border-radius: 6px; }
 .wiki h2 { font-size: 1.8rem; }
 .wiki h4 { margin: 24px 0 8px; color: var(--cor); text-transform: uppercase; letter-spacing: .1em; font-size: .85rem; }
 .wiki p { margin: 0 0 10px; }
+.wiki .descricao { font-style: italic; color: var(--texto); border-left: 3px solid var(--cor); padding: 2px 0 2px 14px; margin: 4px 0 8px; }
+.wiki ul { padding-left: 20px; margin: 0 0 10px; }
+.wiki li { margin-bottom: 6px; }
 .wiki .vazio { color: var(--texto-2); font-style: italic; }
 .habilidade { border-left: 3px solid var(--cor); padding: 4px 0 4px 12px; margin-bottom: 12px; }
 .habilidade b { display: block; }
