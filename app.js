@@ -184,8 +184,10 @@ function montarManuais() {
   }
 }
 
-montarManuais();
-montarMapa();
-montarArmas();
-prepararWiki();
-carregarDownloads();
+// Cada página só tem algumas partes: monta só o que existe nela.
+const existe = (id) => document.getElementById(id);
+if (existe("lista-manuais")) montarManuais();
+if (existe("mapa-nos")) montarMapa();
+if (existe("grade-armas")) montarArmas();
+if (existe("wiki")) prepararWiki();
+if (existe("versao")) carregarDownloads();

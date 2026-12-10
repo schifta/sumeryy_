@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mapa de Nova Aurora</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="mapa.css">
+</head>
+<body class="pagina-mapa">
+  <header class="topo">
+    <a class="marca" href="index.html">Nova Aurora</a>
+    <nav>
+      <a href="index.html#baixar">Baixar</a>
+      <a href="index.html#armas">Armas</a>
+      <a href="mapa.html" aria-current="page">Mapa grande</a>
+    </nav>
+  </header>
+
+  <div id="quadro" class="quadro" tabindex="0" aria-label="Mapa mental de Nova Aurora. Arraste para mover e use a roda do mouse para dar zoom.">
+    <div id="mundo" class="mundo">
+      <svg id="linhas" class="linhas" aria-hidden="true"></svg>
+    </div>
+  </div>
+
+  <div class="legenda" id="legenda"></div>
+
+  <div class="controles">
+    <button id="zoom-mais" aria-label="Aproximar">+</button>
+    <button id="zoom-menos" aria-label="Afastar">−</button>
+    <button id="zoom-ajustar" aria-label="Ver tudo">⤢</button>
+  </div>
+
+  <p class="ajuda">Arraste para mover · zoom com a roda ou com dois dedos</p>
+
+  <dialog id="wiki" class="wiki">
+    <button class="fechar" aria-label="Fechar">×</button>
+    <div id="wiki-conteudo"></div>
+  </dialog>
+
+  <script src="dados.js"></script>
+  <script src="app.js"></script>
+  <script src="mapa.js"></script>
+</body>
+</html>

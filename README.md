@@ -5,6 +5,7 @@ Site do Modpack dos Subs: downloads do modpack e do servidor, mapa da lore de No
 ## Como editar
 
 - **Textos, lore e armas:** tudo fica em `dados.js`. Para adicionar uma arma, copie um bloco da lista `ARMAS` e troque os valores. Imagens vão em `assets/img/`.
+- **Mapa grande:** página `mapa.html` (cartões em `MAPA_GRANDE` no `dados.js`, posições em pixels). Estilo em `mapa.css`, lógica em `mapa.js`.
 - **Visual:** `style.css`.
 - **Lógica (mapa, wiki, downloads):** `app.js`.
 
