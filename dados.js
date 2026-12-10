@@ -310,6 +310,8 @@ const SECOES_MAPA = [
         linhas: ["Ex-detetive e mercador de relíquias fundido a um espírito antigo."] },
       { ficha: "kaleu", nome: "Kaleu", cor: "vermelho", sub: "0_foco", img: "assets/img/personagens/kaleu.jpg",
         linhas: ["De linhagem vampírica, fugiu do reino levando um orbe de sangue no olho."] },
+      { ficha: "aurel_veyr", nome: "Aurel Veyr", cor: "roxo", sub: "O Cavalheiro do Último Limiar",
+        linhas: ["Feiticeiro ligado ao Arcano XIII que atravessou um ritual para este mundo."] },
       { ficha: "draco", nome: "Draco", cor: "azul", sub: "Dragão do mar abissal", img: "assets/img/personagens/draco.png",
         linhas: ["Cozinheiro apaixonado, detentor do tridente de Poseidon."] },
       { ficha: "gabriel", nome: "Gabriel", cor: "laranja", sub: "Anão fazendeiro (diz ele)", img: "assets/img/personagens/gabriel.png",
@@ -321,7 +323,7 @@ const SECOES_MAPA = [
       { ficha: "morth", nome: "Morth", cor: "laranja", sub: "Artífice", linhas: ["Pai de Wosm."] },
       { ficha: "fenna", nome: "Fenna", cor: "roxo", sub: "Falecida", linhas: ["Esposa de OldCat. Dá nome à runa do martelo."] }
     ],
-    vazias: 2
+    vazias: 1
   },
   {
     id: "lugares", logo: "assets/img/logo_lugares.png", titulo: "Lugares", tipo: "lugares",
@@ -344,6 +346,123 @@ const SECOES_MAPA = [
 //  info: [rótulo, valor]. secoes: { titulo, paragrafos | lista }.
 //  arma: id da lista ARMAS, se a arma estiver no mod.
 // ---------------------------------------------------------------------
+// Registros de Aurel Veyr (texto completo enviado pelo jogador)
+const CAPITULOS_AUREL = [
+  {
+    titulo: "I — O Mundo de Onde Veio",
+    paragrafos: [
+      "Aurel nasceu em um mundo antigo, de cidades cercadas por muralhas, ruas estreitas iluminadas por lampiões, igrejas de pedra, universidades tradicionais e famílias que preservavam seus nomes havia gerações. Era um lugar de aparência gótica, no qual a magia era conhecida por estudiosos e círculos restritos, mas continuava cercada de dúvidas, medo e interpretações conflitantes.",
+      "Nesse mundo, existiam ocultistas que dedicavam a vida ao estudo da alma, dos fenômenos espirituais, dos rituais e dos símbolos. Entre os estudiosos, havia quem acreditasse que os vinte e dois Arcanos Maiores não eram apenas cartas ou instrumentos de adivinhação, mas representações de princípios capazes de se manifestar na realidade.",
+      "Essa interpretação nunca foi aceita por todos. Para alguns, era filosofia; para outros, superstição. Aurel cresceu ouvindo essas discussões e aprendeu cedo que, no estudo do oculto, uma resposta quase sempre abria outras perguntas."
+    ]
+  },
+  {
+    titulo: "II — A Família Veyr",
+    paragrafos: [
+      "A família Veyr não era uma das mais poderosas de sua região, tampouco possuía grande influência política. Era, porém, respeitada por sua dedicação à preservação de documentos, manuscritos, livros raros e objetos antigos. Durante gerações, seus membros trabalharam como arquivistas, restauradores e estudiosos.",
+      "Aurel cresceu em uma mansão antiga, cercado por estantes, documentos e histórias de pessoas que já haviam desaparecido havia muito tempo. Recebeu uma educação rigorosa: estudou idiomas, história, filosofia, literatura, música, etiqueta e esgrima. Aprendeu a falar com cuidado, observar antes de agir e manter a compostura mesmo em situações desconfortáveis.",
+      "Sua mãe tinha interesse particular por símbolos e tradições antigas. Foi ela quem lhe apresentou o Tarot, não como uma brincadeira ou simples método de previsão, mas como um conjunto de imagens carregadas de significados. Entre todas as cartas, havia uma que ela guardava com cuidado especial: a décima terceira.",
+      "Aurel nunca compreendeu completamente por que aquela carta era tão importante para ela. Ainda assim, lembrava-se de sua imagem: o cavaleiro, o cavalo branco, a rosa e o sol ao fundo."
+    ]
+  },
+  {
+    titulo: "III — A Perda",
+    paragrafos: [
+      "Durante a juventude de Aurel, uma doença desconhecida atingiu sua família. Os médicos tentaram encontrar uma causa, buscaram tratamentos e consultaram especialistas, mas nada parecia deter o avanço da enfermidade. Primeiro, seu pai morreu. Pouco tempo depois, sua mãe também não resistiu.",
+      "Antes de morrer, ela entregou a Aurel uma pequena caixa de madeira. Dentro estava a carta XIII, cuidadosamente preservada. Não deixou uma explicação definitiva, apenas pediu que ele não a descartasse e que, um dia, tentasse compreender o que aquela imagem significava.",
+      "A perda não transformou Aurel em alguém cruel, nem fez com que passasse a desprezar a vida. O efeito foi outro: ele começou a questionar o que significa terminar, o que permanece depois que alguém parte e se existe alguma diferença entre aceitar a morte e simplesmente não compreendê-la.",
+      "A partir daquele momento, o Arcano XIII deixou de ser apenas uma lembrança de sua mãe. Tornou-se uma pergunta que Aurel carregaria por muitos anos."
+    ]
+  },
+  {
+    titulo: "IV — O Círculo da Última Vigília",
+    paragrafos: [
+      "A busca por respostas levou Aurel a manuscritos incomuns, relatos de aparições e registros de rituais antigos. Foi assim que encontrou referências ao Círculo da Última Vigília, uma sociedade discreta formada por estudiosos de fenômenos espirituais e tradições ocultas.",
+      "O Círculo não era uma ordem de heróis, nem uma instituição que oferecia respostas prontas. Seus integrantes discordavam entre si, escondiam informações e tratavam certos conhecimentos com extrema cautela. Aurel passou a frequentar seus encontros e encontrou ali um mentor chamado Elias, um estudioso experiente que se interessava especialmente pelos limites entre o mundo material e o espiritual.",
+      "Elias percebeu o interesse de Aurel pela carta XIII e lhe apresentou uma interpretação diferente daquela que ele conhecia. Os Arcanos, explicou, poderiam ser entendidos como princípios de existência. A décima terceira carta não representava somente a morte física: falava também de encerramento, transformação e passagem entre estados.",
+      "\"Não confunda compreender um princípio com possuir autoridade sobre ele. Há uma diferença entre conhecer o significado de uma porta e ser capaz de atravessá-la.\"",
+      "Aurel guardou essa frase. Ela se tornou uma espécie de advertência que o acompanharia durante seus estudos."
+    ]
+  },
+  {
+    titulo: "V — A Primeira Manifestação",
+    paragrafos: [
+      "Anos depois, durante uma investigação em uma propriedade abandonada, Aurel encontrou sinais de uma presença espiritual presa ao local. Não parecia agir por vontade própria. Repetia os mesmos movimentos, como se estivesse presa a um instante que já havia terminado.",
+      "Aurel não sabia se estava diante de uma alma, de um resíduo espiritual ou de algum fenômeno que ainda não compreendia. Seguindo os poucos ensinamentos que havia recebido, colocou a carta XIII no chão e permaneceu em silêncio.",
+      "Uma pequena flor branca surgiu próxima à carta. A presença pareceu perder a força, e os movimentos repetitivos cessaram. Não houve explosão, combate ou demonstração grandiosa de poder. Apenas silêncio.",
+      "Aurel não interpretou aquilo como se tivesse destruído a presença. A impressão que ficou foi a de que algo incompleto finalmente havia encontrado um encerramento. Pela primeira vez, ele sentiu que a carta talvez não fosse apenas um símbolo.",
+      "Ainda assim, não sabia explicar o que havia acontecido. E, fiel aos ensinamentos de Elias, não confundiu uma experiência com domínio sobre o fenômeno."
+    ]
+  },
+  {
+    titulo: "VI — O Significado do Arcano XIII",
+    paragrafos: [
+      "Com o tempo, Aurel desenvolveu sua própria interpretação da carta. Não a via como um símbolo de crueldade ou destruição, mas como uma representação de mudanças inevitáveis.",
+      "Encerramento: reconhecer quando algo chegou ao fim. Um ciclo, uma maldição, uma manifestação ou uma situação que já não pode continuar da mesma forma.",
+      "Transição: compreender a passagem entre estados. O fim de uma condição pode significar o início de outra; uma presença pode deixar de permanecer presa ao mundo material.",
+      "Renovação: aceitar que o encerramento também pode abrir espaço para algo novo. Nem tudo precisa ser restaurado ou trazido de volta.",
+      "A imagem tradicional da carta também passou a ter importância para ele. O cavaleiro esquelético representava a inevitabilidade; o cavalo branco, a continuidade da passagem; a armadura negra, aquilo que não pode ser evitado; a rosa branca, a transformação; o rei caído, a igualdade diante da mortalidade; o sacerdote, a aceitação; e o sol nascente, a possibilidade de continuidade depois do fim.",
+      "\"Não cabe a mim decidir quanto tempo uma chama deve permanecer acesa. Mas, se ela estiver prestes a se apagar, talvez eu possa impedir que sua última luz seja desperdiçada.\""
+    ]
+  },
+  {
+    titulo: "VII — Estudos e Disciplina",
+    paragrafos: [
+      "Aurel passou a estudar cemitérios antigos, tradições funerárias, relatos de desaparecimentos e registros de manifestações sobrenaturais. Frequentava bibliotecas e arquivos, comparava versões de um mesmo acontecimento e mantinha anotações sobre tudo o que não conseguia explicar.",
+      "Elias insistia que o estudo do oculto exigia paciência. Um ritual mal compreendido podia ser mais perigoso do que uma criatura desconhecida. Aurel aprendeu a preparar materiais, registrar observações e reconhecer quando não possuía conhecimento suficiente para continuar.",
+      "Ao mesmo tempo, manteve o treinamento de esgrima iniciado na infância. Não acreditava que o conhecimento sobrenatural o protegeria de todo perigo. Uma lâmina, a distância correta e a capacidade de perceber o movimento de um adversário ainda poderiam ser decisivas."
+    ]
+  },
+  {
+    titulo: "VIII — A Vigília",
+    paragrafos: [
+      "Em uma das investigações ligadas ao Círculo, Aurel encontrou uma rapieira que havia pertencido a um integrante desconhecido. A arma possuía uma lâmina fina e prateada, com uma guarda ornamentada, mas não apresentava encantamentos ou propriedades sobrenaturais aparentes.",
+      "Aurel passou a utilizá-la e a chamou de A Vigília. Para ele, o nome não significava que a arma fosse capaz de vencer a morte ou proteger seu portador de qualquer ameaça. Era uma lembrança de que alguém precisava permanecer atento, especialmente quando todos os outros sinais indicavam que algo estava prestes a terminar.",
+      "Em combate, Aurel prefere precisão, distância e leitura dos movimentos. Utiliza estocadas e ações calculadas, evitando confrontos baseados apenas em força bruta. A rapieira é uma ferramenta de defesa e disciplina, não uma garantia de vitória."
+    ]
+  },
+  {
+    titulo: "IX — A Última Travessia",
+    paragrafos: [
+      "Durante seus estudos, Aurel encontrou referências a um manuscrito antigo que descrevia um procedimento chamado A Última Travessia. Segundo o texto, o ritual poderia estabelecer contato com uma região desconhecida da existência quando a fronteira entre o mundo material e o espiritual se encontrasse fragilizada.",
+      "Elias considerou o manuscrito incompleto e perigoso. Alertou Aurel de que os registros não explicavam com clareza o que existia do outro lado, nem garantiam que alguém pudesse retornar. Aurel compreendia o risco, mas a possibilidade de encontrar respostas sobre a natureza das passagens se tornou difícil de ignorar.",
+      "O ritual exigia uma rosa branca, cinzas de uma cerimônia funerária, água recolhida sob a luz da lua cheia, uma vela negra e a carta XIII. Aurel preparou os materiais em uma câmara subterrânea, seguindo as instruções do manuscrito com o máximo de cuidado que conseguiu.",
+      "Quando o ritual começou, as chamas das velas se inclinaram na mesma direção. A rosa perdeu lentamente a cor, enquanto as cinzas começaram a flutuar. A carta XIII virou-se sozinha. Por um instante, a ilustração pareceu diferente: onde antes havia um sol ao fundo, Aurel enxergou algo semelhante a uma porta escura.",
+      "Então ouviu uma voz, baixa e distante: \"Todo fim é uma passagem.\"",
+      "O chão desapareceu sob seus pés. Aurel sentiu que atravessava um vazio no qual imagens surgiam e desapareciam: um campo de flores brancas, um cavalo sem cavaleiro, uma cidade desconhecida e um sol entre torres que não reconhecia. Em seguida, viu novamente a carta XIII. Tudo ficou em silêncio."
+    ]
+  },
+  {
+    titulo: "X — O Despertar",
+    paragrafos: [
+      "Aurel despertou sobre um terreno úmido, sob um céu que não reconhecia. A vegetação, o relevo e as montanhas ao redor eram diferentes de tudo que conhecia. Por alguns instantes, permaneceu imóvel, tentando compreender se ainda estava dentro do ritual ou se havia realmente atravessado para outro lugar.",
+      "Sua rapieira, sua bolsa e a carta XIII estavam com ele. Isso era, ao menos, alguma certeza. Mas havia algo estranho: o ambiente parecia responder de maneira diferente àquilo que ele conhecia como sobrenatural. As leis que estudara talvez não se aplicassem ali, ou talvez precisassem ser compreendidas novamente.",
+      "Ao longe, avistou sinais de uma civilização. Guardou a carta, verificou seus pertences e começou a caminhar em direção ao horizonte. Não sabia onde estava, por que havia sido trazido até aquele mundo ou se existia alguma maneira de voltar.",
+      "\"Compreendo... Parece que minha investigação tomou um rumo inesperado.\""
+    ]
+  },
+  {
+    titulo: "XI — Personalidade",
+    paragrafos: [
+      "Aurel é reservado, mas não é incapaz de conversar. Costuma observar antes de falar e prefere escolher as palavras com cuidado. Sua educação é genuína, embora possa parecer distante para quem não o conhece. Tem interesse por pessoas inteligentes, histórias incomuns e conhecimentos que desafiem suas convicções.",
+      "É disciplinado e prudente, mas sua curiosidade pode levá-lo a situações perigosas. Não é emocionalmente vazio: pode criar amizades, sentir compaixão, amar e sofrer. Apenas não costuma demonstrar tudo o que sente de imediato. Também não trata funerais, sofrimento ou morte como espetáculo.",
+      "Entre seus hábitos estão ler livros antigos, estudar história, tomar chá, cuidar da aparência, observar monumentos e cemitérios e registrar descobertas em seu grimório. Em momentos de reflexão, costuma olhar a carta XIII que herdou da mãe.",
+      "\"Não confunda minha tranquilidade com ausência de julgamento.\"",
+      "\"Existem portas que não devem ser abertas. E existem portas que já deveriam ter sido fechadas.\"",
+      "\"Não tenho interesse em tirar sua vida. Mas aconselho que não desperdice a sua.\"",
+      "\"Não temo o fim. Temo apenas chegar até ele sem jamais ter compreendido o que significava viver.\""
+    ]
+  },
+  {
+    titulo: "XII — Objetivos no Novo Mundo",
+    paragrafos: [
+      "Aurel não sabe se o ritual funcionou como deveria, se foi interrompido ou se alguma força desconhecida o desviou de seu destino. Seu primeiro objetivo é compreender o mundo em que despertou: suas regiões, povos, religiões, organizações e formas de magia.",
+      "Também deseja descobrir por que foi trazido até ali e se existe alguma possibilidade de retornar. Não pretende impor suas crenças ou sua interpretação do Arcano XIII aos habitantes desse mundo. Pelo contrário, sabe que precisará aprender como as coisas funcionam antes de tirar conclusões.",
+      "Com o tempo, poderá construir relações, encontrar mestres, rivais, aliados e novos conhecimentos. Sua trajetória não está pronta. O que acontecerá com Aurel dependerá das experiências que viver e das pessoas que encontrar."
+    ]
+  }
+];
+
 // Livro do Suetam (texto completo escrito pelo jogador suetam7w7)
 const CAPITULOS_SUETAM = [
   {
@@ -597,6 +716,32 @@ const FICHAS = {
         "Sem outra alternativa, decidiu fugir do reino. Antes de partir foi visitar o maior tesouro de sua família, uma espécie de orbe/parasita de sangue que entrou em seu olho.",
         "Sem tempo para compreender o que havia acontecido, fugiu e encontrou um velho barco, utilizando-o para escapar. Após uma viagem inesperada, acabou chegando em Nova Aurora."
       ] }
+    ]
+  },
+  aurel_veyr: {
+    nome: "Aurel Veyr", sub: "O Cavalheiro do Último Limiar", cor: "roxo",
+    frase: "Toda história merece um encerramento. Nem toda história recebe um digno.",
+    info: [
+      ["Classe", "Feiticeiro"],
+      ["Afinidade", "Arcano XIII — A Morte (mundo de origem)"],
+      ["Arma", "A Vigília (rapieira de lâmina fina)"],
+      ["Foco ritualístico", "Carta XIII herdada de sua mãe"],
+      ["Personalidade", "Reservado, elegante, observador, educado, disciplinado, curioso e pragmático"]
+    ],
+    secoes: [
+      { titulo: "Pertences", lista: [
+        "A Vigília: uma rapieira comum, sem encantamento extraordinário conhecido.",
+        "Carta XIII: a carta herdada de sua mãe, guardada como lembrança e foco ritualístico.",
+        "Grimório pessoal: caderno de anotações, interpretações, registros de fenômenos e observações.",
+        "Kit ritualístico: pequenos frascos, velas, materiais de escrita e componentes simples usados em seus estudos."
+      ] },
+      { titulo: "Afinidade (referências narrativas)", lista: [
+        "Visão do Limiar: perceber resíduos espirituais ou alterações sobrenaturais próximas, sem ler pensamentos ou enxergar perfeitamente o passado.",
+        "Flor do Último Adeus: manifestação de uma pequena flor branca associada a memória, despedida ou encerramento.",
+        "Toque do Crepúsculo: ao tocar uma manifestação espiritual, sentir uma impressão vaga de sua instabilidade ou natureza, sem obter respostas completas.",
+        "Véu Pálido: resistência limitada a determinadas influências sobrenaturais, sem invulnerabilidade ou imunidade geral."
+      ] },
+      { titulo: "Dos Registros da Última Vigília", livro: CAPITULOS_AUREL }
     ]
   },
   draco: {
