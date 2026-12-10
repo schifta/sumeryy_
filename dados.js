@@ -181,7 +181,7 @@ const ARMAS = [
     evolucao: "Níveis 1 a 5."
   },
   {
-    id: "arco_lua", nome: "Arco da Lua", tipo: "Arco", cor: "#b9b4ff",
+    dono: "Suetam", id: "arco_lua", nome: "Arco da Lua", tipo: "Arco", cor: "#b9b4ff",
     img: "assets/img/arco_lua.png", simbolo: "☽",
     lore: null,
     descricao: "Fino como um raio de luar, com uma lua crescente e estrelas presas na ponta. O Arco da Lua muda com o céu: na lua cheia as flechas pesam mais, na lua nova atravessam o que estiver no caminho. A Constelação marca os inimigos como estrelas num mapa e depois apaga todas de uma vez.",
@@ -303,6 +303,7 @@ const SECOES_MAPA = [
       { ficha: "berreta", nome: "Berreta", cor: "rosa", sub: "O Sorriso Costurado", linhas: ["Morto-vivo da Horda que mata pela reação."] },
       { ficha: "schifta", nome: "Schifta", cor: "roxo", sub: "O bardo",
         linhas: ["Sua alma está vinculada à Black Lily."] },
+      { ficha: "suetam", nome: "Suetam", cor: "azul", sub: "suetam7w7", linhas: ["O homem fadado a morrer todos os dias para continuar vivendo."] },
       { ficha: "draco", nome: "Draco", cor: "azul", sub: "Dragão do mar abissal", img: "assets/img/personagens/draco.png",
         linhas: ["Cozinheiro apaixonado, detentor do tridente de Poseidon."] },
       { ficha: "gabriel", nome: "Gabriel", cor: "laranja", sub: "Anão fazendeiro (diz ele)", img: "assets/img/personagens/gabriel.png",
@@ -314,7 +315,7 @@ const SECOES_MAPA = [
       { ficha: "morth", nome: "Morth", cor: "laranja", sub: "Artífice", linhas: ["Pai de Wosm."] },
       { ficha: "fenna", nome: "Fenna", cor: "roxo", sub: "Falecida", linhas: ["Esposa de OldCat. Dá nome à runa do martelo."] }
     ],
-    vazias: 0
+    vazias: 5
   },
   {
     id: "lugares", logo: "assets/img/logo_lugares.png", titulo: "Lugares", tipo: "lugares",
@@ -337,6 +338,106 @@ const SECOES_MAPA = [
 //  info: [rótulo, valor]. secoes: { titulo, paragrafos | lista }.
 //  arma: id da lista ARMAS, se a arma estiver no mod.
 // ---------------------------------------------------------------------
+// Livro do Suetam (texto completo escrito pelo jogador suetam7w7)
+const CAPITULOS_SUETAM = [
+  {
+    "titulo": "Prólogo",
+    "paragrafos": [
+      "Se eu pudesse me descrever em uma frase seria; O homem fadado a morrer todos os dias para continuar vivendo...",
+      "Bom, se você tem o menor interesse em ler um livro velho de um escritor no mínimo problemático, você está prestes a ler uma das histórias mais melancólicas que o destino poderia criar."
+    ]
+  },
+  {
+    "titulo": "Capítulo 1",
+    "paragrafos": [
+      "Tudo começou onde tudo começa, uma pequena luz no escuro, em um lugar bem estreito, e uma sensação que parecia como se algo estivesse me empurrando para fora, como se quisesse me tirar dali.",
+      "Ao sair deste lugar eu encontrei um mundo inteiro, parecia ser um lugar colorido, um lugar gentil e com ar fresco. Mas eu estava errado...",
+      "Eu ainda não tinha vivido o suficiente para entender o que acontecia a minha volta, passei anos da primeira metade da minha vida em um lugar longe de tudo, longe do mundo, era meu pequeno lugar, mas era onde eu me sentia bem, e também onde eu nunca mais poderia voltar, pois o passado jamais poderá ser recuperado."
+    ]
+  },
+  {
+    "titulo": "Capítulo 2",
+    "paragrafos": [
+      "Embora eu não conhecesse ninguém neste pequeno lugar, ainda não estava totalmente sozinho.",
+      "Existiam por ali criaturas chamadas de vivaris, tinham a pele de cores diferentes, algumas tinham escamas, outras chifres enormes, algumas tinham caldas que podiam partir facilmente rochas enormes em duas partes, umas tinham asas articuladas e outras tinham braços extras, mas sempre que eu encontrava alguma, rapidamente elas fugiam da minha presença e se escondiam. Eu adorava sair para procurar vivaris e tentar me comunicar, mas todos fugiam de mim, o que era até divertido e me distraia um pouco do tédio.",
+      "Em uma certa noite enquanto eu colhia alguns frutos e ervas para fazer alimentos que aprendi vendo algumas imagens em livros, eu encontrei uma vivari entre os arbustos que estava presa e parecia machucada, ao perceber a minha aproximação ela entrou em profunda agitação e se debatia com força, que nada adiantava e a deixava cada vez mais enrolada nas vinhas e arranhada entre os espinhos do arbusto.",
+      "Ela não parecia disposta a aceitar ajuda de estranhos, ainda assim, eu cheguei perto e falei que a ajudaria, pedi para que ela se acalmasse, e ela cessou um pouco e olhou para mim com olhar de receio tremendamente assustada sem dizer nada, foi quando eu percebi que ela sequer podia falar.",
+      "Então eu puxei minha bolsa com broche de lua que encontrei na casinha que eu vivia, que havia um significado mas eu ainda não sabia qual, e de lá eu puxei uma tesoura e comecei a cortar cuidadosamente as vinhas, e reparava nela enquanto isso, ela parecia tão jovem, fraca e pequena quanto eu era.",
+      "Logo após cortar a última vinha que a mantinha presa naquele arbusto, ela se levantou e rapidamente saltou sobre as árvores com um salto que eu não podia acompanhar, e desapareceu entre as folhas sem se despedir ou ao menos agradecer, eu não entendia o porquê mas aceitei mesmo assim, e após esse evento eu fiquei bastante pensativo sobre aquela vivari durante os próximos dias."
+    ]
+  },
+  {
+    "titulo": "Capítulo 3",
+    "paragrafos": [
+      "Se passaram por volta de 4 dias até que algo inusitado aconteceu, ouvi um som vindo de fora da minha casa, soava como uma flauta, então eu fui até lá para ver, e ao chegar até o som, lá estava ela, a vivari que eu havia ajudado 4 noites atrás, eu fiquei surpreso por ela não ter fugido de mim assim que me viu, na verdade parecia que ela estava ali por mim.",
+      "Quando me viu ela sorriu para mim, e carregava uma cesta de frutas, que logo ergueu em minha direção, sim, ela estava me agradecendo pela ajuda. E eu fiquei muito feliz por finalmente ter feito uma amiga.",
+      "E daquele dia em diante, ela vinha até minha casa todos os dias e passávamos muito tempo juntos, corríamos pelos campos e comíamos lanchinhos que ela preparava para nós, era tudo tão simples mas ao mesmo tempo tudo tão mágico..."
+    ]
+  },
+  {
+    "titulo": "Capítulo 4",
+    "paragrafos": [
+      "Um dia, eu não recebi a visita da minha nova amiga, fiquei triste pois já tinha me acostumado com a presença dela, então eu passei o dia inteiro vendo imagens naqueles livros velhos que tinham na minha casa, e algo me chamou atenção, vi ali algumas imagens de vivaris, eu estava aprendendo a ler, e não sabia exatamente o que tinha escrito, porém as imagens diziam muita coisa, as artes eram medonhas, como se demonizavam os vivaris, eu ficava me perguntando o porquê daquilo, para mim os vivaris não pareciam tão assustadores quanto pareciam nas imagens do livro, eu decidi ignorar aquilo e fui dormir.",
+      "No dia seguinte eu também não recebi a visita dela e nem nos dias seguintes, aquilo me preocupou e me fez pensar que talvez ela não quisesse mais a minha amizade.",
+      "Uma vez eu saí para coletar alguns frutos na floresta e me deparei com luzes e sons de carruagens, ao me aproximar vi pessoas, pessoas como eu e não vivaris, tinham na frente alguns homens de armaduras segurando tochas e cavalos carregando atrás uma carruagem. Ao me verem eles acenaram para mim e me perguntaram se eu precisava de carona até a cidade, mas peraí, cidade? eu não sabia que tinha uma cidade próximo dalí, então eu aceitei a carona e fomos até essa tal cidade.",
+      "E ao chegar lá era tudo tão bonito, tão mais bonito que a minha casinha na floresta. Haviam muros de pedra, lanternas no céu, uma praça com uma fonte d'água no meio, e bastante pessoas de todos os tipos. Eu me senti tão feliz que tinha encontrado essa cidade, e caminhei por todas as partes e vi tanta coisa divertida, e tinham também outras crianças, que brincavam e corriam por todas as partes, também tinha música e uma feira cheia de comidas, infelizmente eu não podia sair pegando tudo pois eles cobravam uma coisa redonda de ouro chamado moedas, por sorte eu já tinha visto algumas daquelas coisas na minha casa e carregava na minha bolsa com broche de lua, então eu comprei algumas comidas para viagem e eram tão deliciosas, muito mais do que as frutas que eu encontrava na floresta, e alguns livros mais didáticos para aperfeiçoar minha leitura."
+    ]
+  },
+  {
+    "titulo": "Capítulo 5",
+    "paragrafos": [
+      "Aquilo tudo me encantou, mas nem tudo são flores. Enquanto voltava para casa me deparei com outra carruagem a caminho da cidade, mas logo atrás da carrugem haviam celas, celas de ferro e nelas aprisionadas algumas vivaris.",
+      "Quando eu vi aquilo meu extinto só conseguiu me dizer para reagir, e eu obedeci, rapidamente corri até as celas e gritei desesperado para que soltassem os vivaris, o que não adiantou muito, por ser apenas uma criança os guardas somente me empurraram para trás e zombaram da minha cara, simplesmente não ligaram, decidiram me ignorar e eu não podia fazer nada, fiquei no chão, frustrado e me sentindo incapaz de ajudar.",
+      "Quando chego em casa me deparo com minha amiga, ela estava no chão da sala de estar, mas ela estava diferente, chorava desesperada, quando me viu ela correu até mim e chorou no meu ombro, ela não precisou dizer nada, pois eu já tinha visto com meus próprios olhos o motivo, e sem saber o que fazer só olhei pro chão deprimido por ela e os outros vivaris."
+    ]
+  },
+  {
+    "titulo": "Capítulo 6",
+    "paragrafos": [
+      "Naquela noite minha amiga vivari adormeceu na minha casa de tanto chorar, e eu não consegui dormir com a sensação de cobrança, como se eu sentisse que devia fazer alguma coisa, e passei horas pensando no que eu poderia fazer para ajudar minha amiga e os outros vivaris. Então eu pus na minha cabeça que eu podia certamente salvar os vivaris aprisionados, então eu passei aquela madrugada me preparando para uma expedição de resgate, eu pus em minha bolsa tudo que pensei que poderia precisar, peguei uma foice de colher plantação pois era o mais próximo que eu teria de uma arma de verdade, e olhando alguns baús empoeirados na minha casa a procura de algo que pudesse cerrar aquelas barras encontrei um serrote meio enferrujado, porém ainda útil. Peguei a minha bolsa e saí antes mesmo do amanhecer.",
+      "Ao chegar ao redor da cidade, não poderia ser avistado, então eu não atravessei pelo portão da muralha, e sim escalei com uma corda pelo muro, não havia um pé de pessoa pelas ruas, mesmo assim tomei cuidado e segui pelas vielas até encontrar um caminho que pudesse me levar até o castelo.",
+      "Ao chegar na estrada que levava ao castela haviam mais alguns guardas, mas não faziam o menor esforço por assegurar a passagem de alguém até o castelo, apenas conversavam e mastigavam pedaços de cana de açucar, esperei atentamente alguma brecha na atenção ineficiente dos guardas e passei por eles sem perceberem, não foi tão difícil, e graças a minha baixa estatura consegui atravessar para dentro do castelo por onde corria a água da cidade, então me apressei para procurar as celas pelos corredores, até que achei uma escadaria que levava até o subsolo, lá embaixo ficava o calabouço do castelo.",
+      "Lá haviam dois guardas em frente um portão de ferro onde provavelmente estariam os vivaris capturados, não me viram e eu arremessei por debaixo das suas cadeiras de madeira alguns cogumelos peculiares que só podiam ser colhidas na floresta onde vivíamos, cuja funcionalidade seria expelir um pó sonífero, eram extremamente frágeis e só podiam ser carregadas dentro de potes de vidro pois o mínimo contato causava uma pequena explosão desse pó sonífero, o que ocasionou no guardas um ataque de tosse e logo adormeceram ali mesmo.",
+      "Revistando os guardas recolhi a chave que dava acesso ao portão de ferro atrás deles, e entrando lá encontrei os vivaris, completamente desanimados e sem esperança, ao me verem logo recuaram de perto das barras, a fechadura da cela era diferente do portão, então me apressei em puxar o serrote e logo comecei a cerrar as barras, porém não tinha força suficiente, então pedi para que confiassem em mim e passei o serrote para dentro da cela, um vivari de aspecto bruto logo tomou o serrote e começou a serrar as barras com mais eficiência, ao observar o lado de fora vi que um guarda estava despertando, e logo acudiu o seu parceiro, senti que o plano tinha falhado, então parti para a segunda opção e puxei minha foice, eu estava preparado para enfrentar dois guardas com o dobro da minha força, não seria fácil mas eu teria que ganhar tempo para que os vivaris pudessem escapar, e por eles eu estava disposto para dar a minha vida, quando um vivari de dentro da cela começou a berrar algo inaudível, apontou para minha bolsa e outros vivaris ao perceberem começaram a cantarolar uma melódia que por algum motivo me era familiar.",
+      "Quando os guardas se aproximaram, aquela melodia parecia interagir diretamente com o broche de lua da minha bolsa, que começou a brilhar com uma aura branca fluorescente. Minha bolsa começou a levitar como uma reação mágica ao cântico dos vivaris, e atirou um feixe de luz na direção dos guardas desacordando-os novamente, aquilo foi inesperado e ao mesmo tempo satisfatório.",
+      "Agora com os guardas devidamente inoperantes, os vivaris puderam serrar completamente as barras e escaparem da cela porém de alguma forma, aquela magia toda me deixou muito enfraquecido, que não podia sequer me manter de pé, só pude ver alguns vavaris vindo na minha direção e então apaguei."
+    ]
+  },
+  {
+    "titulo": "Capítulo 7",
+    "paragrafos": [
+      "Ao recobrar a consciência estava novamente na floresta, porém não estava na minha casa, estava em um lugar cercado de flores e paredes de madeira bruta, deitado sobre uma cama de folhas enormes, eu não me lembrava de muita coisa, até que vejo uma silhueta familiar se aproximando na minha direção, era minha amiga vivari, e ela parecia contente ao me ver despertar, segurava um jarro e me serviu um pouco de um líquido doce e transparente, eu tomei um gole e tentei me levantar, mas minhas pernas já não me obedeciam, ela fez um gesto com a mão, como quem pedisse para que eu não me esforçasse tanto.",
+      "Ao entender o recado eu cessei as tentativas inefetivas, após isso surgiram da entrada dois vivaris, um tinha o aspecto adulto e maduro, e se assemelhava um tanto com a minha amiga, a outra tinha um aspecto adulta e sensível, porém nada lembrava minha amiga a não ser seus trejeitos e comportamento.",
+      "Foi quando lembrei do que acontecera na noite passada pois aqueles eram dois dos vivaris que estavam naquela cela. Se aproximaram de mim e me ofereceram algumas frutas de tipos variados.",
+      "Minha amiga deu um pequeno pulinho e correu até a entrada como se tivesse lembrado de fazer algo, eu apenas permaneci encamado sob o olhar atento dos dois vivaris, que pareciam curiosos e encantados comigo, minha amiga voltou carregando em suas mãos uma máscara de raposa, ela estendeu a máscara na minha direção, e eu peguei como quem aceitava um presente, e agradeci muito animado, falei que achei incrível e ela sorriu com um brilho de felicidade sobre seus olhos.",
+      "Me senti muito bem cuidado por aqueles vivaris, que pareciam super agradecidos pela minha ajuda, e ali eu passei os próximos 20 dias sem poder me mover, mas me recuperando aos poucos."
+    ]
+  },
+  {
+    "titulo": "Capítulo 8",
+    "paragrafos": [
+      "Durante o meu repouso de 20 dias eu eu conheci vários dos vivaris que ali habitavam, todos foram super gentis comigo e alguns até me traziam flores e saladas, lá pelo décimo sétimo dia eu já me sentia bem melhor, e sentia que podia ficar de pé, mesmo assim, os vivaris ficavam receosos quando eu o fazia, então eu esperava um momento que pudesse ficar sozinho para poder me exercitar.",
+      "E com a chegada do vigésimo primeiro dia também chegou o inferno. ó maldito dia...",
+      "Deitado sobre a cama de folhas eu sonhava com o dia que poderia sair dali e voltar para os meus livros e meus velhos hábitos. Foi quando ouvi barulhos vindo de fora, mas não eram barulhos qualquer, então peguei minha máscara de raposa e saí para ver e me deparei com o cenário mais terrível que eu poderia ver.",
+      "Havia ali muita fumaça, chamas queimavam as paredes e o teto desabava aos poucos, cinzas fluiam pelo ar, sangue e corpos espalhados por toda parte e homens de armaduras e vivaris guerreavam entrei si.",
+      "Desesperado procurei minha amiga por toda parte, porém em todo lugar que eu ia só encontrava mais e mais corpos.",
+      "Eu falava para mim mesmo que aquilo não poderia ser verdade, estava tudo depedaçando diante dos meus olhos, então eu apenas cai de joelhos no chão diante de todos aqueles corpos fumaça e guerra, e deixei o vazio me consumir, eu simplesmente não entendia, e continuo não entendendo, por que... o porquê de essa guerra toda?",
+      "Diante daquela cena inexplicável, totalmente abalado e destruído, alguém segura minha mão, é ela, minha querida amiga, rapidamente ela me puxa e sem pensar muito eu apenas começo a correr juntamente dela, e corríamos para fora daquele lugar, atravessando por toda aquelas chamas, sangue e cinzas, então eu olhei para ela, também estava assustada, mas nela havia mais coragem do que em mim. E finalmente chegávamos na saída, até que... Ela solta a minha mão, alguém a puxou de mim, era um soldado da cidade do reino, ele a ergueu pelo pescoço, e atravessou a espada em seu ventre...",
+      "p... or quê?",
+      "...",
+      "Deus criou o mundo em sete dias...",
+      "... E em vinte e um dias...",
+      "...o meu mundo acabou.",
+      "Prostrado em seu corpo no chão, não conseguia acreditar no que tinha acontecido. A pessoa que me salvou agora estava sem vida bem na minha frente...",
+      "Tudo acontecia freneticamente ao meu redor, mas para mim, o mundo parou naquele instante.",
+      "Senti aquele momento como uma eternidade de sofrimento, e naquele dia eu também morri, morri e continuo morrendo todos os dias...",
+      "Aquele mundo colorido e gentil já não existia, e o ar tomado pelas fumaças e cinzas já não era mais fresco.",
+      "O meu pequeno lugar, agora era só um lugar qualquer, tudo perdeu o sentido, e tudo que restou do meu mundo, foi somente uma máscara, a máscara que esconde as lágrimas de uma história inteira.",
+      "FIM"
+    ]
+  }
+];
+
 const FICHAS = {
   summer: {
     nome: "Summer", sub: "A líder", cor: "amarelo",
@@ -413,8 +514,19 @@ const FICHAS = {
   },
   schifta: {
     nome: "Schifta", sub: "O bardo", cor: "roxo", arma: "black_lily",
-    downloads: [["Skin CPM (Schifta_Bardo.cpmmodel)", "assets/downloads/Schifta_Bardo.cpmmodel"]],
     secoes: [{ titulo: "História", paragrafos: null, daArma: true }]
+  },
+  suetam: {
+    nome: "Suetam", sub: "suetam7w7", cor: "azul", arma: "arco_lua",
+    frase: "O homem fadado a morrer todos os dias para continuar vivendo...",
+    secoes: [
+      { titulo: "Resumo", paragrafos: [
+        "Passou a primeira metade da vida sozinho numa casinha na floresta, longe de tudo, com uma bolsa de broche de lua cujo significado ainda não conhecia. Ali viviam os vivaris, criaturas que fugiam dele, até que ele libertou uma jovem vivari presa num arbusto de espinhos. Ela voltou dias depois para agradecer, e os dois viraram amigos.",
+        "Ao conhecer a cidade do reino, viu vivaris presos em celas de ferro. Invadiu o castelo de madrugada para libertá-los e, quando os guardas o cercaram, o cântico dos vivaris despertou o broche de lua, que derrubou os guardas com um feixe de luz. A magia o deixou fraco, e ele acordou na aldeia dos vivaris, onde a amiga lhe deu uma máscara de raposa.",
+        "No vigésimo primeiro dia, soldados do reino atacaram a aldeia. Fugindo de mãos dadas com ele, a amiga foi morta por um soldado. Naquele dia ele também morreu, e continua morrendo todos os dias. Do seu mundo restou só a máscara, que esconde as lágrimas de uma história inteira."
+      ] },
+      { titulo: "Livro 1", livro: CAPITULOS_SUETAM }
+    ]
   },
   draco: {
     nome: "Draco", sub: "Dragão do mar abissal", cor: "azul", img: "assets/img/personagens/draco.png",

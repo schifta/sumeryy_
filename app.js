@@ -188,6 +188,11 @@ function abrirFicha(id) {
     const paragrafos = s.daArma && arma ? arma.lore : s.paragrafos;
     if (paragrafos) html += paragrafos.map((p) => `<p>${esc(p)}</p>`).join("");
     if (s.lista) html += `<ul>${s.lista.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>`;
+    if (s.livro) {
+      html += `<details class="livro"><summary>Ler o livro completo</summary>` +
+        s.livro.map((c) => `<h5>${esc(c.titulo)}</h5>` + c.paragrafos.map((p) => `<p>${esc(p)}</p>`).join("")).join("") +
+        `</details>`;
+    }
   }
   if (f.downloads) {
     html += `<h4>Downloads</h4>` + f.downloads.map(([nome, url]) =>
