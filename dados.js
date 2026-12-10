@@ -306,6 +306,8 @@ const SECOES_MAPA = [
       { ficha: "suetam", nome: "Suetam", cor: "azul", sub: "suetam7w7", img: "assets/img/personagens/suetam.png", linhas: ["O homem fadado a morrer todos os dias para continuar vivendo."] },
       { ficha: "c4rn3s", nome: "C4RN3S", cor: "laranja", sub: "Constructo explorador", img: "assets/img/personagens/c4rn3s.png",
         linhas: ["Não sei se sou humano. Mas sei que quero conhecer este mundo."] },
+      { ficha: "biruta", nome: "Biruta", cor: "amarelo", sub: "Mercador das Ruínas", img: "assets/img/personagens/biruta.jpg",
+        linhas: ["Ex-detetive e mercador de relíquias fundido a um espírito antigo."] },
       { ficha: "draco", nome: "Draco", cor: "azul", sub: "Dragão do mar abissal", img: "assets/img/personagens/draco.png",
         linhas: ["Cozinheiro apaixonado, detentor do tridente de Poseidon."] },
       { ficha: "gabriel", nome: "Gabriel", cor: "laranja", sub: "Anão fazendeiro (diz ele)", img: "assets/img/personagens/gabriel.png",
@@ -317,7 +319,7 @@ const SECOES_MAPA = [
       { ficha: "morth", nome: "Morth", cor: "laranja", sub: "Artífice", linhas: ["Pai de Wosm."] },
       { ficha: "fenna", nome: "Fenna", cor: "roxo", sub: "Falecida", linhas: ["Esposa de OldCat. Dá nome à runa do martelo."] }
     ],
-    vazias: 4
+    vazias: 3
   },
   {
     id: "lugares", logo: "assets/img/logo_lugares.png", titulo: "Lugares", tipo: "lugares",
@@ -561,6 +563,25 @@ const FICHAS = {
           "\"Não sei se és realmente o meu filho. Não sei se o que fiz foi o suficiente para te trazer de volta. Mas sei que tens o mesmo brilho nos olhos quando falava do mundo. Por isso, vai. Explora. Descobre. Vive a vida que ele nunca conseguiu viver. E se algum dia encontrares algo nunca antes visto, lembra-te de mim.\""
         ]
       }
+    ]
+  },
+  biruta: {
+    nome: "Biruta", sub: "Mercador das Ruínas", cor: "amarelo", img: "assets/img/personagens/biruta.jpg",
+    info: [["Classe", "Profanado"]],
+    secoes: [
+      { titulo: "História", paragrafos: [
+        "Antes de ter penas amarelas e um bico laranja, Biruta era um ex-detetive que virou mercador de relíquias, sempre andando com seu clássico sobretudo bege, chapéu fedora e gravata amarela. Ele liderava uma equipe de exploradores durões e leais, preparados para passar meses acampados nos lugares mais isolados do mundo. O problema é que, além da coragem, Biruta e seu grupo tinham uma ganância enorme por tesouros raros e curiosidade demais para deixar qualquer mistério quieto. No meio deles estava sua parceira mais próxima, uma antiga paixão para quem ele nunca achou o momento certo de se declarar. Nas costas, carregava uma espada grande de duas mãos abençoada, feita para enfrentar criaturas das trevas.",
+        "Em uma expedição fundo nas ruínas da selva, o grupo chegou a uma câmara subterrânea tomada por raízes e musgo. Lá dentro, preso por correntes místicas, estava um espírito estranho, com traços que misturavam humano e pato. A criatura pareceu se interessar por Biruta logo de cara e revelou que só poderia ser solta se eles reunissem algumas runas espalhadas pelas armadilhas do templo. Mesmo sabendo que aquilo cheirava a perigo, a curiosidade de descobrir o que aquela entidade escondia e a ganância pelas recompensas falaram mais alto. Biruta e sua equipe foram atrás das runas, enfrentando dias de armadilhas mortais até decifrarem o enigma que abria um altar escondido atrás do prisioneiro.",
+        "Assim que encaixaram as runas no altar, o templo começou a desabar e o espírito, agora livre, mostrou sua verdadeira natureza hostil. A luta no subsolo foi brutal. Quando o grupo, já ferido e exausto, achou que tinha vencido, a entidade aproveitou o descuido, atravessou o peito de Biruta e tomou conta do seu corpo. Uma onda de energia sombria estilhaçou a luz sagrada da espada abençoada e corrompeu o metal na hora. Preso dentro da própria mente, sem conseguir mexer um dedo, Biruta teve que assistir às próprias mãos atacarem os companheiros que tentavam salvá-lo. Ele viu a mulher que amava cair diante dos seus olhos e o grupo inteiro ser massacrado pelo líder em quem mais confiava, antes de serem deixados para trás sob os escombros.",
+        "Preso à energia daquela criatura, Biruta descobriu que tinha parado de envelhecer. Depois de anos vagando pelo mundo, as duas almas foram se misturando até virarem uma só consciência, o que deu a ele a aparência atual de pato humanoide e apagou parte de suas memórias para que conseguisse suportar o peso do que aconteceu. Mudado pela fusão, ele deixou a vida de negócios e investigações de lado para seguir um instinto muito mais voltado para o combate. Ainda assim, a vontade de explorar o desconhecido nunca sumiu. Hoje, carregando o antigo título de Mercador das Ruínas como um eco do passado, Biruta chegou a Nova Aurora atraído pela magia antiga dessas terras, pronto para desbravar templos esquecidos e encarar qualquer ameaça que cruzar o seu caminho."
+      ] },
+      { titulo: "Habilidades", lista: [
+        "Investida da Ruína (Ativa): Biruta concentra a energia do espírito no corpo e avança rápido como um vulto sombrio na direção do alvo. O primeiro golpe logo depois do avanço causa dano crítico pesado, ignora parte da armadura e da resistência mágica do inimigo e solta uma onda de choque roxa que empurra quem estiver por perto para trás.",
+        "Faro de Detetive (Passiva): Aumenta a sorte (Luck) ao abrir baús de estruturas, melhorando a chance de encontrar artefatos e relíquias raras.",
+        "Alma Entrelaçada (Passiva): Garante imunidade (ou alta resistência) ao efeito de Wither e reduz o dano mágico recebido, reflexo direto da fusão com o espírito antigo.",
+        "Leitura de Combate (Passiva): O olhar atento que sobrou dos tempos de detetive encontra brechas na guarda do oponente. Acertar golpes seguidos no mesmo alvo aumenta aos poucos o dano causado e a chance de acerto crítico.",
+        "Sobrevivente dos Escombros (Passiva): Quando a vida cai abaixo de 30%, o instinto do espírito desperta por alguns segundos, dando resistência a impacto e aumento de dano físico para virar a luta."
+      ] }
     ]
   },
   draco: {
