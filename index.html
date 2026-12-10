@@ -37,30 +37,37 @@
       <div class="cartoes">
         <article class="cartao">
           <h3>Modpack (para jogar)</h3>
-          <p>O pacote completo para instalar no seu launcher.</p>
+          <p>Um arquivo <code>.mrpack</code>: o launcher baixa cada mod do site oficial.</p>
           <a id="dl-cliente" class="botao desativado" aria-disabled="true">Em breve</a>
           <details>
             <summary>Como instalar</summary>
             <ol>
               <li>Baixe o arquivo do modpack.</li>
-              <li>No Modrinth App, clique em <b>+</b> (criar instância) e escolha <b>Importar de arquivo</b>. Se for um <code>.zip</code>, crie uma instância NeoForge 1.21.1 e extraia o conteúdo dentro da pasta dela.</li>
+              <li>No Modrinth App, clique em <b>+</b> (criar instância) e escolha <b>Importar de arquivo</b>. Também funciona no Prism Launcher e no ATLauncher.</li>
+              <li>Baixe os mods da lista abaixo e coloque na pasta <code>mods</code> da instância.</li>
               <li>Abra o jogo pela instância nova.</li>
             </ol>
           </details>
         </article>
         <article class="cartao">
           <h3>Servidor</h3>
-          <p>Os mods e configs para rodar o servidor, sem os mods que só funcionam no cliente.</p>
+          <p>Configs, datapacks e um script que baixa os mods do servidor sozinho.</p>
           <a id="dl-servidor" class="botao desativado" aria-disabled="true">Em breve</a>
           <details>
             <summary>Como montar o servidor</summary>
             <ol>
-              <li>Instale o servidor NeoForge para Minecraft 1.21.1.</li>
-              <li>Extraia o conteúdo do arquivo dentro da pasta do servidor (pastas <code>mods</code> e <code>config</code>).</li>
-              <li>Inicie o servidor e aceite o EULA.</li>
+              <li>Extraia o kit numa pasta e instale ali o NeoForge 21.1.268 (<code>installer.jar --installServer</code>).</li>
+              <li>Rode <code>instalar-mods.ps1</code> (Windows) ou <code>instalar-mods.sh</code> (Linux). Ele baixa os mods do Modrinth e confere cada arquivo.</li>
+              <li>Coloque os mods obrigatórios da lista abaixo na pasta <code>mods</code>.</li>
+              <li>Aceite o EULA e inicie com <code>run.bat</code> ou <code>run.sh</code>. O <code>LEIA-ME.txt</code> do kit tem os detalhes.</li>
             </ol>
           </details>
         </article>
+      </div>
+      <div class="cartao manuais">
+        <h3>Mods para baixar à mão</h3>
+        <p>Estes mods não podem ir dentro do pacote por causa da licença dos autores. <b>Sem os marcados como obrigatórios você não consegue entrar no servidor.</b> Baixe a versão indicada para NeoForge 1.21.1 e coloque na pasta <code>mods</code> da instância.</p>
+        <ul id="lista-manuais" class="lista-manuais"></ul>
       </div>
       <p class="sub pequeno"><a id="todas-versoes" href="https://github.com/schifta/sumeryy_/releases">Ver todas as versões</a></p>
     </section>

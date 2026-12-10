@@ -231,3 +231,27 @@ const ARMAS = [
     evolucao: "Níveis 1 a 5."
   }
 ];
+
+// ---------------------------------------------------------------------
+//  MODS MANUAIS: não podem ir dentro do .mrpack (licença não permite).
+//  Cada jogador baixa estes à mão e coloca na pasta mods.
+//  lado: "ambos" = obrigatório no jogo e no servidor; "cliente" = opcional, só no jogo.
+// ---------------------------------------------------------------------
+const MODS_MANUAIS = [
+  { nome: "Living Wind", versao: "1.4.1", lado: "ambos" },
+  { nome: "Alshanex's Familiars", versao: "5.1", lado: "ambos" },
+  { nome: "Better FPS Dist", versao: "6.1", lado: "ambos" },
+  { nome: "Cosmetic Armor Reworked", versao: "1.21.1-v1", lado: "ambos" },
+  { nome: "Cupboard", versao: "4.2", lado: "ambos" },
+  { nome: "FamiliarsLib", versao: "2.1", lado: "ambos" },
+  { nome: "FastLeafDecay", versao: "35", lado: "ambos" },
+  { nome: "GameTechBC's Spellbooks", versao: "3.0.0", lado: "ambos" },
+  { nome: "GTBC's Geomancy Plus", versao: "1.1.0", lado: "ambos" },
+  { nome: "Create High Seas", versao: "0.2.2", lado: "ambos" },
+  { nome: "Lootr More Compat", versao: "1.1.0", lado: "ambos" },
+  { nome: "Reliquary Reincarnations", versao: "2.0.87", lado: "ambos" },
+  { nome: "Sophisticated Storage", versao: "1.6.24", lado: "ambos" },
+  { nome: "Twilight Spellbooks", versao: "1.2.0", lado: "ambos" },
+  { nome: "Weather Glass", versao: "0.6.2", lado: "ambos" },
+  { nome: "Create: FPS Optimizer", versao: "4.0.4", lado: "cliente" },
+];

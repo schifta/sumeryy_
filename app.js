@@ -170,6 +170,21 @@ function prepararWiki() {
   wiki.addEventListener("click", (e) => { if (e.target === wiki) wiki.close(); });
 }
 
+// ------------------------------------------------------------ Mods manuais
+function montarManuais() {
+  const lista = document.getElementById("lista-manuais");
+  const ordenados = [...MODS_MANUAIS].sort((x, y) => (x.lado === y.lado ? x.nome.localeCompare(y.nome) : x.lado === "ambos" ? -1 : 1));
+  for (const mod of ordenados) {
+    const busca = "https://www.curseforge.com/minecraft/search?class=mc-mods&search=" + encodeURIComponent(mod.nome);
+    const item = document.createElement("li");
+    item.innerHTML = `<a href="${busca}" target="_blank" rel="noopener">${esc(mod.nome)}</a>
+      <span class="versao-mod">${esc(mod.versao)}</span>
+      <span class="selo ${mod.lado === "ambos" ? "obrigatorio" : ""}">${mod.lado === "ambos" ? "obrigatório" : "opcional"}</span>`;
+    lista.appendChild(item);
+  }
+}
+
+montarManuais();
 montarMapa();
 montarArmas();
 prepararWiki();
