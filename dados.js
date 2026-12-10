@@ -257,83 +257,49 @@ const MODS_MANUAIS = [
 ];
 
 // ---------------------------------------------------------------------
-//  MAPA GRANDE (página mapa.html)
-//  Cada cartão tem posição x/y em pixels no quadro (centro do cartão).
-//  ramo: define a cor. tipo: "centro", "hub", "nota" ou "arma".
-//  Para uma arma, use arma: "<id da lista ARMAS>" e o cartão abre a mini wiki.
+//  MAPA GRANDE (página mapa.html), no estilo de quadro com molduras douradas.
+//
+//  Texto colorido: escreva [[palavra|cor]] e ela aparece colorida.
+//  Cartas: img é a skin/retrato (ex.: "assets/skins/summer.png"); sem img,
+//  aparece a inicial. arma: id da lista ARMAS (clicar abre a mini wiki).
+//  "vazias" é quantas cartas "?" (ainda não revelado) aparecem no fim.
 // ---------------------------------------------------------------------
-const RAMOS = {
-  centro:      { nome: "Nova Aurora", cor: "#8a7dff" },
-  passado:     { nome: "O passado",   cor: "#5ab8ff" },
-  presente:    { nome: "O presente",  cor: "#ffc857" },
-  personagens: { nome: "Personagens", cor: "#6ef3c5" },
-  arsenal:     { nome: "Arsenal",     cor: "#ff8ad8" }
-};
+const CORES = { ouro: "#ffc23a", vermelho: "#ff4a4a", roxo: "#b98bff", azul: "#5ab8ff", verde: "#5ee07a", amarelo: "#ffe14d", laranja: "#ff9a3a", rosa: "#ff8ad8" };
 
-const MAPA_GRANDE = {
-  cartoes: [
-    { id: "c", ramo: "centro", tipo: "centro", x: 1600, y: 1100, titulo: "Nova Aurora",
-      texto: ["Um local com uma concentração grande de magia antiga.", "Até os mais fracos sentem que ali não era uma vila normal."] },
-
-    // O passado
-    { id: "passado", ramo: "passado", tipo: "hub", x: 1150, y: 760, titulo: "O passado" },
-    { id: "aurora", ramo: "passado", x: 760, y: 560, titulo: "Aurora",
-      texto: ["Antigamente, Aurora era uma cidade renomada, grande e populosa."] },
-    { id: "cornelia", ramo: "passado", x: 360, y: 760, titulo: "Cornélia",
-      texto: ["Assim que Cornélia pisou nas terras de Aurora, a cidade sumiu."] },
-    { id: "cornelia_jogo", ramo: "passado", tipo: "nota", x: 300, y: 420, titulo: "No jogo",
-      texto: ["Quem derrota Cornélia usando o Tridente Abissal tem 10% de chance de ganhar uma Escama de Leviatã."] },
-    { id: "sumico", ramo: "passado", x: 430, y: 1120, titulo: "O sumiço",
-      texto: ["A cidade continuou no mesmo lugar, mas seus habitantes desapareceram, deixando qualquer coisa para trás."] },
-    { id: "armas_deixadas", ramo: "passado", x: 840, y: 1240, titulo: "Armas deixadas",
-      texto: ["Armas poderosas ficaram para trás, dentro das casas."] },
-
-    // O presente
-    { id: "presente", ramo: "presente", tipo: "hub", x: 2050, y: 760, titulo: "O presente" },
-    { id: "deus", ramo: "presente", x: 2450, y: 380, titulo: "Deus",
-      texto: ["Mandou Summer para ressuscitar Aurora."] },
-    { id: "summer", ramo: "presente", x: 2500, y: 720, titulo: "Summer",
-      texto: ["Uma líder impressionante, enviada por Deus para ressuscitar essa cidade tão poderosa."] },
-    { id: "habitantes", ramo: "presente", x: 2900, y: 1000, titulo: "Os novos habitantes",
-      texto: ["Vieram junto com Summer.", "Desconhecem a origem de quem os trouxe, mas sabem que ele é poderoso."] },
-
-    // Personagens
-    { id: "personagens", ramo: "personagens", tipo: "hub", x: 2000, y: 1450, titulo: "Personagens" },
-    { id: "wosm", ramo: "personagens", x: 2450, y: 1450, titulo: "Wosm",
-      texto: ["Monge da arte Ca'ahp-Oei'rah, com 28 anos."] },
-    { id: "wosm_origem", ramo: "personagens", tipo: "nota", x: 2950, y: 1320, titulo: "Origem",
-      texto: ["Filho de Morth, um artífice, e de uma professora que ensinava aos pequenos as coisas básicas do mundo.", "Trabalhou com o pai desde cedo e aprendeu um bocado de tudo para sobreviver."] },
-    { id: "wosm_caminho", ramo: "personagens", tipo: "nota", x: 3000, y: 1680, titulo: "O caminho",
-      texto: ["Um grupo de artistas marciais passou pela vila. Apaixonado pela luta com chutes e golpes rápidos, Wosm se despediu dos pais e seguiu com eles para a base nas montanhas."] },
-    { id: "wosm_hoje", ramo: "personagens", tipo: "nota", x: 2850, y: 2020, titulo: "Hoje",
-      texto: ["Vaga pelo mundo para fazer sua própria montanha-lar, onde fará base para ensinar seus discípulos."] },
-    { id: "wosm_hab", ramo: "personagens", tipo: "nota", x: 2400, y: 1880, titulo: "Habilidades",
-      lista: ["A Arte Reativa", "Ginga", "Meia Lua", "Fervor da Roda"] },
-    { id: "cores", ramo: "personagens", tipo: "arma", arma: "cores_do_monge", x: 2350, y: 2200 },
-    { id: "oldcat", ramo: "personagens", x: 1750, y: 1800, titulo: "OldCat",
-      texto: ["Ferreiro arcano."] },
-    { id: "fenna", ramo: "personagens", tipo: "nota", x: 1400, y: 2060, titulo: "Fenna",
-      texto: ["Falecida esposa de OldCat. A runa do martelo leva o nome dela: a Lágrima de Fenna."] },
-    { id: "martelo", ramo: "personagens", tipo: "arma", arma: "martelo_oldcat", x: 1900, y: 2200 },
-
-    // Arsenal
-    { id: "arsenal", ramo: "arsenal", tipo: "hub", x: 1150, y: 1500, titulo: "Arsenal",
-      texto: ["As armas do mod Schifta's Swords. Clique numa arma para abrir a wiki."] },
-    { id: "a_lily", ramo: "arsenal", tipo: "arma", arma: "black_lily", x: 300, y: 1560 },
-    { id: "a_tridente", ramo: "arsenal", tipo: "arma", arma: "tridente_abissal", x: 560, y: 1560 },
-    { id: "a_foice", ramo: "arsenal", tipo: "arma", arma: "foice_ancestral", x: 300, y: 1880 },
-    { id: "a_katana", ramo: "arsenal", tipo: "arma", arma: "katana_nichirin", x: 560, y: 1880 },
-    { id: "a_cajado", ramo: "arsenal", tipo: "arma", arma: "cajado_sangue", x: 820, y: 1880 },
-    { id: "a_arco", ramo: "arsenal", tipo: "arma", arma: "arco_lua", x: 1080, y: 1880 }
-  ],
-  ligacoes: [
-    ["c", "passado"], ["passado", "aurora"], ["aurora", "cornelia"], ["cornelia", "cornelia_jogo"],
-    ["cornelia", "sumico"], ["sumico", "armas_deixadas"],
-    ["c", "presente"], ["presente", "deus"], ["deus", "summer"], ["presente", "summer"], ["summer", "habitantes"],
-    ["c", "personagens"], ["personagens", "wosm"], ["wosm", "wosm_origem"], ["wosm", "wosm_caminho"],
-    ["wosm", "wosm_hoje"], ["wosm", "wosm_hab"], ["wosm", "cores"],
-    ["personagens", "oldcat"], ["oldcat", "fenna"], ["oldcat", "martelo"],
-    ["c", "arsenal"], ["arsenal", "a_lily"], ["arsenal", "a_tridente"], ["arsenal", "a_foice"],
-    ["arsenal", "a_katana"], ["arsenal", "a_cajado"], ["arsenal", "a_arco"]
-  ]
-};
+const SECOES_MAPA = [
+  {
+    id: "historia", logo: "assets/img/logo_nova_aurora.png", titulo: "Nova Aurora", tipo: "texto", largura: "cheia",
+    paragrafos: [
+      "[[Nova Aurora|roxo]] é um local com uma concentração grande de [[magia antiga|azul]], onde se sente, até mesmo pelos mais fracos, que não era uma vila normal.",
+      "Antigamente, [[Aurora|azul]] era uma cidade renomada, grande e populosa. Mas, de repente, assim que [[Cornélia|vermelho]] pisou nas suas terras, Aurora sumiu: ela continuou no mesmo lugar, mas seus habitantes sumiram, deixando qualquer coisa para trás, assim como [[armas poderosas|laranja]] em suas casas.",
+      "Agora, [[Deus|ouro]] mandou [[Summer|amarelo]], uma líder impressionante, para ressuscitar essa cidade tão poderosa. Junto a ela vieram seus [[habitantes|verde]], que desconhecem a origem de quem os trouxe, mas sabem que ele é poderoso."
+    ]
+  },
+  {
+    id: "personagens", logo: "assets/img/logo_personagens.png", titulo: "Personagens", tipo: "cartas",
+    cartas: [
+      { nome: "Summer", cor: "amarelo", sub: "A líder", linhas: ["Enviada por Deus para ressuscitar Aurora."] },
+      { nome: "Cornélia", cor: "vermelho", sub: "???", linhas: ["Quando pisou em Aurora, os habitantes sumiram."] },
+      { nome: "Wosm", cor: "amarelo", sub: "Monge", img: "assets/img/cores_do_monge.png", pixel: true, arma: "cores_do_monge",
+        linhas: ["Monge da Ca'ahp-Oei'rah, 28 anos.", "Busca sua própria montanha-lar para ensinar discípulos."] },
+      { nome: "Morth", cor: "laranja", sub: "Artífice", linhas: ["Pai de Wosm."] },
+      { nome: "OldCat", cor: "laranja", sub: "Ferreiro arcano", img: "assets/img/martelo_oldcat.png", arma: "martelo_oldcat",
+        linhas: ["Dono do martelo de mithril e coração de estrela."] },
+      { nome: "Fenna", cor: "roxo", sub: "Falecida", linhas: ["Esposa de OldCat. Dá nome à runa do martelo."] }
+    ],
+    vazias: 6
+  },
+  {
+    id: "lugares", logo: "assets/img/logo_lugares.png", titulo: "Lugares", tipo: "lugares",
+    cartas: [
+      { nome: "Nova Aurora", cor: "roxo", linhas: ["A antiga Aurora, agora sendo ressuscitada."] },
+      { nome: "Casas de Aurora", cor: "laranja", linhas: ["Onde ficaram as armas poderosas."] },
+      { nome: "Base nas montanhas", cor: "verde", linhas: ["Onde Wosm treinou a Ca'ahp-Oei'rah."] }
+    ],
+    vazias: 9
+  },
+  {
+    id: "arsenal", logo: "assets/img/logo_arsenal.png", titulo: "Arsenal", tipo: "armas", largura: "cheia",
+    vazias: 4
+  }
+];

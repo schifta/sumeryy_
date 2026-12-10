@@ -1,94 +1,109 @@
-/* Página do mapa grande: quadro infinito estilo Miro */
-.pagina-mapa { overflow: hidden; height: 100vh; }
+/* Mapa grande: quadro escuro com grade, molduras douradas pixeladas e cartas */
+.pagina-mapa { overflow: hidden; height: 100vh; background: #000; }
 
 .quadro {
   position: fixed; inset: 0; top: 53px;
   overflow: hidden; cursor: grab; touch-action: none; outline: none;
-  background-color: #0f0d1f;
-  background-image: radial-gradient(rgba(169, 163, 209, .18) 1px, transparent 1px);
-  background-size: 28px 28px;
+  background-color: #050505;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, .07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .07) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 .quadro.arrastando { cursor: grabbing; }
 
-.mundo { position: absolute; left: 0; top: 0; width: 3400px; height: 2500px; transform-origin: 0 0; }
-.linhas { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.linhas path { fill: none; stroke-width: 3; stroke-linecap: round; opacity: .55; }
+.mundo {
+  position: absolute; left: 0; top: 0; transform-origin: 0 0;
+  width: 2900px; padding: 140px 120px;
+  display: grid; grid-template-columns: 1fr 1fr; column-gap: 110px; row-gap: 170px;
+}
 
-.cartao-mapa {
-  position: absolute; transform: translate(-50%, -50%);
-  width: 280px; padding: 16px 18px;
-  background: #1a1733; border: 1px solid var(--borda); border-top: 4px solid var(--cor);
-  border-radius: 12px; box-shadow: 0 10px 30px -12px rgba(0, 0, 0, .7);
-  color: var(--texto); user-select: none;
+/* ---------- Moldura dourada com cantos em degrau ---------- */
+.secao { position: relative; padding: 14px; user-select: none; }
+.secao.cheia { grid-column: 1 / -1; }
+.secao::before {
+  /* moldura: ouro, cantos recortados em degraus de pixel */
+  content: ""; position: absolute; inset: 0; z-index: 0;
+  background: linear-gradient(180deg, #ffd24a, #f0a21a 50%, #d9860e);
+  clip-path: polygon(
+    0 28px, 14px 28px, 14px 14px, 28px 14px, 28px 0,
+    calc(100% - 28px) 0, calc(100% - 28px) 14px, calc(100% - 14px) 14px, calc(100% - 14px) 28px, 100% 28px,
+    100% calc(100% - 28px), calc(100% - 14px) calc(100% - 28px), calc(100% - 14px) calc(100% - 14px), calc(100% - 28px) calc(100% - 14px), calc(100% - 28px) 100%,
+    28px 100%, 28px calc(100% - 14px), 14px calc(100% - 14px), 14px calc(100% - 28px), 0 calc(100% - 28px));
 }
-.cartao-mapa h3 { font-size: 1.15rem; margin: 0 0 6px; color: var(--cor); }
-.cartao-mapa p { margin: 0 0 6px; font-size: .95rem; line-height: 1.45; }
-.cartao-mapa p:last-child { margin-bottom: 0; }
-.cartao-mapa ul { margin: 0; padding-left: 18px; }
+.secao-dentro {
+  position: relative; z-index: 1; background: #000;
+  border: 3px solid #8a5a08; box-shadow: inset 0 0 0 3px #ffe08a;
+  padding: 120px 70px 80px; height: 100%;
+}
+.secao .logo {
+  position: absolute; z-index: 2; left: 50%; top: 0; transform: translate(-50%, -55%);
+  height: 150px; image-rendering: pixelated; filter: drop-shadow(0 6px 0 rgba(0, 0, 0, .6));
+}
 
-/* Nota: estilo de post-it */
-.cartao-mapa.nota {
-  width: 250px; border: 0; border-radius: 4px;
-  background: color-mix(in srgb, var(--cor) 16%, #15122a);
-  transform: translate(-50%, -50%) rotate(-1deg);
+/* ---------- Texto da história ---------- */
+.historia {
+  max-width: 1500px; margin: 0 auto; text-align: center;
+  font-family: "Bangers", Impact, "Arial Black", sans-serif; letter-spacing: .04em;
+  font-size: 30px; line-height: 1.45; color: #fff; text-transform: uppercase;
 }
-.cartao-mapa.nota:nth-child(even) { transform: translate(-50%, -50%) rotate(1.2deg); }
-.cartao-mapa.nota h3 { font-size: .8rem; text-transform: uppercase; letter-spacing: .15em; }
+.historia p { margin: 0 0 30px; }
+.historia mark { background: none; color: var(--c); text-shadow: 0 0 14px color-mix(in srgb, var(--c) 50%, transparent); }
 
-/* Hub: pílula com o nome do ramo */
-.cartao-mapa.hub {
-  width: auto; min-width: 200px; max-width: 300px; text-align: center;
-  border: 2px solid var(--cor); border-radius: 999px; padding: 14px 28px;
-  background: color-mix(in srgb, var(--cor) 14%, #15122a);
+/* ---------- Cartas ---------- */
+.cartas { display: grid; grid-template-columns: repeat(6, 1fr); gap: 46px 30px; }
+.secao.cheia .cartas { grid-template-columns: repeat(12, 1fr); gap: 46px 24px; }
+.carta { text-align: center; font-family: "Bangers", Impact, sans-serif; letter-spacing: .05em; }
+.carta .retrato {
+  position: relative; aspect-ratio: 3 / 4; margin: 0 auto 10px; width: 100%;
+  background: #120a02; border: 5px solid #f0a21a;
+  box-shadow: inset 0 0 0 3px #7a4c06, 0 0 0 3px #7a4c06, 0 0 22px -6px #ffb12a;
+  display: grid; place-items: center; overflow: hidden;
 }
-.cartao-mapa.hub h3 { font-size: 1.3rem; margin: 0; }
-.cartao-mapa.hub p { margin-top: 6px; font-size: .85rem; color: var(--texto-2); }
-.cartao-mapa.hub:has(p) { border-radius: 22px; }
+.carta .retrato img { width: 100%; height: 100%; object-fit: cover; position: relative; z-index: 1; }
+.carta .retrato img.pixel { width: 60%; height: auto; image-rendering: pixelated; object-fit: contain; }
+.carta .retrato .inicial { position: relative; z-index: 1; font-size: 90px; color: var(--c); text-shadow: 4px 4px 0 #000, 0 0 30px var(--c); }
+.carta .retrato::after {
+  /* brilho no fundo, na cor do personagem */
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(circle at 50% 60%, color-mix(in srgb, var(--c) 30%, transparent), transparent 70%);
+}
+.carta .nome { font-size: 28px; color: var(--c); line-height: 1; text-shadow: 2px 2px 0 #000; }
+.carta .sub { font-size: 17px; color: #fff; margin-top: 4px; }
+.carta .linhas { font-family: system-ui, sans-serif; letter-spacing: 0; font-size: 15px; color: #d6d6d6; margin-top: 8px; line-height: 1.35; }
+.carta .linhas p { margin: 0 0 4px; }
+.carta.clicavel { cursor: pointer; }
+.carta.clicavel:hover .retrato { box-shadow: inset 0 0 0 3px #7a4c06, 0 0 0 3px #7a4c06, 0 0 40px 0 var(--c); }
+.carta .selo-wiki { display: inline-block; margin-top: 8px; font-size: 14px; color: #000; background: var(--c); padding: 2px 10px; }
 
-/* Centro */
-.cartao-mapa.centro {
-  width: 420px; text-align: center; padding: 34px 30px;
-  border: 2px solid var(--aurora-2); border-radius: 26px;
-  background: linear-gradient(135deg, #2a2160, #183a46);
-  box-shadow: 0 0 80px -10px rgba(138, 125, 255, .6);
-}
-.cartao-mapa.centro h3 {
-  font-size: 2.6rem; margin-bottom: 12px;
-  background: linear-gradient(90deg, var(--aurora-1), var(--aurora-2), var(--aurora-3));
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-}
-.cartao-mapa.centro p { font-size: 1.05rem; color: var(--texto-2); }
+/* Carta ainda não revelada */
+.carta.oculta .retrato { background: #0b0b0b; }
+.carta.oculta .retrato::after { background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, .08), transparent 65%); }
+.carta.oculta .interrogacao { font-size: 110px; color: #fff; text-shadow: 6px 6px 0 #333; }
+.carta.oculta .nome { color: #8a8a8a; }
 
-/* Arma: cartão com imagem, abre a wiki */
-.cartao-mapa.arma-mapa { width: 210px; padding: 12px; cursor: pointer; text-align: center; transition: box-shadow .15s; }
-.cartao-mapa.arma-mapa:hover { box-shadow: 0 0 0 2px var(--cor), 0 12px 40px -10px var(--cor); }
-.cartao-mapa.arma-mapa .imagem {
-  aspect-ratio: 1; border-radius: 8px; display: grid; place-items: center; overflow: hidden; margin-bottom: 8px;
-  background: radial-gradient(circle, color-mix(in srgb, var(--cor-arma) 25%, transparent), #120f24 70%);
+/* Lugares: quadros bege */
+.lugares { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px 34px; }
+.lugar { text-align: center; font-family: "Bangers", Impact, sans-serif; letter-spacing: .05em; }
+.lugar .quadro-bege {
+  aspect-ratio: 1; background: #d9bf93; border: 6px solid #b89868;
+  box-shadow: inset 0 0 0 3px #ecd8b2, 0 4px 0 #6b5434;
+  display: grid; place-items: center; font-size: 64px; color: #6b5434;
 }
-.cartao-mapa.arma-mapa .simbolo { font-size: 3.5rem; color: var(--cor-arma); text-shadow: 0 0 20px var(--cor-arma); }
-.cartao-mapa.arma-mapa h3 { color: var(--texto); font-size: 1rem; margin: 0; }
-.cartao-mapa.arma-mapa small { color: var(--texto-2); }
+.lugar.revelado .quadro-bege { background: radial-gradient(circle, color-mix(in srgb, var(--c) 45%, #d9bf93), #c9ab78); color: #3a2a14; }
+.lugar .nome { font-size: 24px; color: var(--c); margin-top: 10px; text-shadow: 2px 2px 0 #000; }
+.lugar .linhas { font-family: system-ui, sans-serif; letter-spacing: 0; font-size: 14px; color: #d6d6d6; margin-top: 4px; }
 
 /* Interface por cima do quadro */
 .controles { position: fixed; right: 18px; bottom: 18px; display: flex; flex-direction: column; gap: 6px; z-index: 5; }
 .controles button {
-  width: 42px; height: 42px; border-radius: 10px; border: 1px solid var(--borda);
-  background: #1a1733; color: var(--texto); font-size: 1.3rem; cursor: pointer;
+  width: 42px; height: 42px; border-radius: 8px; border: 2px solid #f0a21a;
+  background: #111; color: #ffd24a; font-size: 1.3rem; cursor: pointer;
 }
-.controles button:hover { border-color: var(--aurora-2); }
-.legenda {
-  position: fixed; left: 18px; bottom: 18px; z-index: 5;
-  display: flex; flex-wrap: wrap; gap: 8px; max-width: calc(100vw - 100px);
-}
-.legenda span {
-  font-size: .8rem; padding: 4px 10px; border-radius: 999px;
-  background: #1a1733; border: 1px solid var(--borda); color: var(--texto-2);
-}
-.legenda i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; background: var(--cor); }
+.controles button:hover { background: #2a1c04; }
 .ajuda {
-  position: fixed; top: 64px; left: 50%; transform: translateX(-50%); z-index: 5; margin: 0;
-  font-size: .8rem; color: var(--texto-2); background: rgba(26, 23, 51, .85);
-  padding: 4px 12px; border-radius: 999px; pointer-events: none;
+  position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); z-index: 5; margin: 0;
+  font-size: .8rem; color: #ddd; background: rgba(20, 20, 20, .85); border: 1px solid #333;
+  padding: 4px 12px; border-radius: 999px; pointer-events: none; white-space: nowrap;
 }
-@media (max-width: 600px) { .quadro { top: 84px; } .ajuda { top: 92px; font-size: .7rem; white-space: nowrap; } }
+@media (max-width: 600px) { .quadro { top: 84px; } .ajuda { bottom: 80px; font-size: .7rem; } }

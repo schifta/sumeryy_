@@ -1,8 +1,7 @@
-// Mapa grande: monta os cartões de MAPA_GRANDE (dados.js) num quadro que arrasta e dá zoom.
+// Mapa grande: monta as seções de SECOES_MAPA (dados.js) num quadro que arrasta e dá zoom.
 
 const quadro = document.getElementById("quadro");
 const mundo = document.getElementById("mundo");
-const svg = document.getElementById("linhas");
 
 const vista = { x: 0, y: 0, zoom: 1 };
 const ZOOM_MIN = 0.2, ZOOM_MAX = 2.5;
@@ -10,7 +9,7 @@ const ZOOM_MIN = 0.2, ZOOM_MAX = 2.5;
 function aplicarVista() {
   mundo.style.transform = `translate(${vista.x}px, ${vista.y}px) scale(${vista.zoom})`;
   // O pontilhado do fundo acompanha o movimento, como no Miro
-  const passo = 28 * vista.zoom;
+  const passo = 48 * vista.zoom;
   quadro.style.backgroundSize = `${passo}px ${passo}px`;
   quadro.style.backgroundPosition = `${vista.x}px ${vista.y}px`;
 }
@@ -25,65 +24,75 @@ function zoomEm(fator, px, py) {
   aplicarVista();
 }
 
-// ------------------------------------------------------------ Cartões
-function montarCartoes() {
-  for (const c of MAPA_GRANDE.cartoes) {
-    const el = document.createElement("div");
-    const tipo = c.tipo || "normal";
-    el.className = `cartao-mapa ${tipo === "arma" ? "arma-mapa" : tipo}`;
-    el.style.left = c.x + "px";
-    el.style.top = c.y + "px";
-    el.style.setProperty("--cor", RAMOS[c.ramo].cor);
+// ------------------------------------------------------------ Seções
+const cor = (nome) => CORES[nome] || nome || "#ffffff";
 
-    if (tipo === "arma") {
-      const arma = ARMAS.find((a) => a.id === c.arma);
-      el.style.setProperty("--cor-arma", arma.cor);
-      el.innerHTML = `<div class="imagem">${imagemDaArma(arma)}</div><h3>${esc(arma.nome)}</h3><small>${esc(arma.tipo)}</small>`;
-      el.dataset.arma = arma.id;
-    } else {
-      let html = `<h3>${esc(c.titulo)}</h3>`;
-      if (c.texto) html += c.texto.map((t) => `<p>${esc(t)}</p>`).join("");
-      if (c.lista) html += `<ul>${c.lista.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>`;
-      el.innerHTML = html;
+// [[palavra|cor]] vira palavra colorida
+function colorir(texto) {
+  return esc(texto).replace(/\[\[(.+?)\|(.+?)\]\]/g, (_, p, c) => `<mark style="--c:${cor(c)}">${p}</mark>`);
+}
+
+function cartaHtml(c) {
+  const retrato = c.img
+    ? `<img src="${esc(c.img)}" alt="" class="${c.pixel ? "pixel" : ""}">`
+    : `<span class="inicial">${esc(c.nome[0])}</span>`;
+  const linhas = (c.linhas || []).map((l) => `<p>${esc(l)}</p>`).join("");
+  return `<div class="carta ${c.arma ? "clicavel" : ""}" style="--c:${cor(c.cor)}" ${c.arma ? `data-arma="${esc(c.arma)}"` : ""}>
+    <div class="retrato">${retrato}</div>
+    <div class="nome">${esc(c.nome)}</div>
+    ${c.sub ? `<div class="sub">${esc(c.sub)}</div>` : ""}
+    <div class="linhas">${linhas}</div>
+    ${c.arma ? `<span class="selo-wiki">abrir wiki</span>` : ""}
+  </div>`;
+}
+
+function cartaOculta(texto) {
+  return `<div class="carta oculta" style="--c:#888">
+    <div class="retrato"><span class="interrogacao">?</span></div>
+    <div class="nome">${esc(texto)}</div>
+  </div>`;
+}
+
+function montarSecoes() {
+  for (const s of SECOES_MAPA) {
+    let corpo = "";
+    if (s.tipo === "texto") {
+      corpo = `<div class="historia">${s.paragrafos.map((p) => `<p>${colorir(p)}</p>`).join("")}</div>`;
+    } else if (s.tipo === "cartas") {
+      corpo = `<div class="cartas">${s.cartas.map(cartaHtml).join("")}${cartaOculta("?????").repeat(s.vazias || 0)}</div>`;
+    } else if (s.tipo === "lugares") {
+      const revelados = s.cartas.map((l) => `<div class="lugar revelado" style="--c:${cor(l.cor)}">
+          <div class="quadro-bege">⌂</div><div class="nome">${esc(l.nome)}</div>
+          <div class="linhas">${(l.linhas || []).map(esc).join("<br>")}</div></div>`).join("");
+      const vazios = `<div class="lugar" style="--c:#8a8a8a"><div class="quadro-bege">?</div><div class="nome">?????</div></div>`.repeat(s.vazias || 0);
+      corpo = `<div class="lugares">${revelados}${vazios}</div>`;
+    } else if (s.tipo === "armas") {
+      const cartas = ARMAS.map((a) => cartaHtml({
+        nome: a.nome, sub: a.tipo, cor: a.cor, arma: a.id,
+        img: a.img, pixel: a.pixel, linhas: [a.resumo]
+      }));
+      corpo = `<div class="cartas">${cartas.join("")}${cartaOculta("Em breve").repeat(s.vazias || 0)}</div>`;
     }
+
+    const el = document.createElement("section");
+    el.className = `secao ${s.largura === "cheia" ? "cheia" : ""}`;
+    el.innerHTML = `<img class="logo" src="${esc(s.logo)}" alt="${esc(s.titulo)}"><div class="secao-dentro">${corpo}</div>`;
     mundo.appendChild(el);
   }
+  // Armas sem imagem: mostra o símbolo grande na cor da arma
+  mundo.querySelectorAll(".carta[data-arma] .inicial").forEach((span) => {
+    const arma = ARMAS.find((a) => a.id === span.closest(".carta").dataset.arma);
+    span.textContent = arma.simbolo || arma.nome[0];
+  });
 }
 
-// Linhas curvas entre os cartões, na cor do ramo do cartão de destino
-function montarLinhas() {
-  const porId = Object.fromEntries(MAPA_GRANDE.cartoes.map((c) => [c.id, c]));
-  const ns = "http://www.w3.org/2000/svg";
-  for (const [de, para] of MAPA_GRANDE.ligacoes) {
-    const a = porId[de], b = porId[para];
-    const dx = (b.x - a.x) * 0.5, dy = (b.y - a.y) * 0.5;
-    // Curva sai na horizontal ou na vertical, conforme a direção principal
-    const d = Math.abs(dx) >= Math.abs(dy)
-      ? `M ${a.x} ${a.y} C ${a.x + dx} ${a.y}, ${b.x - dx} ${b.y}, ${b.x} ${b.y}`
-      : `M ${a.x} ${a.y} C ${a.x} ${a.y + dy}, ${b.x} ${b.y - dy}, ${b.x} ${b.y}`;
-    const caminho = document.createElementNS(ns, "path");
-    caminho.setAttribute("d", d);
-    caminho.setAttribute("stroke", RAMOS[b.ramo].cor);
-    svg.appendChild(caminho);
-  }
-}
-
-function montarLegenda() {
-  document.getElementById("legenda").innerHTML = Object.values(RAMOS)
-    .filter((r) => r.nome !== "Nova Aurora")
-    .map((r) => `<span style="--cor:${r.cor}"><i></i>${esc(r.nome)}</span>`).join("");
-}
-
-// Enquadra todos os cartões na tela
+// Enquadra o quadro inteiro na tela
 function ajustar() {
-  const xs = MAPA_GRANDE.cartoes.map((c) => c.x), ys = MAPA_GRANDE.cartoes.map((c) => c.y);
-  const margem = 180;
-  const minX = Math.min(...xs) - margem, maxX = Math.max(...xs) + margem;
-  const minY = Math.min(...ys) - margem, maxY = Math.max(...ys) + margem;
   const r = quadro.getBoundingClientRect();
-  vista.zoom = Math.min(r.width / (maxX - minX), r.height / (maxY - minY), 1);
-  vista.x = (r.width - (maxX - minX) * vista.zoom) / 2 - minX * vista.zoom;
-  vista.y = (r.height - (maxY - minY) * vista.zoom) / 2 - minY * vista.zoom;
+  const w = mundo.offsetWidth, h = mundo.offsetHeight;
+  vista.zoom = Math.min(r.width / w, r.height / h, 1);
+  vista.x = (r.width - w * vista.zoom) / 2;
+  vista.y = (r.height - h * vista.zoom) / 2;
   aplicarVista();
 }
 
@@ -160,7 +169,7 @@ document.getElementById("zoom-menos").onclick = () => { const r = quadro.getBoun
 document.getElementById("zoom-ajustar").onclick = ajustar;
 window.addEventListener("resize", ajustar);
 
-montarLinhas();
-montarCartoes();
-montarLegenda();
+montarSecoes();
 ajustar();
+// A fonte chega depois e muda o tamanho do texto: enquadra de novo
+if (document.fonts) document.fonts.ready.then(ajustar);
