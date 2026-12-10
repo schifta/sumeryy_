@@ -294,6 +294,8 @@ const SECOES_MAPA = [
       { ficha: "luminus", nome: "Luminus", cor: "azul", sub: "Caçador de relíquias", linhas: ["Perdeu as memórias e acordou num barco a caminho de Aurora."] },
       { ficha: "slime_san", nome: "Slime San", cor: "verde", sub: "F. Arcano", linhas: ["Antigo Rei do Conhecimento, hoje metade slime, metade ghoul."] },
       { ficha: "berreta", nome: "Berreta", cor: "rosa", sub: "O Sorriso Costurado", linhas: ["Morto-vivo da Horda que mata pela reação."] },
+      { ficha: "draco", nome: "Draco", cor: "azul", sub: "Dragão do mar abissal", img: "assets/img/personagens/draco.png",
+        linhas: ["Cozinheiro apaixonado, detentor do tridente de Poseidon."] },
       { ficha: "wosm", nome: "Wosm", cor: "amarelo", sub: "Monge", img: "assets/img/cores_do_monge.png", pixel: true,
         linhas: ["Monge da Ca'ahp-Oei'rah, 28 anos."] },
       { ficha: "oldcat", nome: "OldCat", cor: "laranja", sub: "Ferreiro arcano", img: "assets/img/martelo_oldcat.png",
@@ -301,7 +303,7 @@ const SECOES_MAPA = [
       { ficha: "morth", nome: "Morth", cor: "laranja", sub: "Artífice", linhas: ["Pai de Wosm."] },
       { ficha: "fenna", nome: "Fenna", cor: "roxo", sub: "Falecida", linhas: ["Esposa de OldCat. Dá nome à runa do martelo."] }
     ],
-    vazias: 3
+    vazias: 2
   },
   {
     id: "lugares", logo: "assets/img/logo_lugares.png", titulo: "Lugares", tipo: "lugares",
@@ -397,6 +399,13 @@ const FICHAS = {
         "Espetáculo Macabro: com 4 cargas de veneno, todo ataque envenena e inimigos com medo sofrem muito mais. Depois, o corpo dele \"ri\" e se desfaz um pouco."
       ] }
     ]
+  },
+  draco: {
+    nome: "Draco", sub: "Dragão do mar abissal", cor: "azul", img: "assets/img/personagens/draco.png",
+    info: [["Detentor de", "Tridente de Poseidon"]],
+    secoes: [{ titulo: "História", paragrafos: [
+      "\"Sou um dragão do mar abissal que vive nos fundos do mar. Um certo dia apareceu um humano na minha vila: um vendedor de comida da superfície. Desde então fiquei apaixonado por cozinhar, testei muitas receitas e decidi explorar a superfície para aprender mais sobre os humanos e a comida. Fui principalmente para uma vila chamada Nova Aurora.\""
+    ] }]
   },
   wosm: {
     nome: "Wosm", sub: "Monge da Ca'ahp-Oei'rah", cor: "amarelo", arma: "cores_do_monge",

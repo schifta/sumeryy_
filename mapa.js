@@ -34,7 +34,7 @@ function colorir(texto) {
 
 function cartaHtml(c) {
   const retrato = c.img
-    ? `<img src="${esc(c.img)}" alt="" class="${c.pixel ? "pixel" : ""}" onerror="this.outerHTML='<span class=inicial>${esc(c.simbolo || c.nome[0])}</span>'">`
+    ? `<img src="${esc(c.img)}" alt="" class="${c.pixel ? "pixel" : c.arma ? "" : "foto"}" onerror="this.outerHTML='<span class=inicial>${esc(c.simbolo || c.nome[0])}</span>'">`
     : `<span class="inicial">${esc(c.nome[0])}</span>`;
   const linhas = (c.linhas || []).map((l) => `<p>${esc(l)}</p>`).join("");
   const abre = c.ficha ? `data-ficha="${esc(c.ficha)}"` : c.arma ? `data-arma="${esc(c.arma)}"` : "";

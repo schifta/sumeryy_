@@ -176,7 +176,10 @@ function abrirFicha(id) {
   const wiki = document.getElementById("wiki");
   wiki.style.setProperty("--cor", corF);
 
-  let html = `<div class="wiki-topo"><div class="imagem"><span class="simbolo" style="--cor:${esc(corF)}">${esc(f.nome[0])}</span></div>
+  const retrato = f.img
+    ? `<img src="${esc(f.img)}" alt="${esc(f.nome)}" style="object-fit:cover">`
+    : `<span class="simbolo" style="--cor:${esc(corF)}">${esc(f.nome[0])}</span>`;
+  let html = `<div class="wiki-topo"><div class="imagem">${retrato}</div>
     <div><p class="tipo">Personagem</p><h2>${esc(f.nome)}</h2><p>${esc(f.sub || "")}</p></div></div>`;
   if (f.frase) html += `<p class="descricao">“${esc(f.frase)}”</p>`;
   if (f.info) html += `<table>${f.info.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</table>`;

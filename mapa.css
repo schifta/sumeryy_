@@ -107,3 +107,4 @@
   padding: 4px 12px; border-radius: 999px; pointer-events: none; white-space: nowrap;
 }
 @media (max-width: 600px) { .quadro { top: 84px; } .ajuda { bottom: 80px; font-size: .7rem; } }
+.carta .retrato img.foto { object-fit: cover; }
