@@ -304,6 +304,8 @@ const SECOES_MAPA = [
       { ficha: "schifta", nome: "Schifta", cor: "roxo", sub: "O bardo",
         linhas: ["Sua alma está vinculada à Black Lily."] },
       { ficha: "suetam", nome: "Suetam", cor: "azul", sub: "suetam7w7", img: "assets/img/personagens/suetam.png", linhas: ["O homem fadado a morrer todos os dias para continuar vivendo."] },
+      { ficha: "c4rn3s", nome: "C4RN3S", cor: "laranja", sub: "Constructo explorador", img: "assets/img/personagens/c4rn3s.png",
+        linhas: ["Não sei se sou humano. Mas sei que quero conhecer este mundo."] },
       { ficha: "draco", nome: "Draco", cor: "azul", sub: "Dragão do mar abissal", img: "assets/img/personagens/draco.png",
         linhas: ["Cozinheiro apaixonado, detentor do tridente de Poseidon."] },
       { ficha: "gabriel", nome: "Gabriel", cor: "laranja", sub: "Anão fazendeiro (diz ele)", img: "assets/img/personagens/gabriel.png",
@@ -315,7 +317,7 @@ const SECOES_MAPA = [
       { ficha: "morth", nome: "Morth", cor: "laranja", sub: "Artífice", linhas: ["Pai de Wosm."] },
       { ficha: "fenna", nome: "Fenna", cor: "roxo", sub: "Falecida", linhas: ["Esposa de OldCat. Dá nome à runa do martelo."] }
     ],
-    vazias: 5
+    vazias: 4
   },
   {
     id: "lugares", logo: "assets/img/logo_lugares.png", titulo: "Lugares", tipo: "lugares",
@@ -526,6 +528,39 @@ const FICHAS = {
         "No vigésimo primeiro dia, soldados do reino atacaram a aldeia. Fugindo de mãos dadas com ele, a amiga foi morta por um soldado. Naquele dia ele também morreu, e continua morrendo todos os dias. Do seu mundo restou só a máscara, que esconde as lágrimas de uma história inteira."
       ] },
       { titulo: "Livro 1", livro: CAPITULOS_SUETAM }
+    ]
+  },
+  c4rn3s: {
+    "nome": "C4RN3S",
+    "sub": "C.4.R.N.3.S",
+    "cor": "laranja",
+    "img": "assets/img/personagens/c4rn3s.png",
+    "frase": "Não sei se sou humano. Mas sei que quero conhecer este mundo.",
+    "info": [
+      [
+        "Nome completo",
+        "Constructo Altamente Racional de Navegação Exploratória SLAM (Simultaneous Localization And Mapping)"
+      ]
+    ],
+    "secoes": [
+      {
+        "titulo": "Lore",
+        "paragrafos": [
+          "Há muitos anos, um cientista brilhante dedicou a sua vida a criar algo que pudesse mudar o mundo: uma inteligência artificial capaz de aprender e sentir. Mas havia algo que ele valorizava mais do que qualquer descoberta científica, o seu filho.",
+          "Ele era curioso e tinha uma paixão enorme por explorar. Desde pequeno, passava horas a observar mapas, desenhar lugares que nunca tinha visitado e imaginar o que existia para lá das montanhas, oceanos e florestas. O seu maior sonho: conhecer cada canto do mundo.",
+          "No entanto, esse sonho nunca chegou a se concretizar. Uma doença misteriosa, incurável e extremamente agressiva começou a consumir a sua saúde. Apesar de todos os esforços do pai, de todos os tratamentos e de todas as noites passadas no laboratório, o rapaz não sobreviveu.",
+          "O cientista ficou completamente destruído. Durante meses, abandonou as suas pesquisas, deixou de falar com os colegas e isolou-se do resto da sociedade. Porém, uma ideia começou a crescer na sua mente: se não conseguia salvar o corpo do filho, talvez conseguisse preservar aquilo que o tornava único. A sua mente."
+        ]
+      },
+      {
+        "titulo": "Projeto C.4.R.N.3.S",
+        "paragrafos": [
+          "Utilizando tecnologia experimental, conseguiu preservar o cérebro do rapaz e ajustá-lo num sistema mecânico avançado. Assim nasceu o C.4.R.N.3.S.",
+          "C4RN3S demonstrava uma vontade insaciável de descobrir coisas novas. Queria conhecer as florestas. Queria escalar montanhas. Queria atravessar oceanos. Queria descobrir tudo aquilo que antes só podia imaginar.",
+          "O cientista percebeu que tinha conseguido preservar o sonho do seu filho, mas também que não o poderia manter preso naquele laboratório para sempre. Então, numa noite, deu-lhe uma mochila com alguns mantimentos, um mapa antigo e uma pequena mensagem:",
+          "\"Não sei se és realmente o meu filho. Não sei se o que fiz foi o suficiente para te trazer de volta. Mas sei que tens o mesmo brilho nos olhos quando falava do mundo. Por isso, vai. Explora. Descobre. Vive a vida que ele nunca conseguiu viver. E se algum dia encontrares algo nunca antes visto, lembra-te de mim.\""
+        ]
+      }
     ]
   },
   draco: {
