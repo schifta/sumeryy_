@@ -413,6 +413,7 @@ const FICHAS = {
   },
   schifta: {
     nome: "Schifta", sub: "O bardo", cor: "roxo", arma: "black_lily",
+    downloads: [["Skin CPM (Schifta_Bardo.cpmmodel)", "assets/downloads/Schifta_Bardo.cpmmodel"]],
     secoes: [{ titulo: "História", paragrafos: null, daArma: true }]
   },
   draco: {
