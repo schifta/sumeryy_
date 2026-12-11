@@ -253,21 +253,24 @@ const ARMAS = [
   },
   {
     dono: "VCP", id: "espada_vcp", nome: "Espada e Escudo do Pai do VCP", tipo: "Espada e escudo", cor: "#ff6a2a",
-    img: "assets/img/personagens/vcp.png", simbolo: "🗡",
+    img: "assets/img/armas/espada_vcp.png", simbolo: "🗡",
+    descricao: "A obra-prima do pai do VCP: uma espada pesada rachada por dentro, onde o magma dorme, e um escudo que aguenta tudo.",
     lore: ["A obra-prima do pai: um metal desconhecido, comprado de um mercador viajante. Estranhamente afiada, nunca perde o fio."],
     resumo: "Espada pesada com escudo que nunca quebra. Sem o escudo ela fica mais rápida; com ele, abre uma cratera de magma.",
     habilidades: [], numeros: [], evolucao: ""
   },
   {
     dono: "Biruta", id: "ultima_ruina", nome: "Última Ruína", tipo: "Espada", cor: "#9b5cff",
-    img: "assets/img/personagens/biruta.png", simbolo: "✠",
+    img: "assets/img/armas/ultima_ruina.png", simbolo: "✠",
+    descricao: "Pedra em ruínas tomada pelo roxo, com uma luz dourada que ainda luta lá dentro.",
     lore: ["Foi uma espada abençoada, feita para enfrentar criaturas das trevas. A energia do espírito estilhaçou sua luz e corrompeu o metal."],
     resumo: "Espada corrompida que avança como um vulto, lê o combate em runas e desperta quando o dono está quase caindo.",
     habilidades: [], numeros: [], evolucao: ""
   },
   {
     dono: "C4RN3S", id: "atlas_polvora", nome: "Atlas de Pólvora", tipo: "Pistolas / Rifle / Lançador", cor: "#ffb13a",
-    img: "assets/img/personagens/c4rn3s.png", simbolo: "✹",
+    img: "assets/img/armas/atlas_polvora.png", simbolo: "✹",
+    descricao: "Uma só arma que se monta em três formas: Gêmeas, Horizonte e Farol.",
     lore: ["Feitas para quem quer conhecer cada canto do mundo."],
     resumo: "Arma de fogo com três formas: duas pistolas, um rifle de longa distância e um lançador explosivo que revela inimigos e minérios.",
     habilidades: [], numeros: [], evolucao: ""
@@ -343,7 +346,7 @@ const SECOES_MAPA = [
         linhas: ["Filho de um guerreiro anão. Carrega a foice de guerra do pai."] },
       { ficha: "vcp", nome: "VCP", cor: "vermelho", sub: "Ferreiro de fogo", img: "assets/img/personagens/vcp.png",
         linhas: ["Ferreiro da capital. Forjou as armas de uma revolução."] },
-      { ficha: "wosm", nome: "Wosm", cor: "amarelo", sub: "Monge", img: "assets/img/cores_do_monge.png", pixel: true,
+      { ficha: "wosm", nome: "Wosm", cor: "amarelo", sub: "Monge", img: "assets/img/armas/cores_do_monge.png",
         linhas: ["Monge da Ca'ahp-Oei'rah, 28 anos."] },
       { ficha: "oldcat", nome: "OldCat", cor: "laranja", sub: "Ferreiro arcano", img: "assets/img/martelo_oldcat.png",
         linhas: ["Dono do martelo de mithril e coração de estrela."] },
@@ -709,7 +712,7 @@ const FICHAS = {
     ]
   },
   c4rn3s: {
-    "nome": "C4RN3S",
+    arma: "atlas_polvora", "nome": "C4RN3S",
     "sub": "C.4.R.N.3.S",
     "cor": "laranja",
     "img": "assets/img/personagens/c4rn3s.png",
@@ -742,7 +745,7 @@ const FICHAS = {
     ]
   },
   biruta: {
-    nome: "Biruta", sub: "Mercador das Ruínas", cor: "amarelo", img: "assets/img/personagens/biruta.png",
+    arma: "ultima_ruina", nome: "Biruta", sub: "Mercador das Ruínas", cor: "amarelo", img: "assets/img/personagens/biruta.png",
     info: [["Classe", "Profanado"]],
     secoes: [
       { titulo: "História", paragrafos: [
@@ -821,7 +824,7 @@ const FICHAS = {
     ]
   },
   vcp: {
-    nome: "VCP", sub: "Ferreiro de fogo", cor: "vermelho", img: "assets/img/personagens/vcp.png",
+    arma: "espada_vcp", nome: "VCP", sub: "Ferreiro de fogo", cor: "vermelho", img: "assets/img/personagens/vcp.png",
     frase: "Sem saber se foi salvo ou exilado.",
     secoes: [
       { titulo: "Quem é", paragrafos: [
@@ -834,7 +837,7 @@ const FICHAS = {
         "\"Quando eu estava na prisão, esperando meu julgamento e minha provável execução, repentinamente acordei dentro de um navio junto de pessoas desconhecidas, sem saber para onde estava indo e sem saber se fui salvo ou exilado.\""
       ] },
       { titulo: "Arma: espada e escudo", paragrafos: [
-        "Uma espada pesada que emite magma e um escudo que aguenta tudo. A wiki da arma chega quando ela entrar no mod."
+        "Uma espada pesada que emite magma e um escudo que aguenta tudo."
       ] }
     ]
   },
