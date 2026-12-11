@@ -229,7 +229,7 @@ const ARMAS = [
   },
   {
     id: "cores_do_monge", nome: "As Cores de um Monge", tipo: "Punhos", cor: "#f2c94c",
-    img: "assets/img/cores_do_monge.png", pixel: true, simbolo: "☯",
+    img: "assets/img/armas/cores_do_monge.png", simbolo: "☯",
     dono: "Wosm",
     lore: [
       "Duas faixas, uma azul e outra amarela: as cores concedidas a Wosm pelo seu mestre, como a representação do seu espírito. A amarela fica na mão direita e a azul na esquerda, porque as mãos são as suas armas.",
