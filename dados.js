@@ -250,6 +250,46 @@ const ARMAS = [
       ["Recarga da barragem", "15 s", "11 s"]
     ],
     evolucao: "Níveis 1 a 5."
+  },
+  {
+    dono: "VCP", id: "espada_vcp", nome: "Espada e Escudo do Pai", tipo: "Espada + escudo", cor: "#ff6a2b",
+    img: "assets/img/armas/espada_vcp.png", simbolo: "🛡",
+    lore: null,
+    descricao: "A obra-prima do pai do VCP: uma espada pesada rachada por dentro, onde o magma dorme, e um escudo que aguenta tudo.",
+    resumo: "Espada de magma e escudo inquebrável.",
+    habilidades: [
+      { nome: "Erupção (ativa)", desc: "Crava a espada no chão: rachaduras de magma se abrem e gêiseres de lava explodem. Recarga de 40 s." },
+      { nome: "Sem escudo", desc: "Guardando o escudo, a espada fica mais rápida." }
+    ],
+    numeros: [],
+    evolucao: "Níveis 1 a 5."
+  },
+  {
+    dono: "Biruta", id: "ultima_ruina", nome: "Última Ruína", tipo: "Espada", cor: "#b36bff",
+    img: "assets/img/armas/ultima_ruina.png", simbolo: "✦",
+    lore: null,
+    descricao: "Pedra em ruínas tomada pelo roxo, com uma luz dourada que ainda luta lá dentro.",
+    resumo: "O dourado lutando contra o roxo.",
+    habilidades: [
+      { nome: "Investida da Ruína (botão direito)", desc: "Avança contra o inimigo." },
+      { nome: "Leitura de Combate (passiva)", desc: "" },
+      { nome: "Sobrevivente dos Escombros (passiva)", desc: "" },
+      { nome: "Alma Entrelaçada (passiva)", desc: "" }
+    ],
+    numeros: [],
+    evolucao: "Níveis 1 a 5."
+  },
+  {
+    dono: "C4RN3S", id: "atlas_polvora", nome: "Atlas de Pólvora", tipo: "Arma de fogo (3 formas)", cor: "#e0a040",
+    img: "assets/img/armas/atlas_polvora.png", simbolo: "✹",
+    lore: null,
+    descricao: "Uma só arma que se monta em três formas: Gêmeas, Horizonte e Farol.",
+    resumo: "Uma arma, três formas.",
+    habilidades: [
+      { nome: "Gêmeas", desc: "" }, { nome: "Horizonte", desc: "" }, { nome: "Farol", desc: "" }
+    ],
+    numeros: [],
+    evolucao: "Níveis 1 a 5."
   }
 ];
 
@@ -342,7 +382,7 @@ const SECOES_MAPA = [
   },
   {
     id: "arsenal", logo: "assets/img/logo_arsenal.png", titulo: "Arsenal", tipo: "armas", largura: "cheia",
-    vazias: 4
+    vazias: 1
   }
 ];
 
@@ -685,7 +725,7 @@ const FICHAS = {
     ]
   },
   c4rn3s: {
-    "nome": "C4RN3S",
+    arma: "atlas_polvora", "nome": "C4RN3S",
     "sub": "C.4.R.N.3.S",
     "cor": "laranja",
     "img": "assets/img/personagens/c4rn3s.png",
@@ -718,7 +758,7 @@ const FICHAS = {
     ]
   },
   biruta: {
-    nome: "Biruta", sub: "Mercador das Ruínas", cor: "amarelo", img: "assets/img/personagens/biruta.png",
+    arma: "ultima_ruina", nome: "Biruta", sub: "Mercador das Ruínas", cor: "amarelo", img: "assets/img/personagens/biruta.png",
     info: [["Classe", "Profanado"]],
     secoes: [
       { titulo: "História", paragrafos: [
@@ -797,7 +837,7 @@ const FICHAS = {
     ]
   },
   vcp: {
-    nome: "VCP", sub: "Ferreiro de fogo", cor: "vermelho", img: "assets/img/personagens/vcp.png",
+    arma: "espada_vcp", nome: "VCP", sub: "Ferreiro de fogo", cor: "vermelho", img: "assets/img/personagens/vcp.png",
     frase: "Sem saber se foi salvo ou exilado.",
     secoes: [
       { titulo: "Quem é", paragrafos: [
@@ -810,7 +850,7 @@ const FICHAS = {
         "\"Quando eu estava na prisão, esperando meu julgamento e minha provável execução, repentinamente acordei dentro de um navio junto de pessoas desconhecidas, sem saber para onde estava indo e sem saber se fui salvo ou exilado.\""
       ] },
       { titulo: "Arma: espada e escudo", paragrafos: [
-        "Uma espada pesada que emite magma e um escudo que aguenta tudo. A wiki da arma chega quando ela entrar no mod."
+        "Uma espada pesada que emite magma e um escudo que aguenta tudo."
       ] }
     ]
   },
