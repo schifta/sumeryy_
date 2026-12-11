@@ -316,6 +316,8 @@ const SECOES_MAPA = [
         linhas: ["Cozinheiro apaixonado, detentor do tridente de Poseidon."] },
       { ficha: "gabriel", nome: "Gabriel", cor: "laranja", sub: "Anão fazendeiro (diz ele)", img: "assets/img/personagens/gabriel.png",
         linhas: ["Filho de um guerreiro anão. Carrega a foice de guerra do pai."] },
+      { ficha: "vcp", nome: "VCP", cor: "vermelho", sub: "Ferreiro de fogo", img: "assets/img/personagens/vcp.png",
+        linhas: ["Ferreiro da capital. Forjou as armas de uma revolução."] },
       { ficha: "wosm", nome: "Wosm", cor: "amarelo", sub: "Monge", img: "assets/img/cores_do_monge.png", pixel: true,
         linhas: ["Monge da Ca'ahp-Oei'rah, 28 anos."] },
       { ficha: "oldcat", nome: "OldCat", cor: "laranja", sub: "Ferreiro arcano", img: "assets/img/martelo_oldcat.png",
@@ -612,6 +614,24 @@ const FICHAS = {
       ] },
       { titulo: "Arma: a foice de guerra do pai", paragrafos: [
         "Forjada pelo velho guerreiro na tentativa desajeitada de fazer uma ferramenta de roça para o filho. Pesada demais para a lavoura e marcada por uma runa de colheita que, por ironia, só funciona na hora da briga."
+      ] }
+    ]
+  },
+  vcp: {
+    nome: "VCP", sub: "Ferreiro de fogo", cor: "vermelho", img: "assets/img/personagens/vcp.png",
+    frase: "Sem saber se foi salvo ou exilado.",
+    secoes: [
+      { titulo: "Quem é", paragrafos: [
+        "Um ferreiro com magias de fogo. Sua espada pode emitir magma, e ele é forte o suficiente para carregar essa espada pesada e um escudo que aguenta tudo."
+      ] },
+      { titulo: "História", paragrafos: [
+        "Vem de uma família de ferreiros da capital. Nunca se destacaram por terem os equipamentos mais poderosos ou os mais bonitos, porém todos eles eram feitos com todo esforço possível, pelo amor à forja que era passado de geração em geração, tornando incontestável a qualidade de cada equipamento.",
+        "O VCP cresceu nessa família e foi ensinado desde pequeno a transformar um pedaço de metal em um equipamento de qualidade. Quando se tornou adulto, sucedeu a forja da família e criava equipamentos para qualquer um que pagasse pelo serviço, seja nobre, civil ou criminoso.",
+        "Um dia, pessoas insatisfeitas com o rei o procuraram para forjar as armas da revolução. O pagamento era bom, então ele aceitou sem pensar duas vezes. Mas a revolução não durou muito: a organização foi descoberta pelo império e todos os seus integrantes foram presos, inclusive ele.",
+        "\"Quando eu estava na prisão, esperando meu julgamento e minha provável execução, repentinamente acordei dentro de um navio junto de pessoas desconhecidas, sem saber para onde estava indo e sem saber se fui salvo ou exilado.\""
+      ] },
+      { titulo: "Arma: espada e escudo", paragrafos: [
+        "Uma espada pesada que emite magma e um escudo que aguenta tudo. A wiki da arma chega quando ela entrar no mod."
       ] }
     ]
   },
