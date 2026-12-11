@@ -108,3 +108,10 @@
 }
 @media (max-width: 600px) { .quadro { top: 84px; } .ajuda { bottom: 80px; font-size: .7rem; } }
 .carta .retrato img.foto { object-fit: cover; }
+
+/* Seção sem logo em imagem (Bancadas) */
+.secao .logo-texto { height: auto; margin: 0; padding: 6px 28px; background: #000; border: 4px solid #f0a21a; color: #ffd24a;
+  font: 120px/1 "Bangers", Impact, sans-serif; letter-spacing: .06em; white-space: nowrap; }
+.cartas.bancadas .retrato { display: grid; place-items: center; }
+.cartas.bancadas .craft { grid-template-columns: repeat(3, 1fr); width: 80%; }
+.cartas.bancadas .craft div { height: auto; aspect-ratio: 1; }

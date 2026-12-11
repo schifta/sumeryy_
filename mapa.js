@@ -73,11 +73,18 @@ function montarSecoes() {
         img: a.img, pixel: a.pixel, linhas: [a.resumo]
       }));
       corpo = `<div class="cartas">${cartas.join("")}${cartaOculta("Em breve").repeat(s.vazias || 0)}</div>`;
+    } else if (s.tipo === "bancadas" && typeof BAL !== "undefined") {
+      const itens = [...BAL.S.map((b) => ({ id: b.id, nome: b.n, g: b.g, linha: b.who.split(".")[0] + "." })),
+        { id: "petala", nome: "Pétala de Lírio Negro", g: ["W","N","E","N","Ns","N","E","N","W"], linha: "Sobe a Black Lily um nível." }];
+      corpo = `<div class="cartas bancadas">${itens.map((b) => `<div class="carta clicavel" style="--c:#ff9a3a" data-bancada="${b.id}">
+        <div class="retrato">${b.g ? BAL.craft(b.g).replace(/<p class="leg">.*?<\/p>/, "") : '<span class="inicial">⚙</span>'}</div>
+        <div class="nome">${esc(b.nome)}</div><div class="linhas"><p>${esc(b.linha)}</p></div><span class="selo-wiki">abrir wiki</span></div>`).join("")}</div>`;
     }
 
     const el = document.createElement("section");
     el.className = `secao ${s.largura === "cheia" ? "cheia" : ""}`;
-    el.innerHTML = `<img class="logo" src="${esc(s.logo)}" alt="${esc(s.titulo)}"><div class="secao-dentro">${corpo}</div>`;
+    const logo = s.logo ? `<img class="logo" src="${esc(s.logo)}" alt="${esc(s.titulo)}">` : `<h2 class="logo logo-texto">${esc(s.titulo)}</h2>`;
+    el.innerHTML = `${logo}<div class="secao-dentro">${corpo}</div>`;
     mundo.appendChild(el);
   }
   // Armas sem imagem: mostra o símbolo grande na cor da arma
@@ -107,8 +114,8 @@ quadro.addEventListener("pointerdown", (e) => {
   quadro.setPointerCapture(e.pointerId);
   ponteiros.set(e.pointerId, { x: e.clientX, y: e.clientY });
   moveu = 0;
-  const cartao = e.target.closest("[data-arma], [data-ficha]");
-  if (ponteiros.size === 1) armaTocada = cartao ? (cartao.dataset.ficha ? "ficha:" + cartao.dataset.ficha : cartao.dataset.arma) : null;
+  const cartao = e.target.closest("[data-arma], [data-ficha], [data-bancada]");
+  if (ponteiros.size === 1) armaTocada = cartao ? (cartao.dataset.ficha ? "ficha:" + cartao.dataset.ficha : cartao.dataset.bancada ? "bancada:" + cartao.dataset.bancada : cartao.dataset.arma) : null;
   quadro.classList.add("arrastando");
   if (ponteiros.size === 2) {
     const [p1, p2] = [...ponteiros.values()];
@@ -141,7 +148,9 @@ quadro.addEventListener("pointermove", (e) => {
 function soltar(e) {
   // Toque rápido numa arma (sem arrastar) abre a wiki
   if (e.type === "pointerup" && ponteiros.size === 1 && armaTocada && moveu < 6) {
-    if (armaTocada.startsWith("ficha:")) abrirFicha(armaTocada.slice(6)); else abrirWiki(armaTocada);
+    if (armaTocada.startsWith("ficha:")) abrirFicha(armaTocada.slice(6));
+    else if (armaTocada.startsWith("bancada:")) abrirBancada(armaTocada.slice(8));
+    else abrirWiki(armaTocada);
   }
   armaTocada = null;
   ponteiros.delete(e.pointerId);

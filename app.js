@@ -121,6 +121,8 @@ function montarArmas() {
   }
 }
 
+let wikiNivel = 5;
+
 function abrirWiki(id) {
   const arma = ARMAS.find((a) => a.id === id);
   if (!arma) return;
@@ -151,20 +153,42 @@ function abrirWiki(id) {
       `</table>`;
   }
 
-  html += `<h4>Habilidades</h4>` + arma.habilidades.map((h) =>
-    `<div class="habilidade"><b>${esc(h.nome)}</b><span>${esc(h.desc)}</span></div>`).join("");
+  const bal = typeof BAL !== "undefined" && BAL.porId[arma.id];
+  const nivel = wikiNivel;
+  if (arma.habilidades.length) {
+    html += `<h4>Habilidades</h4>` + arma.habilidades.map((h) =>
+      `<div class="habilidade"><b>${esc(h.nome)}</b><span>${esc(h.desc)}</span></div>`).join("");
+  } else if (bal) {
+    html += `<h4>Habilidades (nível ${nivel})</h4>` + bal.ab.map((a) =>
+      `<div class="habilidade"><b>${esc(a[0])}</b><span>${esc(BAL.T(a[1], nivel))}</span></div>`).join("");
+  }
 
-  if (arma.numeros.length) {
+  if (bal) {
+    const lv = [1, 2, 3, 4, 5];
+    html += `<h4>Balanceamento</h4><div class="niveis" role="group" aria-label="Nível">Nível ${lv.map((l) =>
+      `<button type="button" data-nivel="${l}" aria-pressed="${l === nivel}">${l}</button>`).join("")}</div>`;
+    html += `<div class="rolagem"><table><tr><th></th>${lv.map((l) => `<th class="num${l === nivel ? " on" : ""}">Nv ${l}</th>`).join("")}</tr>` +
+      bal.st.map((r) => `<tr><td>${esc(r[1])}</td>${lv.map((l) => `<td class="num${l === nivel ? " on" : ""}">${BAL.unit(BAL.v(r[0], l), r[2])}</td>`).join("")}</tr>`).join("") +
+      (bal.fx.length ? `<tr><th colspan="6" class="fixo">Iguais em todo nível</th></tr>` + bal.fx.map((r) =>
+        `<tr><td>${esc(r[1])}</td><td class="num" colspan="5">${BAL.unit(BAL.v(r[0], 1), r[2])}</td></tr>`).join("") : "") +
+      `</table></div><p class="nota">Valores atuais da configuração do mod (11/12). O admin pode mudar em jogo com /schiftaswords.</p>`;
+    html += `<h4>Como sobe de nível</h4><p>${esc(bal.how)}</p>`;
+  } else if (arma.numeros.length) {
     html += `<h4>Números</h4><table><tr><th></th><th class="num">Nível 1</th><th class="num">Nível 5</th></tr>` +
       arma.numeros.map(([n, a, b]) => `<tr><td>${esc(n)}</td><td class="num">${esc(a)}</td><td class="num">${esc(b)}</td></tr>`).join("") +
       `</table><p class="nota">Valores da configuração do mod. Podem mudar com o balanceamento.</p>`;
   }
 
-  html += `<h4>Evolução</h4><p>${esc(arma.evolucao)}</p>`;
+  if (!bal) html += `<h4>Evolução</h4><p>${esc(arma.evolucao)}</p>`;
 
   document.getElementById("wiki-conteudo").innerHTML = html;
-  if (!wiki.open) wiki.showModal();
-  wiki.scrollTop = 0;
+  document.querySelectorAll("#wiki-conteudo [data-nivel]").forEach((b) => b.addEventListener("click", () => {
+    wikiNivel = +b.dataset.nivel;
+    const topo = document.getElementById("wiki").scrollTop;
+    abrirWiki(id);
+    document.getElementById("wiki").scrollTop = topo;
+  }));
+  if (!wiki.open) { wiki.showModal(); wiki.scrollTop = 0; }
 }
 
 // Ficha de personagem (mapa grande): usa a mesma janela da wiki
@@ -249,3 +273,22 @@ if (existe("mapa-nos")) montarMapa();
 if (existe("grade-armas")) montarArmas();
 if (existe("wiki")) prepararWiki();
 if (existe("versao")) carregarDownloads();
+
+// ------------------------------------------------------------ Bancadas (mapa grande)
+function abrirBancada(id) {
+  const wiki = document.getElementById("wiki");
+  wiki.style.setProperty("--cor", "#ff9a3a");
+  let html;
+  if (id === "petala") {
+    html = `<div class="bancada-topo">${BAL.craft(["W","N","E","N","Ns","N","E","N","W"])}<div><p class="tipo">Item de evolução</p><h2>Pétala de Lírio Negro</h2>
+      <p>Receita na bancada de trabalho comum. Cada pétala sobe a Black Lily um nível: segure a espada, ponha a pétala na mão secundária, agache e clique com o botão direito.</p></div></div>`;
+  } else {
+    const s = BAL.S.find((x) => x.id === id);
+    if (!s) return;
+    html = `<div class="bancada-topo">${s.g ? BAL.craft(s.g) : ""}<div><p class="tipo">Bancada</p><h2>${s.n}</h2><p>${s.who}</p></div></div>
+      <ul>${s.facts.map((x) => `<li>${x}</li>`).join("")}</ul>${s.more()}`;
+  }
+  document.getElementById("wiki-conteudo").innerHTML = `<div class="bancada">${html}</div>`;
+  if (!wiki.open) wiki.showModal();
+  wiki.scrollTop = 0;
+}

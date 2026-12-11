@@ -197,3 +197,21 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .ligacao { cursor: pointer; }
 
 .rodape { text-align: center; color: var(--texto-2); padding: 60px 20px 40px; font-size: .9rem; }
+
+/* Balanceamento por nível e bancadas (wiki) */
+.wiki .niveis { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin: 0 0 10px; color: var(--texto-2); }
+.wiki .niveis button { width: 40px; height: 40px; border-radius: 6px; border: 1px solid var(--cor); background: transparent; color: var(--texto); font-weight: 700; cursor: pointer; }
+.wiki .niveis button[aria-pressed="true"] { background: var(--cor); color: #111; }
+.wiki .rolagem { overflow-x: auto; }
+.wiki td.on, .wiki th.on { color: var(--cor); font-weight: 700; }
+.wiki th.fixo { text-align: left; color: var(--texto-2); font-weight: 500; padding-top: 14px; }
+.bancada-topo { display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap; margin-bottom: 12px; }
+.craft { display: grid; grid-template-columns: repeat(3, 44px); gap: 4px; padding: 6px; background: #1b1916; border-radius: 6px; width: max-content; }
+.craft div { height: 44px; border-radius: 3px; display: grid; place-items: center; font-weight: 700; color: #1a1714; background: #2c2a30; }
+.bancada .leg { font-size: .85rem; color: var(--texto-2); max-width: 20em; }
+.bancada .box { border: 1px solid #ffffff22; border-radius: 8px; padding: 10px 12px; margin-top: 12px; }
+.bancada .grid2 { display: grid; gap: 8px; }
+.bancada .scroll { overflow-x: auto; }
+.bancada .tag { display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: .8rem; background: #ff9a3a22; color: #ffb36b; margin: 2px; }
+.bancada .tag.m { background: #b98bff22; color: #cdb4ff; }
+.bancada table { font-size: .9rem; }

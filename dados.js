@@ -250,6 +250,27 @@ const ARMAS = [
       ["Recarga da barragem", "15 s", "11 s"]
     ],
     evolucao: "Níveis 1 a 5."
+  },
+  {
+    dono: "VCP", id: "espada_vcp", nome: "Espada e Escudo do Pai do VCP", tipo: "Espada e escudo", cor: "#ff6a2a",
+    img: "assets/img/personagens/vcp.png", simbolo: "🗡",
+    lore: ["A obra-prima do pai: um metal desconhecido, comprado de um mercador viajante. Estranhamente afiada, nunca perde o fio."],
+    resumo: "Espada pesada com escudo que nunca quebra. Sem o escudo ela fica mais rápida; com ele, abre uma cratera de magma.",
+    habilidades: [], numeros: [], evolucao: ""
+  },
+  {
+    dono: "Biruta", id: "ultima_ruina", nome: "Última Ruína", tipo: "Espada", cor: "#9b5cff",
+    img: "assets/img/personagens/biruta.png", simbolo: "✠",
+    lore: ["Foi uma espada abençoada, feita para enfrentar criaturas das trevas. A energia do espírito estilhaçou sua luz e corrompeu o metal."],
+    resumo: "Espada corrompida que avança como um vulto, lê o combate em runas e desperta quando o dono está quase caindo.",
+    habilidades: [], numeros: [], evolucao: ""
+  },
+  {
+    dono: "C4RN3S", id: "atlas_polvora", nome: "Atlas de Pólvora", tipo: "Pistolas / Rifle / Lançador", cor: "#ffb13a",
+    img: "assets/img/personagens/c4rn3s.png", simbolo: "✹",
+    lore: ["Feitas para quem quer conhecer cada canto do mundo."],
+    resumo: "Arma de fogo com três formas: duas pistolas, um rifle de longa distância e um lançador explosivo que revela inimigos e minérios.",
+    habilidades: [], numeros: [], evolucao: ""
   }
 ];
 
@@ -342,7 +363,10 @@ const SECOES_MAPA = [
   },
   {
     id: "arsenal", logo: "assets/img/logo_arsenal.png", titulo: "Arsenal", tipo: "armas", largura: "cheia",
-    vazias: 4
+    vazias: 1
+  },
+  {
+    id: "bancadas", titulo: "Bancadas", tipo: "bancadas", largura: "cheia"
   }
 ];
 
