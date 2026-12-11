@@ -262,7 +262,7 @@ const ARMAS = [
   {
     dono: "Biruta", id: "ultima_ruina", nome: "Última Ruína", tipo: "Espada", cor: "#9b5cff",
     img: "assets/img/armas/ultima_ruina.png", simbolo: "✠",
-    descricao: "Pedra em ruínas tomada pelo roxo, com uma luz dourada que ainda luta lá dentro.",
+    descricao: "A cicatriz dourada de uma espada profanada.",
     lore: ["Foi uma espada abençoada, feita para enfrentar criaturas das trevas. A energia do espírito estilhaçou sua luz e corrompeu o metal."],
     resumo: "Espada corrompida que avança como um vulto, lê o combate em runas e desperta quando o dono está quase caindo.",
     habilidades: [], numeros: [], evolucao: ""
