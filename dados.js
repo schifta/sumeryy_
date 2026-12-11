@@ -160,7 +160,7 @@ const ARMAS = [
     evolucao: "Níveis 1 a 5."
   },
   {
-    id: "cajado_sangue", nome: "Cajado de Sangue", tipo: "Cajado / Foice / Lança", cor: "#c42a2a",
+    dono: "0_foco", id: "cajado_sangue", nome: "Cajado de Sangue", tipo: "Cajado / Foice / Lança", cor: "#c42a2a",
     img: "assets/img/armas/cajado_sangue.png", simbolo: "♦",
     lore: null,
     descricao: "Uma arma que não se decide, e é por isso que é perigosa. Como cajado, alimenta a magia de sangue e enche a reserva de mana. Num piscar vira foice, no outro vira lança, e nas formas de lâmina cada golpe devolve um pouco de vida a quem a empunha.",
@@ -237,15 +237,18 @@ const ARMAS = [
       "Um dia, um grupo de artistas marciais passou pela vila e se assentou por um tempo. Wosm se apaixonou pela luta com chutes e golpes rápidos, tentou aprender sozinho enquanto observava, e logo quis dedicar a vida a essa arte de defesa pessoal. Despediu-se dos pais e seguiu com o grupo, que voltava para sua base nas montanhas.",
       "Anos se passaram, e Wosm se tornou oficialmente monge da arte da Ca'ahp-Oei'rah. Agora, com 28 anos, vaga pelo mundo para fazer sua própria montanha-lar, onde fará base para ensinar seus discípulos."
     ],
-    descricao: "Duas faixas enroladas nas mãos, uma amarela e uma azul. Não têm fio nem peso, mas nas mãos certas viram a arma mais paciente que existe: golpes calmos que se somam até a Meia Lua girar com o dobro da força.",
+    descricao: "Duas faixas enroladas nas mãos, uma amarela e uma azul. Não têm fio nem peso, mas nas mãos certas viram a arma mais paciente que existe: seis golpes calmos em sequência e, quando a paciência acaba, uma chuva de socos tão rápida que parece ter seis braços.",
     resumo: "Luta com as mãos, num estilo calmo e paciente.",
     habilidades: [
-      { nome: "A Arte Reativa", desc: "Passiva com tempo de carga: prestando atenção no inimigo, Wosm esquiva e nega o 2º golpe. Pode ser ensinada." },
-      { nome: "Ginga", desc: "Posição de defesa: aumenta a defesa e o alcance, mas o movimento cai pela metade (como mirar com um arco)." },
-      { nome: "Meia Lua", desc: "Golpe especial com dano crítico: um giro que joga o inimigo alguns blocos para o lado, com tontura e lentidão." },
-      { nome: "Fervor da Roda", desc: "Quanto mais golpes seguidos, maior o dano da Meia Lua, até 2x." }
+      { nome: "Combo de 6 golpes", desc: "Os ataques seguem uma sequência de seis golpes de mão, num ritmo calmo e preciso." },
+      { nome: "Barragem (botão direito)", desc: "Uma chuva de socos, um a cada instante, com seis braços fantasmas translúcidos e uma rajada de vento em volta." },
+      { nome: "Fervor da Roda", desc: "Golpes seguidos e pacientes aumentam a força da habilidade." }
     ],
-    numeros: [],
+    numeros: [
+      ["Dano", "6", "12"],
+      ["Velocidade de ataque", "2,2", "2,6"],
+      ["Recarga da barragem", "15 s", "11 s"]
+    ],
     evolucao: "Níveis 1 a 5."
   }
 ];
@@ -296,19 +299,20 @@ const SECOES_MAPA = [
   {
     id: "personagens", logo: "assets/img/logo_personagens.png", titulo: "Personagens", tipo: "cartas",
     cartas: [
+      { ficha: "deus", nome: "Deus", cor: "ouro", sub: "O criador", linhas: ["Amor, bondade e paciência. O senso de humor é outra história."] },
       { ficha: "summer", nome: "Summer", cor: "amarelo", sub: "A líder", linhas: ["Enviada por Deus para ressuscitar Aurora."] },
       { ficha: "cornelia", nome: "Cornélia", cor: "vermelho", sub: "???", linhas: ["Quando pisou em Aurora, os habitantes sumiram."] },
       { ficha: "luminus", nome: "Luminus", cor: "azul", sub: "Caçador de relíquias", linhas: ["Perdeu as memórias e acordou num barco a caminho de Aurora."] },
-      { ficha: "slime_san", nome: "Slime San", cor: "verde", sub: "F. Arcano", linhas: ["Antigo Rei do Conhecimento, hoje metade slime, metade ghoul."] },
+      { ficha: "slime_san", nome: "Slime San", cor: "verde", sub: "F. Arcano", img: "assets/img/personagens/slime_san.png", linhas: ["Antigo Rei do Conhecimento, hoje metade slime, metade ghoul."] },
       { ficha: "berreta", nome: "Berreta", cor: "rosa", sub: "O Sorriso Costurado", linhas: ["Morto-vivo da Horda que mata pela reação."] },
       { ficha: "schifta", nome: "Schifta", cor: "roxo", sub: "O bardo",
         linhas: ["Sua alma está vinculada à Black Lily."] },
       { ficha: "suetam", nome: "Suetam", cor: "azul", sub: "suetam7w7", img: "assets/img/personagens/suetam.png", linhas: ["O homem fadado a morrer todos os dias para continuar vivendo."] },
       { ficha: "c4rn3s", nome: "C4RN3S", cor: "laranja", sub: "Constructo explorador", img: "assets/img/personagens/c4rn3s.png",
         linhas: ["Não sei se sou humano. Mas sei que quero conhecer este mundo."] },
-      { ficha: "biruta", nome: "Biruta", cor: "amarelo", sub: "Mercador das Ruínas", img: "assets/img/personagens/biruta.jpg",
+      { ficha: "biruta", nome: "Biruta", cor: "amarelo", sub: "Mercador das Ruínas", img: "assets/img/personagens/biruta.png",
         linhas: ["Ex-detetive e mercador de relíquias fundido a um espírito antigo."] },
-      { ficha: "kaleu", nome: "Kaleu", cor: "vermelho", sub: "0_foco", img: "assets/img/personagens/kaleu.jpg",
+      { ficha: "kaleu", nome: "Kaleu", cor: "vermelho", sub: "0_foco", img: "assets/img/personagens/0_foco.png",
         linhas: ["De linhagem vampírica, fugiu do reino levando um orbe de sangue no olho."] },
       { ficha: "aurel_veyr", nome: "Aurel Veyr", cor: "roxo", sub: "O Cavalheiro do Último Limiar",
         linhas: ["Feiticeiro ligado ao Arcano XIII que atravessou um ritual para este mundo."] },
@@ -316,6 +320,8 @@ const SECOES_MAPA = [
         linhas: ["Cozinheiro apaixonado, detentor do tridente de Poseidon."] },
       { ficha: "gabriel", nome: "Gabriel", cor: "laranja", sub: "Anão fazendeiro (diz ele)", img: "assets/img/personagens/gabriel.png",
         linhas: ["Filho de um guerreiro anão. Carrega a foice de guerra do pai."] },
+      { ficha: "vcp", nome: "VCP", cor: "vermelho", sub: "Ferreiro de fogo", img: "assets/img/personagens/vcp.png",
+        linhas: ["Ferreiro da capital. Forjou as armas de uma revolução."] },
       { ficha: "wosm", nome: "Wosm", cor: "amarelo", sub: "Monge", img: "assets/img/cores_do_monge.png", pixel: true,
         linhas: ["Monge da Ca'ahp-Oei'rah, 28 anos."] },
       { ficha: "oldcat", nome: "OldCat", cor: "laranja", sub: "Ferreiro arcano", img: "assets/img/martelo_oldcat.png",
@@ -564,6 +570,23 @@ const CAPITULOS_SUETAM = [
 ];
 
 const FICHAS = {
+  deus: {
+    nome: "Deus", sub: "O criador", cor: "ouro",
+    frase: "Paciência também é uma forma de amor.",
+    secoes: [
+      { titulo: "Quem é", paragrafos: [
+        "Deus é um ser de amor, bondade e paciência. Não tem pressa com nada: viu Aurora nascer, crescer e se tornar uma cidade renomada, viu seus habitantes sumirem quando Cornélia pisou naquelas terras, e esperou. Para ele, nenhuma história termina enquanto ainda há alguém para continuá-la.",
+        "Ama cada animal e cada criatura viva, do menor besouro ao maior leviatã. Conhece cada um pelo nome, se alegra quando um filhote nasce e sente de verdade quando alguém se perde. Para ele não existe criatura pequena demais para merecer cuidado."
+      ] },
+      { titulo: "O senso de humor", paragrafos: [
+        "Seu senso de humor é completamente quebrado. Ri das próprias piadas antes de terminar de contá-las, acha graça em trocadilhos que só ele entende e, de vez em quando, responde a uma oração com uma charada. Quem convive com ele aprende que até a piada mais sem graça vem carregada de carinho."
+      ] },
+      { titulo: "Nova Aurora", paragrafos: [
+        "Quando Aurora ficou vazia, Deus não a abandonou. Mandou Summer, uma líder impressionante, para ressuscitar a cidade, e junto com ela vieram novos habitantes, que desconhecem a origem de quem os trouxe, mas sabem que ele é poderoso."
+      ] },
+      { titulo: "Arma", paragrafos: ["Ainda é um mistério."] }
+    ]
+  },
   summer: {
     nome: "Summer", sub: "A líder", cor: "amarelo",
     secoes: [{ titulo: "História", paragrafos: [
@@ -592,7 +615,7 @@ const FICHAS = {
     ]
   },
   slime_san: {
-    nome: "Slime San", sub: "F. Arcano", cor: "verde",
+    nome: "Slime San", sub: "F. Arcano", cor: "verde", img: "assets/img/personagens/slime_san.png",
     secoes: [
       { titulo: "História", paragrafos: [
         "Slime nem sempre foi um slime, e nem mesmo pertence a este universo. Originalmente era uma entidade que poderia ser chamada de Rei do Conhecimento: um dos seres mais poderosos do universo, que dominava toda a essência da magia, das runas, dos feitiços e dos encantamentos. Por sua enorme fome por conhecimento, os antigos o apelidaram de Ghoul of Knowledge.",
@@ -687,7 +710,7 @@ const FICHAS = {
     ]
   },
   biruta: {
-    nome: "Biruta", sub: "Mercador das Ruínas", cor: "amarelo", img: "assets/img/personagens/biruta.jpg",
+    nome: "Biruta", sub: "Mercador das Ruínas", cor: "amarelo", img: "assets/img/personagens/biruta.png",
     info: [["Classe", "Profanado"]],
     secoes: [
       { titulo: "História", paragrafos: [
@@ -706,7 +729,7 @@ const FICHAS = {
     ]
   },
   kaleu: {
-    nome: "Kaleu", sub: "0_foco", cor: "vermelho", img: "assets/img/personagens/kaleu.jpg",
+    nome: "Kaleu", sub: "0_foco", cor: "vermelho", img: "assets/img/personagens/0_foco.png", arma: "cajado_sangue",
     info: [["Linhagem", "Vampírica"], ["Apelido", "0_foco"]],
     secoes: [
       { titulo: "História", paragrafos: [
@@ -765,10 +788,36 @@ const FICHAS = {
       ] }
     ]
   },
+  vcp: {
+    nome: "VCP", sub: "Ferreiro de fogo", cor: "vermelho", img: "assets/img/personagens/vcp.png",
+    frase: "Sem saber se foi salvo ou exilado.",
+    secoes: [
+      { titulo: "Quem é", paragrafos: [
+        "Um ferreiro com magias de fogo. Sua espada pode emitir magma, e ele é forte o suficiente para carregar essa espada pesada e um escudo que aguenta tudo."
+      ] },
+      { titulo: "História", paragrafos: [
+        "Vem de uma família de ferreiros da capital. Nunca se destacaram por terem os equipamentos mais poderosos ou os mais bonitos, porém todos eles eram feitos com todo esforço possível, pelo amor à forja que era passado de geração em geração, tornando incontestável a qualidade de cada equipamento.",
+        "O VCP cresceu nessa família e foi ensinado desde pequeno a transformar um pedaço de metal em um equipamento de qualidade. Quando se tornou adulto, sucedeu a forja da família e criava equipamentos para qualquer um que pagasse pelo serviço, seja nobre, civil ou criminoso.",
+        "Um dia, pessoas insatisfeitas com o rei o procuraram para forjar as armas da revolução. O pagamento era bom, então ele aceitou sem pensar duas vezes. Mas a revolução não durou muito: a organização foi descoberta pelo império e todos os seus integrantes foram presos, inclusive ele.",
+        "\"Quando eu estava na prisão, esperando meu julgamento e minha provável execução, repentinamente acordei dentro de um navio junto de pessoas desconhecidas, sem saber para onde estava indo e sem saber se fui salvo ou exilado.\""
+      ] },
+      { titulo: "Arma: espada e escudo", paragrafos: [
+        "Uma espada pesada que emite magma e um escudo que aguenta tudo. A wiki da arma chega quando ela entrar no mod."
+      ] }
+    ]
+  },
   wosm: {
     nome: "Wosm", sub: "Monge da Ca'ahp-Oei'rah", cor: "amarelo", arma: "cores_do_monge",
     info: [["Idade", "28 anos"]],
-    secoes: [{ titulo: "História", paragrafos: null, daArma: true }]
+    secoes: [
+      { titulo: "História", paragrafos: null, daArma: true },
+      { titulo: "Habilidades (da ficha)", lista: [
+        "A Arte Reativa: passiva com tempo de carga; prestando atenção no inimigo, esquiva e nega o 2º golpe. Pode ser ensinada.",
+        "Ginga: posição de defesa que aumenta a defesa e o alcance, mas reduz o movimento pela metade.",
+        "Meia Lua: giro com chute na têmpora, crítico, que joga o alvo para o lado com tontura e lentidão.",
+        "Fervor da Roda: quanto mais golpes seguidos, maior o dano do golpe especial, até 2x."
+      ] }
+    ]
   },
   oldcat: {
     nome: "OldCat", sub: "Ferreiro arcano", cor: "laranja", arma: "martelo_oldcat",
