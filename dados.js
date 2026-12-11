@@ -160,7 +160,7 @@ const ARMAS = [
     evolucao: "Níveis 1 a 5."
   },
   {
-    id: "cajado_sangue", nome: "Cajado de Sangue", tipo: "Cajado / Foice / Lança", cor: "#c42a2a",
+    dono: "0_foco", id: "cajado_sangue", nome: "Cajado de Sangue", tipo: "Cajado / Foice / Lança", cor: "#c42a2a",
     img: "assets/img/armas/cajado_sangue.png", simbolo: "♦",
     lore: null,
     descricao: "Uma arma que não se decide, e é por isso que é perigosa. Como cajado, alimenta a magia de sangue e enche a reserva de mana. Num piscar vira foice, no outro vira lança, e nas formas de lâmina cada golpe devolve um pouco de vida a quem a empunha.",
@@ -237,15 +237,18 @@ const ARMAS = [
       "Um dia, um grupo de artistas marciais passou pela vila e se assentou por um tempo. Wosm se apaixonou pela luta com chutes e golpes rápidos, tentou aprender sozinho enquanto observava, e logo quis dedicar a vida a essa arte de defesa pessoal. Despediu-se dos pais e seguiu com o grupo, que voltava para sua base nas montanhas.",
       "Anos se passaram, e Wosm se tornou oficialmente monge da arte da Ca'ahp-Oei'rah. Agora, com 28 anos, vaga pelo mundo para fazer sua própria montanha-lar, onde fará base para ensinar seus discípulos."
     ],
-    descricao: "Duas faixas enroladas nas mãos, uma amarela e uma azul. Não têm fio nem peso, mas nas mãos certas viram a arma mais paciente que existe: golpes calmos que se somam até a Meia Lua girar com o dobro da força.",
+    descricao: "Duas faixas enroladas nas mãos, uma amarela e uma azul. Não têm fio nem peso, mas nas mãos certas viram a arma mais paciente que existe: seis golpes calmos em sequência e, quando a paciência acaba, uma chuva de socos tão rápida que parece ter seis braços.",
     resumo: "Luta com as mãos, num estilo calmo e paciente.",
     habilidades: [
-      { nome: "A Arte Reativa", desc: "Passiva com tempo de carga: prestando atenção no inimigo, Wosm esquiva e nega o 2º golpe. Pode ser ensinada." },
-      { nome: "Ginga", desc: "Posição de defesa: aumenta a defesa e o alcance, mas o movimento cai pela metade (como mirar com um arco)." },
-      { nome: "Meia Lua", desc: "Golpe especial com dano crítico: um giro que joga o inimigo alguns blocos para o lado, com tontura e lentidão." },
-      { nome: "Fervor da Roda", desc: "Quanto mais golpes seguidos, maior o dano da Meia Lua, até 2x." }
+      { nome: "Combo de 6 golpes", desc: "Os ataques seguem uma sequência de seis golpes de mão, num ritmo calmo e preciso." },
+      { nome: "Barragem (botão direito)", desc: "Uma chuva de socos, um a cada instante, com seis braços fantasmas translúcidos e uma rajada de vento em volta." },
+      { nome: "Fervor da Roda", desc: "Golpes seguidos e pacientes aumentam a força da habilidade." }
     ],
-    numeros: [],
+    numeros: [
+      ["Dano", "6", "12"],
+      ["Velocidade de ataque", "2,2", "2,6"],
+      ["Recarga da barragem", "15 s", "11 s"]
+    ],
     evolucao: "Níveis 1 a 5."
   }
 ];
@@ -299,13 +302,15 @@ const SECOES_MAPA = [
       { ficha: "summer", nome: "Summer", cor: "amarelo", sub: "A líder", linhas: ["Enviada por Deus para ressuscitar Aurora."] },
       { ficha: "cornelia", nome: "Cornélia", cor: "vermelho", sub: "???", linhas: ["Quando pisou em Aurora, os habitantes sumiram."] },
       { ficha: "luminus", nome: "Luminus", cor: "azul", sub: "Caçador de relíquias", linhas: ["Perdeu as memórias e acordou num barco a caminho de Aurora."] },
-      { ficha: "slime_san", nome: "Slime San", cor: "verde", sub: "F. Arcano", linhas: ["Antigo Rei do Conhecimento, hoje metade slime, metade ghoul."] },
+      { ficha: "slime_san", nome: "Slime San", cor: "verde", sub: "F. Arcano", img: "assets/img/personagens/slime_san.png", linhas: ["Antigo Rei do Conhecimento, hoje metade slime, metade ghoul."] },
       { ficha: "berreta", nome: "Berreta", cor: "rosa", sub: "O Sorriso Costurado", linhas: ["Morto-vivo da Horda que mata pela reação."] },
       { ficha: "schifta", nome: "Schifta", cor: "roxo", sub: "O bardo",
         linhas: ["Sua alma está vinculada à Black Lily."] },
       { ficha: "suetam", nome: "Suetam", cor: "azul", sub: "suetam7w7", img: "assets/img/personagens/suetam.png", linhas: ["O homem fadado a morrer todos os dias para continuar vivendo."] },
       { ficha: "c4rn3s", nome: "C4RN3S", cor: "laranja", sub: "Constructo explorador", img: "assets/img/personagens/c4rn3s.png",
         linhas: ["Não sei se sou humano. Mas sei que quero conhecer este mundo."] },
+      { ficha: "biruta", nome: "Biruta", cor: "amarelo", sub: "???", img: "assets/img/personagens/biruta.png", linhas: ["História ainda não escrita."] },
+      { ficha: "0_foco", nome: "0_foco", cor: "vermelho", sub: "Dono do Cajado de Sangue", img: "assets/img/personagens/0_foco.png", linhas: ["História ainda não escrita."] },
       { ficha: "draco", nome: "Draco", cor: "azul", sub: "Dragão do mar abissal", img: "assets/img/personagens/draco.png",
         linhas: ["Cozinheiro apaixonado, detentor do tridente de Poseidon."] },
       { ficha: "gabriel", nome: "Gabriel", cor: "laranja", sub: "Anão fazendeiro (diz ele)", img: "assets/img/personagens/gabriel.png",
@@ -317,7 +322,7 @@ const SECOES_MAPA = [
       { ficha: "morth", nome: "Morth", cor: "laranja", sub: "Artífice", linhas: ["Pai de Wosm."] },
       { ficha: "fenna", nome: "Fenna", cor: "roxo", sub: "Falecida", linhas: ["Esposa de OldCat. Dá nome à runa do martelo."] }
     ],
-    vazias: 4
+    vazias: 2
   },
   {
     id: "lugares", logo: "assets/img/logo_lugares.png", titulo: "Lugares", tipo: "lugares",
@@ -469,7 +474,7 @@ const FICHAS = {
     ]
   },
   slime_san: {
-    nome: "Slime San", sub: "F. Arcano", cor: "verde",
+    nome: "Slime San", sub: "F. Arcano", cor: "verde", img: "assets/img/personagens/slime_san.png",
     secoes: [
       { titulo: "História", paragrafos: [
         "Slime nem sempre foi um slime, e nem mesmo pertence a este universo. Originalmente era uma entidade que poderia ser chamada de Rei do Conhecimento: um dos seres mais poderosos do universo, que dominava toda a essência da magia, das runas, dos feitiços e dos encantamentos. Por sua enorme fome por conhecimento, os antigos o apelidaram de Ghoul of Knowledge.",
@@ -563,6 +568,14 @@ const FICHAS = {
       }
     ]
   },
+  biruta: {
+    nome: "Biruta", sub: "???", cor: "amarelo", img: "assets/img/personagens/biruta.png",
+    secoes: [{ titulo: "História", paragrafos: ["História ainda não escrita."] }]
+  },
+  "0_foco": {
+    nome: "0_foco", sub: "Dono do Cajado de Sangue", cor: "vermelho", img: "assets/img/personagens/0_foco.png", arma: "cajado_sangue",
+    secoes: [{ titulo: "História", paragrafos: ["História ainda não escrita."] }]
+  },
   draco: {
     nome: "Draco", sub: "Dragão do mar abissal", cor: "azul", img: "assets/img/personagens/draco.png",
     info: [["Detentor de", "Tridente de Poseidon"]],
@@ -587,7 +600,15 @@ const FICHAS = {
   wosm: {
     nome: "Wosm", sub: "Monge da Ca'ahp-Oei'rah", cor: "amarelo", arma: "cores_do_monge",
     info: [["Idade", "28 anos"]],
-    secoes: [{ titulo: "História", paragrafos: null, daArma: true }]
+    secoes: [
+      { titulo: "História", paragrafos: null, daArma: true },
+      { titulo: "Habilidades (da ficha)", lista: [
+        "A Arte Reativa: passiva com tempo de carga; prestando atenção no inimigo, esquiva e nega o 2º golpe. Pode ser ensinada.",
+        "Ginga: posição de defesa que aumenta a defesa e o alcance, mas reduz o movimento pela metade.",
+        "Meia Lua: giro com chute na têmpora, crítico, que joga o alvo para o lado com tontura e lentidão.",
+        "Fervor da Roda: quanto mais golpes seguidos, maior o dano do golpe especial, até 2x."
+      ] }
+    ]
   },
   oldcat: {
     nome: "OldCat", sub: "Ferreiro arcano", cor: "laranja", arma: "martelo_oldcat",
