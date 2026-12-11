@@ -572,19 +572,26 @@ const CAPITULOS_SUETAM = [
 const FICHAS = {
   deus: {
     nome: "Deus", sub: "O criador", cor: "ouro",
-    frase: "Paciência também é uma forma de amor.",
+    frase: "Nenhuma criatura é pequena demais para ser amada. Nem a galinha que atravessa a rua sem motivo.",
+    info: [["Natureza", "Criador de todas as coisas"], ["Arma", "Ainda não revelada"]],
     secoes: [
       { titulo: "Quem é", paragrafos: [
-        "Deus é um ser de amor, bondade e paciência. Não tem pressa com nada: viu Aurora nascer, crescer e se tornar uma cidade renomada, viu seus habitantes sumirem quando Cornélia pisou naquelas terras, e esperou. Para ele, nenhuma história termina enquanto ainda há alguém para continuá-la.",
-        "Ama cada animal e cada criatura viva, do menor besouro ao maior leviatã. Conhece cada um pelo nome, se alegra quando um filhote nasce e sente de verdade quando alguém se perde. Para ele não existe criatura pequena demais para merecer cuidado."
+        "Deus é amor, bondade e paciência. É o criador de cada pedra, de cada folha e de cada coisa que respira, e conhece todas elas pelo nome: do dragão mais antigo dos mares abissais ao último slime perdido numa caverna.",
+        "Ele ama cada animal e cada criatura viva sem exceção. Para ele, não existe bicho feio, inútil ou pequeno demais. Dizem que ainda sabe quantas penas tem cada galinha de Nova Aurora e que fica de olho em quem maltrata os animais da vila."
       ] },
-      { titulo: "O senso de humor", paragrafos: [
-        "Seu senso de humor é completamente quebrado. Ri das próprias piadas antes de terminar de contá-las, acha graça em trocadilhos que só ele entende e, de vez em quando, responde a uma oração com uma charada. Quem convive com ele aprende que até a piada mais sem graça vem carregada de carinho."
+      { titulo: "A paciência de um Criador", paragrafos: [
+        "Sua paciência não tem fim. Ele espera séculos para uma semente virar floresta e espera, com o mesmo sorriso, que cada pessoa encontre o próprio caminho. Raramente interfere de forma direta: prefere mandar alguém, abrir uma porta ou empurrar um barco na direção certa.",
+        "Foi assim com Aurora. Viu a cidade nascer, crescer e se tornar renomada, viu seus habitantes sumirem quando Cornélia pisou naquelas terras, e não a apagou do mundo. Esperou. E, quando chegou a hora, mandou Summer, uma líder impressionante, para ressuscitá-la."
       ] },
-      { titulo: "Nova Aurora", paragrafos: [
-        "Quando Aurora ficou vazia, Deus não a abandonou. Mandou Summer, uma líder impressionante, para ressuscitar a cidade, e junto com ela vieram novos habitantes, que desconhecem a origem de quem os trouxe, mas sabem que ele é poderoso."
+      { titulo: "O barco para Nova Aurora", paragrafos: [
+        "Muitos dos habitantes de Nova Aurora não sabem direito como foram parar no barco que os trouxe até a ilha. Acordaram a bordo, uns sem memória, outros só confusos. Não sabem quem os trouxe, mas todos sentem que foi alguém muito poderoso.",
+        "Foi ele. Cada passageiro foi escolhido a dedo, com suas dores, histórias e manias, porque Deus acredita que uma cidade só renasce de verdade quando é feita de gente que também precisa recomeçar."
       ] },
-      { titulo: "Arma", paragrafos: ["Ainda é um mistério."] }
+      { titulo: "O senso de humor quebrado", paragrafos: [
+        "Deus tem um senso de humor completamente quebrado. Ri das próprias piadas antes de terminar de contá-las, acha trocadilho a forma mais alta de arte e já criou criaturas só porque achou engraçado. Ninguém sabe se o ornitorrinco foi um plano ou uma piada que deu certo demais.",
+        "Muitos dos acasos estranhos de Nova Aurora (o ferreiro que tropeça num minério raro, o anão fazendeiro que só colhe prejuízo, o dragão que aprendeu a cozinhar com um vendedor da superfície) têm, segundo os mais desconfiados, a assinatura dele. Quando alguém reclama, ele só responde: \"Confia, vai ficar engraçado no final.\""
+      ] },
+      { titulo: "Arma", paragrafos: ["Ainda não revelada. Quem já tentou adivinhar ouviu só uma risada vinda do céu."] }
     ]
   },
   summer: {
@@ -662,6 +669,7 @@ const FICHAS = {
   },
   schifta: {
     nome: "Schifta", sub: "O bardo", cor: "roxo", arma: "black_lily",
+    downloads: [["Skin CPM (Schifta_Bardo.cpmmodel)", "assets/downloads/Schifta_Bardo.cpmmodel"]],
     secoes: [{ titulo: "História", paragrafos: null, daArma: true }]
   },
   suetam: {
