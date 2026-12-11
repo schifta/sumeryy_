@@ -299,6 +299,7 @@ const SECOES_MAPA = [
   {
     id: "personagens", logo: "assets/img/logo_personagens.png", titulo: "Personagens", tipo: "cartas",
     cartas: [
+      { ficha: "deus", nome: "Deus", cor: "ouro", sub: "O criador", linhas: ["Amor, bondade e paciência. O senso de humor é outra história."] },
       { ficha: "summer", nome: "Summer", cor: "amarelo", sub: "A líder", linhas: ["Enviada por Deus para ressuscitar Aurora."] },
       { ficha: "cornelia", nome: "Cornélia", cor: "vermelho", sub: "???", linhas: ["Quando pisou em Aurora, os habitantes sumiram."] },
       { ficha: "luminus", nome: "Luminus", cor: "azul", sub: "Caçador de relíquias", linhas: ["Perdeu as memórias e acordou num barco a caminho de Aurora."] },
@@ -322,7 +323,7 @@ const SECOES_MAPA = [
       { ficha: "morth", nome: "Morth", cor: "laranja", sub: "Artífice", linhas: ["Pai de Wosm."] },
       { ficha: "fenna", nome: "Fenna", cor: "roxo", sub: "Falecida", linhas: ["Esposa de OldCat. Dá nome à runa do martelo."] }
     ],
-    vazias: 2
+    vazias: 1
   },
   {
     id: "lugares", logo: "assets/img/logo_lugares.png", titulo: "Lugares", tipo: "lugares",
@@ -446,6 +447,23 @@ const CAPITULOS_SUETAM = [
 ];
 
 const FICHAS = {
+  deus: {
+    nome: "Deus", sub: "O criador", cor: "ouro",
+    frase: "Paciência também é uma forma de amor.",
+    secoes: [
+      { titulo: "Quem é", paragrafos: [
+        "Deus é um ser de amor, bondade e paciência. Não tem pressa com nada: viu Aurora nascer, crescer e se tornar uma cidade renomada, viu seus habitantes sumirem quando Cornélia pisou naquelas terras, e esperou. Para ele, nenhuma história termina enquanto ainda há alguém para continuá-la.",
+        "Ama cada animal e cada criatura viva, do menor besouro ao maior leviatã. Conhece cada um pelo nome, se alegra quando um filhote nasce e sente de verdade quando alguém se perde. Para ele não existe criatura pequena demais para merecer cuidado."
+      ] },
+      { titulo: "O senso de humor", paragrafos: [
+        "Seu senso de humor é completamente quebrado. Ri das próprias piadas antes de terminar de contá-las, acha graça em trocadilhos que só ele entende e, de vez em quando, responde a uma oração com uma charada. Quem convive com ele aprende que até a piada mais sem graça vem carregada de carinho."
+      ] },
+      { titulo: "Nova Aurora", paragrafos: [
+        "Quando Aurora ficou vazia, Deus não a abandonou. Mandou Summer, uma líder impressionante, para ressuscitar a cidade, e junto com ela vieram novos habitantes, que desconhecem a origem de quem os trouxe, mas sabem que ele é poderoso."
+      ] },
+      { titulo: "Arma", paragrafos: ["Ainda é um mistério."] }
+    ]
+  },
   summer: {
     nome: "Summer", sub: "A líder", cor: "amarelo",
     secoes: [{ titulo: "História", paragrafos: [
