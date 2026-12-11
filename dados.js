@@ -268,7 +268,7 @@ const ARMAS = [
     dono: "Biruta", id: "ultima_ruina", nome: "Última Ruína", tipo: "Espada", cor: "#b36bff",
     img: "assets/img/armas/ultima_ruina.png", simbolo: "✦",
     lore: null,
-    descricao: "Pedra em ruínas tomada pelo roxo, com uma luz dourada que ainda luta lá dentro.",
+    descricao: "A cicatriz dourada de uma espada profanada.",
     resumo: "O dourado lutando contra o roxo.",
     habilidades: [
       { nome: "Investida da Ruína (botão direito)", desc: "Avança contra o inimigo." },
