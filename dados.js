@@ -322,7 +322,7 @@ const SECOES_MAPA = [
         linhas: ["Filho de um guerreiro anão. Carrega a foice de guerra do pai."] },
       { ficha: "vcp", nome: "VCP", cor: "vermelho", sub: "Ferreiro de fogo", img: "assets/img/personagens/vcp.png",
         linhas: ["Ferreiro da capital. Forjou as armas de uma revolução."] },
-      { ficha: "wosm", nome: "Wosm", cor: "amarelo", sub: "Monge", img: "assets/img/cores_do_monge.png", pixel: true,
+      { ficha: "wosm", nome: "Wosm", cor: "amarelo", sub: "Monge", img: "assets/img/armas/cores_do_monge.png",
         linhas: ["Monge da Ca'ahp-Oei'rah, 28 anos."] },
       { ficha: "oldcat", nome: "OldCat", cor: "laranja", sub: "Ferreiro arcano", img: "assets/img/martelo_oldcat.png",
         linhas: ["Dono do martelo de mithril e coração de estrela."] },
