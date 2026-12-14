@@ -49,6 +49,30 @@ public final class GrimorioEvents {
         }
     }
 
+    /** Servidor -> clientes: o Eclipse começou (Sol e Lua vão para a frente por `ticks`). */
+    public record EclipsePayload(int entityId, int ticks) implements CustomPacketPayload {
+        public static final Type<EclipsePayload> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(BlackLilySwordMod.MOD_ID, "grimorio_eclipse"));
+        public static final StreamCodec<ByteBuf, EclipsePayload> CODEC = StreamCodec.composite(
+                ByteBufCodecs.VAR_INT, EclipsePayload::entityId, ByteBufCodecs.VAR_INT, EclipsePayload::ticks, EclipsePayload::new);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    /** Cliente -> servidor: clique esquerdo segurado no Modo Solar (Raio Solar). */
+    public record RayPayload(boolean on) implements CustomPacketPayload {
+        public static final Type<RayPayload> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(BlackLilySwordMod.MOD_ID, "grimorio_ray"));
+        public static final StreamCodec<ByteBuf, RayPayload> CODEC = StreamCodec.composite(
+                ByteBufCodecs.BOOL, RayPayload::on, RayPayload::new);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
     /** Último estado mandado por jogador, para avisar quando o grimório sai do inventário. */
     static final java.util.Map<java.util.UUID, Integer> SENT = new java.util.HashMap<>();
 
@@ -83,6 +107,11 @@ public final class GrimorioEvents {
             r.playToServer(CastPayload.TYPE, CastPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> {
                 if (ctx.player() instanceof ServerPlayer sp) GrimorioAbility.cast(sp, p.ultimate());
             }));
+            r.playToServer(RayPayload.TYPE, RayPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> {
+                if (ctx.player() instanceof ServerPlayer sp && p.on()) GrimorioAbility.pingRay(sp);
+            }));
+            r.playToClient(EclipsePayload.TYPE, EclipsePayload.CODEC, (p, ctx) -> ctx.enqueueWork(
+                    () -> com.schifta.blacklilysword.grimorio.client.GrimorioClient.onEclipse(p.entityId(), p.ticks())));
             r.playToClient(AstroPayload.TYPE, AstroPayload.CODEC, (p, ctx) -> ctx.enqueueWork(
                     () -> com.schifta.blacklilysword.grimorio.client.GrimorioClient.onAstro(p.entityId(), p.mode())));
         }
@@ -96,6 +125,7 @@ public final class GrimorioEvents {
         @SubscribeEvent
         public static void onServerTick(ServerTickEvent.Post event) {
             GrimorioAbility.tickShots();
+            GrimorioAbility.tickBeams(event.getServer());
         }
 
         @SubscribeEvent
@@ -118,6 +148,15 @@ public final class GrimorioEvents {
             if (src.is(DamageTypes.MAGIC) || src.is(DamageTypes.INDIRECT_MAGIC)) {
                 event.setAmount((float) (event.getAmount() * (1.0 - WeaponConfig.get("grimorio.solar_magic_resist"))));
             }
+        }
+
+        /** Escudo Lunar: a Lua intercepta um projétil vindo no dono. */
+        @SubscribeEvent
+        public static void onProjectile(net.neoforged.neoforge.event.entity.ProjectileImpactEvent event) {
+            if (!(event.getRayTraceResult() instanceof net.minecraft.world.phys.EntityHitResult ehr)) return;
+            if (!(ehr.getEntity() instanceof ServerPlayer sp)) return;
+            if (event.getProjectile().getOwner() == sp) return;
+            if (GrimorioAbility.tryShield(sp, event.getProjectile())) event.setCanceled(true);
         }
 
         @SubscribeEvent

@@ -84,18 +84,25 @@ public class GrimorioLayer extends RenderLayer<AbstractClientPlayer, PlayerModel
         // Sol: gira devagar no próprio eixo. Lua: balança como um pêndulo.
         float sunSpin = (ageInTicks * 2.0F) % 360.0F;
         float moonRock = Mth.sin(ageInTicks * 0.07F) * 14.0F;
-        drawAstro(GrimorioClient.SUN, held, ps, buffer, full, -1, cur[0], astro, ageInTicks, 0.0F, 15.0F, sunSpin);
-        drawAstro(GrimorioClient.MOON, held, ps, buffer, full, 1, cur[1], astro, ageInTicks, 2.1F, -15.0F, moonRock);
+        // Eclipse: os dois vão para a frente do Pietro, alinhados: Sol atrás, Lua na frente
+        float ec = GrimorioClient.eclipseAmount(player.getId(), partialTick);
+        drawAstro(GrimorioClient.SUN, held, ps, buffer, full, -1, Mth.lerp(ec, cur[0], 1.3F), astro, ageInTicks, 0.0F,
+                Mth.lerp(ec, 15.0F, 0.0F), sunSpin * (1 + ec * 3), ec, 16.0F);
+        drawAstro(GrimorioClient.MOON, held, ps, buffer, full, 1, Mth.lerp(ec, cur[1], 1.1F), astro, ageInTicks, 2.1F,
+                Mth.lerp(ec, -15.0F, 0.0F), moonRock * (1 - ec), ec, 26.0F);
         ps.popPose();
     }
 
     private static void drawAstro(ModelResourceLocation id, ItemStack stack, PoseStack ps, MultiBufferSource buffer, int light,
-                                  int side, float s, float base, float age, float phase, float yaw, float roll) {
-        float bob = Mth.sin(age * 0.1F + phase) * 0.8F;
-        float orbitX = Mth.cos(age * 0.045F + phase) * 0.7F;
-        float orbitZ = Mth.sin(age * 0.045F + phase) * 0.7F;
+                                  int side, float s, float base, float age, float phase, float yaw, float roll, float ec, float frontZ) {
+        float bob = Mth.sin(age * 0.1F + phase) * 0.8F * (1 - ec);
+        float orbitX = Mth.cos(age * 0.045F + phase) * 0.7F * (1 - ec);
+        float orbitZ = Mth.sin(age * 0.045F + phase) * 0.7F * (1 - ec);
+        float x = Mth.lerp(ec, side * (8.0F + 4.5F * s), 0.0F) + orbitX;
+        float y = Mth.lerp(ec, 7.0F + 4.0F * s, 9.0F) + bob;
+        float z = Mth.lerp(ec, 1.0F, frontZ) + orbitZ;
         ps.pushPose();
-        ps.translate((side * (8.0F + 4.5F * s) + orbitX) / 16.0F, (7.0F + 4.0F * s + bob) / 16.0F, (1.0F + orbitZ) / 16.0F);
+        ps.translate(x / 16.0F, y / 16.0F, z / 16.0F);
         ps.mulPose(Axis.YP.rotationDegrees(yaw + Mth.sin(age * 0.05F + phase) * 8.0F));
         ps.mulPose(Axis.ZP.rotationDegrees(roll));
         float k = s * base;

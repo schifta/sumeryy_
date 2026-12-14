@@ -57,6 +57,30 @@ public final class GrimorioClient {
         else ASTROS.put(entityId, new long[]{mode, now + 100});
     }
 
+    /** Eclipse visível: id da entidade -> {tique de início, tique de fim}. */
+    static final java.util.Map<Integer, long[]> ECLIPSE = new java.util.HashMap<>();
+
+    public static void onEclipse(int entityId, int ticks) {
+        Minecraft mc = Minecraft.getInstance();
+        long now = mc.level != null ? mc.level.getGameTime() : 0L;
+        ECLIPSE.put(entityId, new long[]{now, now + ticks});
+    }
+
+    /** 0..1: quanto o Sol e a Lua já foram para a frente (sobe no início, desce no fim). */
+    static float eclipseAmount(int entityId, float partial) {
+        long[] e = ECLIPSE.get(entityId);
+        Minecraft mc = Minecraft.getInstance();
+        if (e == null || mc.level == null) return 0.0F;
+        float t = mc.level.getGameTime() + partial;
+        if (t > e[1] + 10) {
+            ECLIPSE.remove(entityId);
+            return 0.0F;
+        }
+        float in = Mth.clamp((t - e[0]) / 10.0F, 0.0F, 1.0F);
+        float out = Mth.clamp((e[1] + 10 - t) / 10.0F, 0.0F, 1.0F);
+        return Math.min(in, out);
+    }
+
     /** Modo do grimório que esse jogador carrega (-1 = não carrega). O próprio jogador olha o inventário direto. */
     static int carriedMode(net.minecraft.world.entity.player.Player p) {
         Minecraft mc = Minecraft.getInstance();
@@ -114,9 +138,29 @@ public final class GrimorioClient {
         }
     }
 
+    static int holdTicks;
+    static final int RAY_DELAY = 8;
+
     @EventBusSubscriber(modid = BlackLilySwordMod.MOD_ID, bus = EventBusSubscriber.Bus.GAME, value = Dist.CLIENT)
     public static final class GameBus {
         private GameBus() {
+        }
+
+        /** Clique esquerdo segurado no Modo Solar: depois de RAY_DELAY tiques vira o Raio Solar. */
+        @SubscribeEvent
+        public static void onClientTick(net.neoforged.neoforge.client.event.ClientTickEvent.Post event) {
+            Minecraft mc = Minecraft.getInstance();
+            if (mc.player == null) return;
+            ItemStack s = mc.player.getMainHandItem();
+            boolean solar = s.getItem() instanceof GrimorioItem && GrimorioItem.mode(s) == GrimorioItem.SOLAR;
+            if (solar && mc.screen == null && mc.options.keyAttack.isDown() && !mc.player.isShiftKeyDown()) {
+                holdTicks++;
+                if (holdTicks >= RAY_DELAY && holdTicks % 3 == 0) {
+                    PacketDistributor.sendToServer(new GrimorioEvents.RayPayload(true));
+                }
+            } else {
+                holdTicks = 0;
+            }
         }
 
         /** Clique esquerdo com o grimório: lança o ataque do modo em vez de bater. */
@@ -127,6 +171,7 @@ public final class GrimorioClient {
             if (mc.player == null || !(mc.player.getMainHandItem().getItem() instanceof GrimorioItem)) return;
             event.setCanceled(true);
             event.setSwingHand(true);
+            if (holdTicks >= RAY_DELAY) return;   // segurando no Solar: é o Raio Solar, não o corte
             PacketDistributor.sendToServer(new GrimorioEvents.CastPayload(mc.player.isShiftKeyDown()));
         }
     }
