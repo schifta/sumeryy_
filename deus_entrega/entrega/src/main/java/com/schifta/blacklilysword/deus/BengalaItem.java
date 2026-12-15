@@ -20,11 +20,11 @@ import java.util.List;
 /**
  * Cetro do Firmamento: bengala preta com ouro e o globo no topo.
  * Shift + direito num jogador marca/desmarca; todo teleporte do dono leva os marcados junto.
- * Shift + direito no ar desmarca todos. Direito sozinho = floreio (gira a bengala pelo cabo).
+ * Shift + direito no ar desmarca todos. Direito sozinho = floreio (a bengala levita na frente da mão e gira devagar).
  * Dano: o valor da barra da tela de ajuste (físico ou mágico), trocado no DeusEvents.
  */
 public class BengalaItem extends Item implements DeusWeapon {
-    public static final int FLOREIO_TICKS = 40;
+    public static final int FLOREIO_TICKS = 60;
 
     public BengalaItem(Properties props) {
         super(props);

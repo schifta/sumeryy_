@@ -122,14 +122,23 @@ public final class DeusClient {
     /** Ângulo do giro da bengala (graus) para quem está segurando. */
     static float spinAngle(Entity e) {
         if (e == null) return 0;
-        float t = actionTime(e, FLOREIO, BengalaItem.FLOREIO_TICKS);
-        if (t >= 8 && t <= 32) return 720F * ease((t - 8) / 24F);
         State s = STATES.get(e.getId());
         if (s != null && PARADO.equals(s.idle)) {
             float u = ((now() - s.idleStart) + partial()) % PARADO_LOOP;
             if (u >= 64 && u <= 96) return 720F * ease((u - 64) / 32F);
         }
         return 0;
+    }
+
+    /** Floreio: quanto a bengala está levitando (0 = na mão, 1 = flutuando) e o giro (graus). Null fora do floreio. */
+    static float[] floreio(Entity e) {
+        if (e == null) return null;
+        float t = actionTime(e, FLOREIO, BengalaItem.FLOREIO_TICKS);
+        if (t < 8 || t > 56) return null;
+        float lev = t < 16 ? ease((t - 8) / 8F) : t > 48 ? 1 - ease((t - 48) / 8F) : 1F;
+        float spin = t < 16 ? 0 : t > 48 ? 360F : 360F * ease((t - 16) / 32F);
+        float bob = (float) Math.sin(t * 0.35F) * 0.8F * lev;
+        return new float[]{lev, spin, bob};
     }
 
     private static float ease(float x) {
