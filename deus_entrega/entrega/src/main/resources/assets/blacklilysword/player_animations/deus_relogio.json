@@ -1,0 +1,210 @@
+{
+ "version": 3,
+ "name": "deus_relogio",
+ "author": "Schifta",
+ "description": "Relógio: tira o relógio do bolso do colete, olha, ajusta a coroa com a outra mão e guarda.",
+ "emote": {
+  "beginTick": 0,
+  "endTick": 60,
+  "stopTick": 61,
+  "isLoop": false,
+  "returnTick": 0,
+  "nsfw": false,
+  "degrees": true,
+  "easeBeforeKeyframe": true,
+  "moves": [
+   {
+    "tick": 0,
+    "easing": "EASEINOUTSINE",
+    "rightArm": {
+     "pitch": 0,
+     "yaw": 0,
+     "roll": 0
+    },
+    "leftArm": {
+     "pitch": 0,
+     "yaw": 0,
+     "roll": 0
+    },
+    "head": {
+     "pitch": 0,
+     "yaw": 0
+    }
+   },
+   {
+    "tick": 8,
+    "easing": "EASEINOUTSINE",
+    "rightArm": {
+     "pitch": -30,
+     "yaw": -42,
+     "roll": 0,
+     "bend": 70
+    },
+    "leftArm": {
+     "pitch": 0,
+     "yaw": 0,
+     "roll": 0
+    },
+    "head": {
+     "pitch": 18,
+     "yaw": 0
+    }
+   },
+   {
+    "tick": 16,
+    "easing": "EASEOUTQUAD",
+    "rightArm": {
+     "pitch": -72,
+     "yaw": -30,
+     "roll": 0,
+     "bend": 40
+    },
+    "leftArm": {
+     "pitch": 0,
+     "yaw": 0,
+     "roll": 0
+    },
+    "head": {
+     "pitch": 24,
+     "yaw": -8
+    }
+   },
+   {
+    "tick": 22,
+    "easing": "EASEINOUTSINE",
+    "rightArm": {
+     "pitch": -72,
+     "yaw": -30,
+     "roll": 0,
+     "bend": 40
+    },
+    "leftArm": {
+     "pitch": -70,
+     "yaw": 38,
+     "roll": 0,
+     "bend": 50
+    },
+    "head": {
+     "pitch": 26,
+     "yaw": -6
+    }
+   },
+   {
+    "tick": 27,
+    "easing": "EASEINOUTSINE",
+    "rightArm": {
+     "pitch": -72,
+     "yaw": -30,
+     "roll": 0,
+     "bend": 40
+    },
+    "leftArm": {
+     "pitch": -64,
+     "yaw": 34,
+     "roll": 0,
+     "bend": 56
+    },
+    "head": {
+     "pitch": 26,
+     "yaw": -6
+    }
+   },
+   {
+    "tick": 32,
+    "easing": "EASEINOUTSINE",
+    "rightArm": {
+     "pitch": -72,
+     "yaw": -30,
+     "roll": 0,
+     "bend": 40
+    },
+    "leftArm": {
+     "pitch": -72,
+     "yaw": 38,
+     "roll": 0,
+     "bend": 50
+    },
+    "head": {
+     "pitch": 26,
+     "yaw": -6
+    }
+   },
+   {
+    "tick": 37,
+    "easing": "EASEINOUTSINE",
+    "rightArm": {
+     "pitch": -72,
+     "yaw": -30,
+     "roll": 0,
+     "bend": 40
+    },
+    "leftArm": {
+     "pitch": -64,
+     "yaw": 34,
+     "roll": 0,
+     "bend": 56
+    },
+    "head": {
+     "pitch": 24,
+     "yaw": -6
+    }
+   },
+   {
+    "tick": 42,
+    "easing": "EASEINOUTSINE",
+    "rightArm": {
+     "pitch": -74,
+     "yaw": -28,
+     "roll": 0,
+     "bend": 40
+    },
+    "leftArm": {
+     "pitch": 0,
+     "yaw": 0,
+     "roll": 0
+    },
+    "head": {
+     "pitch": 20,
+     "yaw": -4
+    }
+   },
+   {
+    "tick": 50,
+    "easing": "EASEINOUTSINE",
+    "rightArm": {
+     "pitch": -30,
+     "yaw": -42,
+     "roll": 0,
+     "bend": 70
+    },
+    "leftArm": {
+     "pitch": 0,
+     "yaw": 0,
+     "roll": 0
+    },
+    "head": {
+     "pitch": 10,
+     "yaw": 0
+    }
+   },
+   {
+    "tick": 60,
+    "easing": "EASEINOUTSINE",
+    "rightArm": {
+     "pitch": 0,
+     "yaw": 0,
+     "roll": 0
+    },
+    "leftArm": {
+     "pitch": 0,
+     "yaw": 0,
+     "roll": 0
+    },
+    "head": {
+     "pitch": 0,
+     "yaw": 0
+    }
+   }
+  ]
+ }
+}

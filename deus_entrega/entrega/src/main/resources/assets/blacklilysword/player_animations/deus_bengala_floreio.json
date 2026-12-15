@@ -1,0 +1,167 @@
+{
+ "version": 3,
+ "name": "deus_bengala_floreio",
+ "author": "Schifta",
+ "description": "Floreio: ergue a bengala, gira duas vezes pelo cabo e bate a ponta no chão.",
+ "emote": {
+  "beginTick": 0,
+  "endTick": 40,
+  "stopTick": 41,
+  "isLoop": false,
+  "returnTick": 0,
+  "nsfw": false,
+  "degrees": true,
+  "easeBeforeKeyframe": true,
+  "moves": [
+   {
+    "tick": 0,
+    "easing": "EASEINOUTSINE",
+    "rightArm": {
+     "pitch": 0,
+     "yaw": 0,
+     "roll": 0,
+     "bend": 0
+    },
+    "leftArm": {
+     "pitch": 0,
+     "yaw": 0,
+     "roll": 0
+    },
+    "torso": {
+     "pitch": 0,
+     "yaw": 0,
+     "roll": 0
+    },
+    "head": {
+     "pitch": 0,
+     "yaw": 0
+    }
+   },
+   {
+    "tick": 8,
+    "easing": "EASEOUTQUAD",
+    "rightArm": {
+     "pitch": -72,
+     "yaw": -6,
+     "roll": -12,
+     "bend": 12
+    },
+    "leftArm": {
+     "pitch": 38,
+     "yaw": -20,
+     "roll": 30,
+     "bend": 70
+    },
+    "torso": {
+     "pitch": -4,
+     "yaw": -6,
+     "roll": 0
+    },
+    "head": {
+     "pitch": 4,
+     "yaw": -8
+    }
+   },
+   {
+    "tick": 20,
+    "easing": "EASEINOUTSINE",
+    "rightArm": {
+     "pitch": -78,
+     "yaw": -10,
+     "roll": -6,
+     "bend": 12
+    },
+    "leftArm": {
+     "pitch": 38,
+     "yaw": -20,
+     "roll": 30,
+     "bend": 70
+    },
+    "torso": {
+     "pitch": -4,
+     "yaw": -8,
+     "roll": 0
+    },
+    "head": {
+     "pitch": 6,
+     "yaw": -8
+    }
+   },
+   {
+    "tick": 32,
+    "easing": "EASEINOUTSINE",
+    "rightArm": {
+     "pitch": -70,
+     "yaw": -4,
+     "roll": -14,
+     "bend": 12
+    },
+    "leftArm": {
+     "pitch": 38,
+     "yaw": -20,
+     "roll": 30,
+     "bend": 70
+    },
+    "torso": {
+     "pitch": -4,
+     "yaw": -4,
+     "roll": 0
+    },
+    "head": {
+     "pitch": 4,
+     "yaw": -4
+    }
+   },
+   {
+    "tick": 35,
+    "easing": "EASEINQUAD",
+    "rightArm": {
+     "pitch": -18,
+     "yaw": 0,
+     "roll": -6,
+     "bend": 4
+    },
+    "leftArm": {
+     "pitch": 38,
+     "yaw": -20,
+     "roll": 30,
+     "bend": 70
+    },
+    "torso": {
+     "pitch": 4,
+     "yaw": 0,
+     "roll": 0
+    },
+    "head": {
+     "pitch": 8,
+     "yaw": 0
+    }
+   },
+   {
+    "tick": 40,
+    "easing": "EASEINOUTSINE",
+    "rightArm": {
+     "pitch": -16,
+     "yaw": 0,
+     "roll": -6,
+     "bend": 4
+    },
+    "leftArm": {
+     "pitch": 38,
+     "yaw": -20,
+     "roll": 30,
+     "bend": 70
+    },
+    "torso": {
+     "pitch": 0,
+     "yaw": 0,
+     "roll": 0
+    },
+    "head": {
+     "pitch": -4,
+     "yaw": 0
+    }
+   }
+  ]
+ }
+}

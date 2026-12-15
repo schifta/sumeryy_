@@ -1,0 +1,11 @@
+{
+ "parent": "blacklilysword:item/deus_pedra_base",
+ "overrides": [
+  {
+   "predicate": {
+    "blacklilysword:deus_lancada": 1.0
+   },
+   "model": "blacklilysword:item/deus_pedra_lancada"
+  }
+ ]
+}

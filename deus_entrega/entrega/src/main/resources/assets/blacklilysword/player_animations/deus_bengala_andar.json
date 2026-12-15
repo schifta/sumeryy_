@@ -1,0 +1,93 @@
+{
+ "version": 3,
+ "name": "deus_bengala_andar",
+ "author": "Schifta",
+ "description": "Andando com a bengala: planta a bengala à frente a cada passo, a outra mão nas costas.",
+ "emote": {
+  "beginTick": 0,
+  "endTick": 24,
+  "stopTick": 25,
+  "isLoop": true,
+  "returnTick": 0,
+  "nsfw": false,
+  "degrees": true,
+  "easeBeforeKeyframe": true,
+  "moves": [
+   {
+    "tick": 0,
+    "easing": "EASEINOUTSINE",
+    "rightArm": {
+     "pitch": -30,
+     "yaw": 0,
+     "roll": -4,
+     "bend": 6
+    },
+    "leftArm": {
+     "pitch": 38,
+     "yaw": -20,
+     "roll": 30,
+     "bend": 70
+    },
+    "torso": {
+     "pitch": -3,
+     "yaw": 0,
+     "roll": 0
+    },
+    "head": {
+     "pitch": -6,
+     "yaw": 0
+    }
+   },
+   {
+    "tick": 12,
+    "easing": "EASEINOUTSINE",
+    "rightArm": {
+     "pitch": 4,
+     "yaw": 0,
+     "roll": -4,
+     "bend": 0
+    },
+    "leftArm": {
+     "pitch": 38,
+     "yaw": -20,
+     "roll": 30,
+     "bend": 70
+    },
+    "torso": {
+     "pitch": -3,
+     "yaw": 0,
+     "roll": 0
+    },
+    "head": {
+     "pitch": -6,
+     "yaw": 0
+    }
+   },
+   {
+    "tick": 24,
+    "easing": "EASEINOUTSINE",
+    "rightArm": {
+     "pitch": -30,
+     "yaw": 0,
+     "roll": -4,
+     "bend": 6
+    },
+    "leftArm": {
+     "pitch": 38,
+     "yaw": -20,
+     "roll": 30,
+     "bend": 70
+    },
+    "torso": {
+     "pitch": -3,
+     "yaw": 0,
+     "roll": 0
+    },
+    "head": {
+     "pitch": -6,
+     "yaw": 0
+    }
+   }
+  ]
+ }
+}

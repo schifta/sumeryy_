@@ -1,0 +1,11 @@
+{
+ "parent": "blacklilysword:item/deus_relogio_base",
+ "overrides": [
+  {
+   "predicate": {
+    "blacklilysword:deus_bolso": 1.0
+   },
+   "model": "blacklilysword:item/deus_relogio_bolso"
+  }
+ ]
+}

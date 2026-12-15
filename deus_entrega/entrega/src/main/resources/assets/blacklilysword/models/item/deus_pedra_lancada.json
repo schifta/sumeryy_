@@ -1,0 +1,20 @@
+{
+ "loader": "neoforge:separate_transforms",
+ "base": {
+  "parent": "blacklilysword:item/deus_pedra_base"
+ },
+ "perspectives": {
+  "thirdperson_righthand": {
+   "parent": "blacklilysword:item/deus_vazio"
+  },
+  "thirdperson_lefthand": {
+   "parent": "blacklilysword:item/deus_vazio"
+  },
+  "firstperson_righthand": {
+   "parent": "blacklilysword:item/deus_vazio"
+  },
+  "firstperson_lefthand": {
+   "parent": "blacklilysword:item/deus_vazio"
+  }
+ }
+}

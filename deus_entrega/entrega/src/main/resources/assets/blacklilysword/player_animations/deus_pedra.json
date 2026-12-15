@@ -1,0 +1,168 @@
+{
+ "version": 3,
+ "name": "deus_pedra",
+ "author": "Schifta",
+ "description": "Pedra: abaixa, pega uma pedra do chão, ergue e joga no próprio rosto (ela some).",
+ "emote": {
+  "beginTick": 0,
+  "endTick": 32,
+  "stopTick": 33,
+  "isLoop": false,
+  "returnTick": 0,
+  "nsfw": false,
+  "degrees": true,
+  "easeBeforeKeyframe": true,
+  "moves": [
+   {
+    "tick": 0,
+    "easing": "EASEINOUTSINE",
+    "rightArm": {
+     "pitch": 0,
+     "yaw": 0,
+     "roll": 0
+    },
+    "torso": {
+     "pitch": 0,
+     "yaw": 0,
+     "roll": 0
+    },
+    "head": {
+     "pitch": 0,
+     "yaw": 0
+    }
+   },
+   {
+    "tick": 7,
+    "easing": "EASEINOUTSINE",
+    "rightArm": {
+     "pitch": -50,
+     "yaw": -10,
+     "roll": 0,
+     "bend": 0
+    },
+    "torso": {
+     "pitch": 50,
+     "yaw": 0,
+     "roll": 0
+    },
+    "head": {
+     "pitch": 20,
+     "yaw": 0
+    }
+   },
+   {
+    "tick": 10,
+    "easing": "EASEINOUTSINE",
+    "rightArm": {
+     "pitch": -46,
+     "yaw": -10,
+     "roll": 0,
+     "bend": 10
+    },
+    "torso": {
+     "pitch": 48,
+     "yaw": 0,
+     "roll": 0
+    },
+    "head": {
+     "pitch": 20,
+     "yaw": 0
+    }
+   },
+   {
+    "tick": 15,
+    "easing": "EASEOUTQUAD",
+    "rightArm": {
+     "pitch": -70,
+     "yaw": -8,
+     "roll": 0,
+     "bend": 20
+    },
+    "torso": {
+     "pitch": 0,
+     "yaw": 0,
+     "roll": 0
+    },
+    "head": {
+     "pitch": 6,
+     "yaw": 0
+    }
+   },
+   {
+    "tick": 19,
+    "easing": "EASEINOUTSINE",
+    "rightArm": {
+     "pitch": -168,
+     "yaw": 6,
+     "roll": 0,
+     "bend": 30
+    },
+    "torso": {
+     "pitch": -10,
+     "yaw": 0,
+     "roll": 0
+    },
+    "head": {
+     "pitch": -18,
+     "yaw": 0
+    }
+   },
+   {
+    "tick": 21,
+    "easing": "EASEINQUAD",
+    "rightArm": {
+     "pitch": -95,
+     "yaw": -45,
+     "roll": 0,
+     "bend": 60
+    },
+    "torso": {
+     "pitch": -4,
+     "yaw": 0,
+     "roll": 0
+    },
+    "head": {
+     "pitch": -6,
+     "yaw": 0
+    }
+   },
+   {
+    "tick": 24,
+    "easing": "EASEOUTQUAD",
+    "rightArm": {
+     "pitch": -92,
+     "yaw": -40,
+     "roll": 0,
+     "bend": 50
+    },
+    "torso": {
+     "pitch": -12,
+     "yaw": 0,
+     "roll": 0
+    },
+    "head": {
+     "pitch": -28,
+     "yaw": 6
+    }
+   },
+   {
+    "tick": 32,
+    "easing": "EASEINOUTSINE",
+    "rightArm": {
+     "pitch": 0,
+     "yaw": 0,
+     "roll": 0
+    },
+    "torso": {
+     "pitch": 0,
+     "yaw": 0,
+     "roll": 0
+    },
+    "head": {
+     "pitch": 0,
+     "yaw": 0
+    }
+   }
+  ]
+ }
+}
