@@ -57,6 +57,9 @@ public final class DeusClient {
     static final int WATCH_IN_HAND_FROM = 9, WATCH_IN_HAND_TO = 52;
 
     private static boolean animator;
+    private static boolean keyWasDown;
+    /** /deus_ajuste no chat: abre a tela no próximo tique (depois que o chat fecha). */
+    private static boolean pendingOpen;
 
     /** Estado por jogador (id da entidade). */
     static final class State {
@@ -220,7 +223,20 @@ public final class DeusClient {
                 STATES.clear();
                 return;
             }
-            while (AJUSTE.consumeClick()) openSettings(mc);
+            // Lê a tecla direto do teclado: funciona mesmo se outro mod usar a mesma tecla (conflito em Controles).
+            boolean down = false;
+            InputConstants.Key key = AJUSTE.getKey();
+            if (key.getType() == InputConstants.Type.KEYSYM && key.getValue() != GLFW.GLFW_KEY_UNKNOWN) {
+                down = InputConstants.isKeyDown(mc.getWindow().getWindow(), key.getValue());
+            }
+            if (pendingOpen && mc.screen == null) {
+                pendingOpen = false;
+                openSettings(mc);
+            }
+            boolean clicked = AJUSTE.consumeClick();
+            if ((down && !keyWasDown) || (clicked && !down)) openSettings(mc);
+            keyWasDown = down;
+            while (AJUSTE.consumeClick()) { }
             if (!animator) return;
             long now = now();
             for (AbstractClientPlayer p : mc.level.players()) {
@@ -257,6 +273,14 @@ public final class DeusClient {
                 return;
             }
             mc.setScreen(new DeusSettingsScreen(held.copy()));
+        }
+
+        @SubscribeEvent
+        public static void commands(RegisterClientCommandsEvent event) {
+            event.getDispatcher().register(net.minecraft.commands.Commands.literal("deus_ajuste").executes(c -> {
+                pendingOpen = true;
+                return 1;
+            }));
         }
 
         @SubscribeEvent

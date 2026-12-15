@@ -17,7 +17,7 @@
  "deus.blacklilysword.tip.relogio1": "Direito: usar · Shift + direito: trocar modo",
  "deus.blacklilysword.tip.relogio_area": "Área: %s blocos · Volta: %s s · Duração: %s s",
  "deus.blacklilysword.tip.pedra": "Direito: pega uma pedra, joga no rosto e ela cai como meteoro onde você mira",
- "deus.blacklilysword.tip.ajuste": "Tecla de ajuste (Controles > Kit do Deus) abre a tela",
+ "deus.blacklilysword.tip.ajuste": "Tecla J (Controles > Kit do Deus) ou /deus_ajuste abre a tela de ajuste",
  "deus.blacklilysword.marcado": "%s marcado (%s no total)",
  "deus.blacklilysword.desmarcado": "%s desmarcado (%s no total)",
  "deus.blacklilysword.desmarcou_todos": "%s jogadores desmarcados",
