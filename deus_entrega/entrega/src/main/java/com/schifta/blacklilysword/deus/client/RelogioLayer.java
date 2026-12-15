@@ -23,8 +23,8 @@ import org.jetbrains.annotations.NotNull;
  */
 public class RelogioLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> {
     // Posições em pixels no espaço do tronco (origem no pescoço, y para baixo, frente = -z).
-    private static final float POCKET_X = 2.3F, POCKET_Y = 8.6F, FRONT_Z = -2.25F;
-    private static final float BUTTON_X = 0.2F, BUTTON_Y = 7.0F;
+    private static final float POCKET_X = 2.4F, POCKET_Y = 8.7F, FRONT_Z = -2.55F;   // bolso esquerdo do colete do CPM do Deus (x 1.45..3.35, y 8.6, frente -2.4)
+    private static final float BUTTON_X = 0.4F, BUTTON_Y = 7.7F;   // botão do meio do colete (y 7.3..8.14)
     private static final float WATCH_SCALE = 0.19F, LINK_SCALE = 0.045F;
     private static final int LINKS = 10;
 
