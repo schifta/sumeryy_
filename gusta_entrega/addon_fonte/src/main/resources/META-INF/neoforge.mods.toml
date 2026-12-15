@@ -1,0 +1,31 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="aurora_magias"
+version="${version}"
+displayName="Magias de Aurora"
+authors="Schifta"
+description='''Escolas e magias novas do Iron's Spells para Nova Aurora. Primeira escola: Pacto (grimório do Gusta).'''
+
+[[dependencies.aurora_magias]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.aurora_magias]]
+modId="irons_spellbooks"
+type="required"
+versionRange="*"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.aurora_magias]]
+modId="blacklilysword"
+type="optional"
+versionRange="*"
+ordering="AFTER"
+side="BOTH"
