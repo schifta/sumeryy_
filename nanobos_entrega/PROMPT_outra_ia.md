@@ -65,22 +65,22 @@ Convenções principais (detalhes no MODELO.md):
 - Bracelete: antebraço no eixo Z, **frente do soco = -Z**, costas da mão = +Y. Display na mão é estimado.
 - Formas: `nanobos` (base), `nanobos_escudo`, `nanobos_chave`, `nanobos_pistao`, `nanobos_bloco`, `nanobos_emperrado`, mais quadros de montagem `nanobos_<forma>_m1..m3`.
 - Células de energia com `tintindex` 1..5 (o código do Claude pinta acesa/apagada).
-- Mecha: `nanobos_mecha_cabeca`, `_peito`, `_braco_d`, `_braco_e`, `_escudo`, `_perna_d`, `_perna_e`. Em cada peça, o centro da caixa vanilla do membro fica em (8,8,8), 1 unidade = 1 pixel do jogador, Y para cima, frente -Z, lado direito do jogador em +X.
+- Mecha (v2, estilo Hulkbuster, ~3 blocos de altura e 2 de largura com `generic.scale` 1,3): `nanobos_mecha_cabeca`, `_peito`, `_braco_d`, `_braco_e`, `_escudo`, `_perna_d`, `_perna_e`. Em cada peça, o centro da caixa vanilla do membro fica em (8,8,8), 1 unidade = 1 pixel do jogador, Y para cima, frente -Z, lado direito do jogador em +X.
 
 ## 4. Divisão do trabalho (50% cada)
 
 ### Claude (nuvem) faz — NÃO crie estes arquivos
 Tudo no pacote novo `com.schifta.blacklilysword.nanobos` (exceto a render layer, que é sua):
 - `NanoBosRegistry` (item `blacklilysword:nanobos`, componentes `nanobos_form`, `nanobos_morph_at`, `nanobos_energy`, `nanobos_mecha_until`), `NanoBosItem`.
-- Lógica do combo: forma do próximo golpe, efeito de cada golpe (empurrão, resistência, área), chance de emperrar, energia (recarrega no sol), HUD de energia.
-- Lógica do mecha no servidor: gastar a energia, 60 s, resistência e dano aumentados, aumentar o tamanho (atributo `minecraft:generic.scale`), o combo de socos e escudo no modo mecha, e sincronizar o estado com os clientes.
+- Lógica do combo: forma do próximo golpe, efeito de cada golpe (empurrão, resistência, área), chance de emperrar, volta ao bracelete após ~3 s sem golpear, defesa no botão direito (bloquear com o escudo), energia (recarrega no sol), HUD de energia.
+- Lógica do mecha no servidor: gastar a energia, 60 s, resistência e dano aumentados, aumentar o tamanho (atributo `minecraft:generic.scale`, padrão 1,3, subindo aos poucos durante a transformação), o combo de socos e escudo no modo mecha, e sincronizar o estado com os clientes.
 - Predicates do modelo e `ItemColor` (tint das células), entradas no `WeaponConfig`, lang pt_br/en_us, `weapon_attributes` base.
 - Classe Engenheiro no classforge: definição da classe, as 3 subclasses, buffs passivos e fontes de XP simples.
 - O Claude entrega o código na mesma branch, pasta `nanobos_entrega\codigo_claude\`, com um LEIA-ME dizendo onde cada arquivo entra. Uma linha em `BlackLilySwordMod.java` (chamar `NanoBosRegistry.register(bus)`) fica para você colar.
 
 ### Você (Antigravity) faz
 1. **Levantamento dos mods** (faça primeiro e me mande a lista): pasta `mods\` do "Modpack dos Subs". Quero saber quais mods de tecnologia/engenharia existem (Create e addons, Mekanism, energia, etc.) e as versões. Também confirme se GeckoLib está no pack.
-2. **Animações do NanoBo's** (playerAnimator, ver seção 5): um golpe para cada forma do combo, a troca de forma, o emperrar, a transformação em mecha e o combo do mecha.
+2. **Animações do NanoBo's** (playerAnimator, ver seção 5): um golpe para cada forma do combo, a troca de forma, a defesa com escudo (botão direito), o emperrar, o crescer/encolher do mecha com os nanobots e o piscar de tela, e o combo do mecha (reaproveitando os socos do Wosm).
 3. **Render layer do mecha** (cliente): desenhar as peças `nanobos_mecha_*` nos membros do jogador (cabeça, tronco, braços, pernas) seguindo as poses e animações do jogador, com o escudo só nos golpes de escudo. Esconder a armadura vanilla durante o mecha. O estado vem do componente/pacote que o Claude define (`nanobos_mecha_until`).
 4. **Subclasses do Engenheiro que dependem de outros mods ou de entidades novas:**
    - **Mecânico (Create):** bônus ligados ao Create, depois de ver quais mods temos. **[EM ABERTO]** quais bônus exatamente (me proponha 3 opções).
@@ -103,6 +103,14 @@ Outras:
 - **Emperrou:** olha para o bracelete, dá dois tapas nele com a outra mão (cerca de 20 ticks).
 - **Virar mecha:** braços abertos, as placas "sobem" pelo corpo (cerca de 40 ticks).
 - **Combo do mecha:** soco direito, soco esquerdo, golpe de escudo (braço esquerdo), soco duplo final. Movimentos mais pesados e lentos que o combo normal.
+
+Pedidos do dono sobre o mecha e o combo (obrigatórios):
+- **Mecha estilo Hulkbuster**, com uns **3 blocos de altura e 2 de largura**. O código do Claude aumenta o jogador com `generic.scale` (padrão 1,3). Ele deve ser detalhado, mas **sem lagar**: renderize só os 7 modelos de item, sem entidades extras por frame.
+- **Animação de crescer:** os "nanobots" (placas pequenas de latão e faíscas ciano) saem do bracelete, se espalham pelo corpo (braço → peito → pernas → cabeça) e cada peça do mecha aparece crescendo no lugar, enquanto a escala do jogador sobe aos poucos até 1,3 (cerca de 40 ticks). Na saída, o contrário.
+- **A tela pisca** (flash branco/ciano rápido no cliente) no momento em que a escala termina de mudar, para a câmera ir para a distância certa sem dar para ver o pulo. Se precisar, afaste a câmera em 3ª pessoa conforme a escala.
+- **Reaproveite os socos do Wosm** (arma `cores_do_monge`, animações em `player_animations`, prévias em `caahp_oeirah\previa\proposta_json`) no combo do mecha, deixando mais pesados e lentos.
+- **Defesa no botão direito:** segurar o botão direito levanta o escudo e bloqueia, tanto no bracelete (forma escudo) quanto no mecha (escudo-torre do braço esquerdo). Faça a pose de defesa para os dois.
+- **Volta ao bracelete:** quando o jogador para o combo, depois de **uns 3 segundos** sem golpear a arma volta para o bracelete padrão (com a animação de desmontar). O código do Claude controla o tempo; você faz a animação.
 
 Se uma animação precisar de algo no código do Claude (por exemplo, um evento para disparar), anote e me diga.
 

@@ -21,16 +21,20 @@ Bracelete de "nanotecnologia" rústica, no estilo do Atlas de Pólvora do C4RN3S
 
 Sequência sugerida de troca: forma atual → `nanobos` → `_m1` → `_m2` → `_m3` → forma nova (cerca de 1 tick por quadro).
 
-## Mecha (habilidade de 60 s)
+## Mecha v2 (pedido do usuário: maior, estilo Hulkbuster, ~3 blocos de altura e 2 de largura)
 Peças para uma render layer no jogador. 1 unidade = 1 pixel do modelo do jogador. Modelo em pé (Y para cima), frente = -Z, **centro da caixa vanilla do membro = (8, 8, 8)**. O lado direito do jogador fica em +X.
+O mecha montado mede cerca de 25 x 38 px. Com `minecraft:generic.scale` = **1,3**, ele fica com uns 3 blocos de altura e 2 de largura. A hitbox também cresce (1,8 × 1,3 = 2,34 blocos). Ajustável no config.
+Peças com 23 a 65 cubos e textura de 512, para não pesar.
 
 | Modelo | Membro |
 |---|---|
-| `nanobos_mecha_cabeca` | cabeça: elmo vazado, visor ciano, grade no queixo, "orelhas" de manômetro, antena torta |
-| `nanobos_mecha_peito` | tronco: placas, reator octogonal no peito, 5 células nas costelas (tintindex 1..5), caldeira de cobre, 2 chaminés e 2 painéis solares abertos nas costas |
-| `nanobos_mecha_braco_d` / `_e` | braços: ombreira em camadas, braço com aros, pistão no cotovelo e punho gigante com nós de aço |
-| `nanobos_mecha_escudo` | escudo-torre do braço esquerdo (lado de fora, -X), aparece nos golpes de escudo |
-| `nanobos_mecha_perna_d` / `_e` | pernas: coxa, joelho com cristal, canela e bota grande com sola de madeira e pistão no calcanhar |
+| `nanobos_mecha_cabeca` | elmo baixo e largo (a gola do tronco esconde o pescoço): visor duplo ciano, nariz, grade no queixo, aletas laterais e antena torta |
+| `nanobos_mecha_peito` | tronco em barril: peitoral duplo, reator octogonal, barriga em faixas, cinto, gola alta, respiros, 5 células (tintindex 1..5), caldeira de cobre com manômetro, 2 chaminés, painéis solares e mangueiras |
+| `nanobos_mecha_braco_d` / `_e` | ombreira enorme em 3 camadas, bíceps, cotovelo com pistão, antebraço com fresta ciano e punho gigante com 4 dedos dobrados, polegar e cristal |
+| `nanobos_mecha_escudo` | escudo-torre preso por fora do antebraço esquerdo (-X), só nos golpes de escudo e na defesa |
+| `nanobos_mecha_perna_d` / `_e` | quadril, coxa, joelho com cristal, canela com pistão e bota grande com 3 dedos e sola de madeira |
+
+A v1 (menor) está guardada em `v1_mecha/`.
 
 ## Arquivos
 - `modelos/`: .json e .png no formato do jogo, mais .bbmodel com textura embutida para o Blockbench.
