@@ -1,0 +1,49 @@
+{
+ "attributes": {
+  "category": "fist",
+  "two_handed": true,
+  "range_bonus": 0.75,
+  "attacks": [
+   {
+    "hitbox": "FORWARD_BOX",
+    "damage_multiplier": 1.0,
+    "upswing": 0.5,
+    "animation": "blacklilysword:cores_do_monge_golpe_jab",
+    "swing_sound": {
+     "id": "bettercombat:fist_punch",
+     "pitch": 0.6
+    }
+   },
+   {
+    "hitbox": "FORWARD_BOX",
+    "damage_multiplier": 1.0,
+    "upswing": 0.5,
+    "animation": "blacklilysword:cores_do_monge_golpe_direto",
+    "swing_sound": {
+     "id": "bettercombat:fist_punch",
+     "pitch": 0.55
+    }
+   },
+   {
+    "hitbox": "FORWARD_BOX",
+    "damage_multiplier": 0.9,
+    "upswing": 0.5,
+    "animation": "blacklilysword:nanobos_mecha_golpe_escudo",
+    "swing_sound": {
+     "id": "minecraft:item.shield.block",
+     "pitch": 0.6
+    }
+   },
+   {
+    "hitbox": "FORWARD_BOX",
+    "damage_multiplier": 1.6,
+    "upswing": 0.6,
+    "animation": "blacklilysword:cores_do_monge_golpe_duplo",
+    "swing_sound": {
+     "id": "bettercombat:hammer_slam",
+     "pitch": 0.6
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "item.blacklilysword.nanobos": "NanoBo's",
+ "item.blacklilysword.nanobos_mecha": "NanoBo's (Mecha)",
+ "tooltip.blacklilysword.nanobos_lore": "Uma arma de outra realidade, remendada com o que havia à mão.",
+ "tooltip.blacklilysword.nanobos_level": "Nível %s / %s",
+ "tooltip.blacklilysword.nanobos_combo": "Combo: escudo, chave, escudo, pistão, bloco",
+ "tooltip.blacklilysword.nanobos_defesa": "Botão direito: defesa (bloqueia %s%%)",
+ "tooltip.blacklilysword.nanobos_energia": "Energia: %s%% (enche em %s min de sol)",
+ "tooltip.blacklilysword.nanobos_mecha": "Agachado + botão direito com energia cheia: Mecha por %s s",
+ "tooltip.blacklilysword.nanobos_emperra": "%s%% de chance de emperrar a cada golpe",
+ "tooltip.blacklilysword.nanobos_mecha_item": "Volta a ser o bracelete quando o mecha acabar.",
+ "nanobos.blacklilysword.sem_energia": "Energia em %s%%: o mecha precisa de 100%%",
+ "hud.blacklilysword.nanobos_energia": "%s%% %s",
+ "hud.blacklilysword.nanobos_pronto": "MECHA PRONTO %s",
+ "hud.blacklilysword.nanobos_mecha": "MECHA %ss"
+}

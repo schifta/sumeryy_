@@ -1,0 +1,16 @@
+{
+ "item.blacklilysword.nanobos": "NanoBo's",
+ "item.blacklilysword.nanobos_mecha": "NanoBo's (Mech)",
+ "tooltip.blacklilysword.nanobos_lore": "A weapon from another reality, patched with whatever was at hand.",
+ "tooltip.blacklilysword.nanobos_level": "Level %s / %s",
+ "tooltip.blacklilysword.nanobos_combo": "Combo: shield, wrench, shield, piston, block",
+ "tooltip.blacklilysword.nanobos_defesa": "Right click: guard (blocks %s%%)",
+ "tooltip.blacklilysword.nanobos_energia": "Energy: %s%% (fills in %s min of sunlight)",
+ "tooltip.blacklilysword.nanobos_mecha": "Sneak + right click at full energy: Mech for %s s",
+ "tooltip.blacklilysword.nanobos_emperra": "%s%% chance to jam on each hit",
+ "tooltip.blacklilysword.nanobos_mecha_item": "Turns back into the bracelet when the mech ends.",
+ "nanobos.blacklilysword.sem_energia": "Energy at %s%%: the mech needs 100%%",
+ "hud.blacklilysword.nanobos_energia": "%s%% %s",
+ "hud.blacklilysword.nanobos_pronto": "MECH READY %s",
+ "hud.blacklilysword.nanobos_mecha": "MECH %ss"
+}
