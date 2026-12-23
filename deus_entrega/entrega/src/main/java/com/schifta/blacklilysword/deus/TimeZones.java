@@ -22,6 +22,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.item.PrimedTnt;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.CactusBlock;
@@ -174,11 +175,16 @@ public final class TimeZones {
         for (Entity e : level.getEntities((Entity) null, box, e -> e.isAlive() && e.distanceToSqr(z.center) <= r2)) {
             if (e.getUUID().equals(z.owner) || e instanceof MeteorEntity) continue;
             if (!z.frozen.containsKey(e.getId())) {
-                boolean noAi = e instanceof Mob m && m.isNoAi();
-                z.frozen.put(e.getId(), new Frozen(e, e.position(), e.getYRot(), e.getXRot(), e.getDeltaMovement(), e.isNoGravity(), noAi));
+                // Já congelado por outra área: guarda os valores ORIGINAIS dela, não os de congelado.
+                Frozen prev = findFrozen(e.getId());
+                boolean noAi = prev != null ? prev.noAi() : e instanceof Mob m && m.isNoAi();
+                boolean noGrav = prev != null ? prev.noGravity() : e.isNoGravity();
+                Vec3 motion = prev != null ? prev.motion() : e.getDeltaMovement();
+                z.frozen.put(e.getId(), new Frozen(e, e.position(), e.getYRot(), e.getXRot(), motion, noGrav, noAi));
                 FROZEN_IDS.add(e.getId());
                 if (e instanceof Mob m) m.setNoAi(true);
-                e.setNoGravity(true);
+                // Jogador NÃO usa NoGravity (fica salvo no jogador e ele voaria depois); ele é segurado pelo teleporte.
+                if (!(e instanceof Player)) e.setNoGravity(true);
             }
         }
         for (Frozen f : z.frozen.values()) {
@@ -283,12 +289,43 @@ public final class TimeZones {
     }
 
     // ------------------------------------------------------------------
+    private static Frozen findFrozen(int id) {
+        for (Zone o : ZONES) {
+            Frozen f = o.frozen.get(id);
+            if (f != null) return f;
+        }
+        return null;
+    }
+
+    private static boolean frozenElsewhere(Zone z, int id) {
+        for (Zone o : ZONES) if (o != z && o.frozen.containsKey(id)) return true;
+        return false;
+    }
+
+    /** Solta tudo que estiver congelado (servidor desligando, etc.). */
+    static void releaseAll(MinecraftServer server) {
+        for (Zone z : new ArrayList<>(ZONES)) {
+            ServerLevel level = server.getLevel(z.dim);
+            ZONES.remove(z);
+            if (level != null) end(level, z);
+        }
+        FROZEN_IDS.clear();
+    }
+
+    /** Solta um jogador antes de ele sair do servidor, para nada congelado ficar salvo nele. */
+    static void releasePlayer(Player p) {
+        FROZEN_IDS.remove(p.getId());
+        for (Zone z : ZONES) z.frozen.remove(p.getId());
+        p.setNoGravity(false);
+    }
+
     private static void end(ServerLevel level, Zone z) {
         for (Frozen f : z.frozen.values()) {
             Entity e = f.entity();
+            if (frozenElsewhere(z, e.getId())) continue;   // outra área ainda segura essa entidade
             FROZEN_IDS.remove(e.getId());
             if (e.isRemoved()) continue;
-            e.setNoGravity(f.noGravity());
+            e.setNoGravity(e instanceof Player ? false : f.noGravity());
             if (e instanceof Mob m) m.setNoAi(f.noAi());
             if (!(e instanceof LivingEntity)) e.setDeltaMovement(f.motion());   // flechas e afins seguem o voo
         }

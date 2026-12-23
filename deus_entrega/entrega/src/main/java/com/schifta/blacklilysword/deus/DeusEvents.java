@@ -83,6 +83,7 @@ public final class DeusEvents {
     @SubscribeEvent
     public static void onPlayerTick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer sp)) return;
+        if (sp.isNoGravity() && !TimeZones.isFrozen(sp)) sp.setNoGravity(false);
         UUID id = sp.getUUID();
         Vec3 pos = sp.position();
         ResourceKey<Level> dim = sp.level().dimension();
@@ -134,7 +135,19 @@ public final class DeusEvents {
     }
 
     @SubscribeEvent
+    public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
+        // Conserta quem ficou "voando" pela versão antiga do Parar o Tempo (NoGravity salvo no jogador).
+        event.getEntity().setNoGravity(false);
+    }
+
+    @SubscribeEvent
+    public static void onServerStopping(net.neoforged.neoforge.event.server.ServerStoppingEvent event) {
+        TimeZones.releaseAll(event.getServer());
+    }
+
+    @SubscribeEvent
     public static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
+        TimeZones.releasePlayer(event.getEntity());
         UUID id = event.getEntity().getUUID();
         LAST_POS.remove(id);
         LAST_DIM.remove(id);
