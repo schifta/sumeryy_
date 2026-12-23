@@ -221,3 +221,9 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .atributos span { display: block; font-size: 11px; opacity: .75; }
 .atributos b { font-size: 20px; }
 @media (max-width: 600px) { .atributos { grid-template-columns: repeat(3, 1fr); } }
+.trilha { position: fixed; left: 14px; bottom: 14px; z-index: 50; display: flex; align-items: center; gap: 8px;
+  background: rgba(10,10,20,.85); border: 1px solid #c9a24a; border-radius: 999px; padding: 6px 12px 6px 6px; font-size: 13px; color: #eee; }
+.trilha button { width: 32px; height: 32px; border-radius: 50%; border: 0; background: #c9a24a; color: #111; font-weight: bold; cursor: pointer; }
+.trilha input { width: 80px; accent-color: #c9a24a; }
+.trilha:not(.ativa) input { opacity: .5; }
+@media (max-width: 600px) { .trilha .faixa { display: none; } }
