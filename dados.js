@@ -274,6 +274,62 @@ const ARMAS = [
     lore: ["Feitas para quem quer conhecer cada canto do mundo."],
     resumo: "Arma de fogo com três formas: duas pistolas, um rifle de longa distância e um lançador explosivo que revela inimigos e minérios.",
     habilidades: [], numeros: [], evolucao: ""
+  },
+  {
+    dono: "Luminus", id: "machado_corvina", nome: "Machado da Alma Corvina, Arauto do Eclipse", tipo: "Machado / foice", cor: "#4fa8ff",
+    img: "assets/img/armas/machado_corvina.png", simbolo: "🪶",
+    descricao: "Penas negras, energia azul e uma cabeça de corvo de asas abertas que acende os olhos conforme desperta.",
+    lore: ["Tomado de uma criatura colossal nas ruínas de Aurora e transformado pelo espírito de corvo astral que vive em Luminus."],
+    resumo: "Golpes trazem um corvo que voa na cara do alvo; plana segurando o machado; segurar o botão direito ergue um escudo de corvos e solta um enxame em cone.",
+    habilidades: [], numeros: [], evolucao: ""
+  },
+  {
+    dono: "Xynolote", id: "sais_glacier", nome: "Sais de Glacier", tipo: "Sais / katana", cor: "#b58cff",
+    img: "assets/img/armas/sais_glacier.png", simbolo: "❄",
+    descricao: "Sais pequenas, como kunais, que voltam sozinhas para a mão certa.",
+    lore: null,
+    resumo: "Meditando, as duas se juntam numa katana por 30 s. A Troca Equivalente rouba vida no primeiro golpe, mas a dívida é cobrada depois.",
+    habilidades: [], numeros: [], evolucao: ""
+  },
+  {
+    dono: "Berreta", id: "risada_final", nome: "Risada Final", tipo: "Adagas gêmeas", cor: "#e85aa8",
+    img: "assets/img/armas/risada_final.png", simbolo: "🗡",
+    descricao: "Lâminas curvas e finas, com ranhuras para guardar veneno, presas a correntes.",
+    lore: ["Dizem que foram banhadas em toxinas extraídas nas ruínas de Undercity."],
+    resumo: "Arremessa as adagas nas correntes e gira tudo em volta; os ataques envenenam.",
+    habilidades: [], numeros: [], evolucao: ""
+  },
+  {
+    dono: "Gusta", id: "grimorio_gusta", nome: "Grimório do Pacto", tipo: "Grimório", cor: "#4f7dff",
+    img: "assets/img/armas/grimorio_gusta.png", simbolo: "👁",
+    descricao: "O caderno de rituais de Gusta, que escureceu, rachou e agora pulsa. Tem um olho na capa e uma vela azul na lombada.",
+    lore: null,
+    resumo: "Magias da escola Pacto na roda do Iron's Spells, liberadas pelo nível do livro. Toda ajuda do outro lado vira dívida.",
+    habilidades: [], numeros: [], evolucao: ""
+  },
+  {
+    dono: "Pietro", id: "grimorio_dois_ceus", nome: "Grimório dos Dois Céus", tipo: "Grimório", cor: "#f2c94c",
+    img: "assets/img/armas/grimorio_dois_ceus.png", simbolo: "☀",
+    descricao: "Um grimório com dois modos: Sol e Lua.",
+    lore: null,
+    resumo: "Magias que mudam conforme o céu escolhido.",
+    habilidades: [], numeros: [], evolucao: ""
+  },
+  {
+    dono: "Capy", id: "capy_alquimia", nome: "Bracelete e Bolsa do Alquimista", tipo: "Bracelete + bolsa de tanques", cor: "#7ad36b",
+    img: "assets/img/armas/capy_bracelete.png", simbolo: "⚗",
+    descricao: "Um bracelete com líquido da cor do tanque escolhido e uma bolsa de frascos nas costas.",
+    lore: null,
+    resumo: "Respira as próprias poções como buff, envenena a lâmina e faz chover poções numa área: as boas nos aliados, as ruins nos outros.",
+    habilidades: [], numeros: [], evolucao: ""
+  },
+  {
+    dono: "Lumen", id: "nanobos", nome: "NanoBo's", tipo: "Bracelete de nanotecnologia", cor: "#5fd3ff",
+    img: "assets/img/armas/nanobos.png", simbolo: "⚙",
+    descricao: "Um bracelete de outra realidade, onde essa arma já foi inventada. Os nanobots montam escudo, chave, pistão e bloco.",
+    lore: null,
+    resumo: "Combo defensivo que troca de forma (e às vezes emperra). Com energia cheia vira um mecha grande por 60 s.",
+    habilidades: [], numeros: [], evolucao: ""
   }
 ];
 
@@ -346,6 +402,11 @@ const SECOES_MAPA = [
         linhas: ["Filho de um guerreiro anão. Carrega a foice de guerra do pai."] },
       { ficha: "vcp", nome: "VCP", cor: "vermelho", sub: "Ferreiro de fogo", img: "assets/img/personagens/vcp.png",
         linhas: ["Ferreiro da capital. Forjou as armas de uma revolução."] },
+      { ficha: "xynolote", nome: "Xynolote", cor: "roxo", sub: "Meio axolote, alquimista", linhas: ["Leva Noelle, sua amada, num jarro."] },
+      { ficha: "gusta", nome: "Gusta", cor: "azul", sub: "Tiefling, bruxo ritualístico", linhas: ["Algo respondeu do outro lado do véu."] },
+      { ficha: "capy", nome: "Capy", cor: "verde", sub: "Alquimista", linhas: ["História ainda não escrita."] },
+      { ficha: "pietro", nome: "Pietro", cor: "amarelo", sub: "Dono do Grimório dos Dois Céus", linhas: ["História ainda não escrita."] },
+      { ficha: "lumen", nome: "Lumen", cor: "azul", sub: "Engenheiro", linhas: ["Veio de outra realidade."] },
       { ficha: "wosm", nome: "Wosm", cor: "amarelo", sub: "Monge", img: "assets/img/armas/cores_do_monge.png",
         linhas: ["Monge da Ca'ahp-Oei'rah, 28 anos."] },
       { ficha: "oldcat", nome: "OldCat", cor: "laranja", sub: "Ferreiro arcano", img: "assets/img/martelo_oldcat.png",
@@ -636,7 +697,7 @@ const FICHAS = {
     ] }]
   },
   luminus: {
-    nome: "Luminus", sub: "Caçador de relíquias", cor: "azul",
+    nome: "Luminus", sub: "Caçador de relíquias", cor: "azul", arma: "machado_corvina",
     frase: "Seu passado está perdido, mas suas habilidades parecem lembrar de tudo.",
     secoes: [
       { titulo: "História", paragrafos: [
@@ -645,7 +706,8 @@ const FICHAS = {
         "Durante uma de suas explorações, encontrou uma criatura poderosa que empunhava um enorme machado. Após derrotá-la, tomou a arma para si. Estranhamente, ao segurá-la, sentiu uma familiaridade inexplicável, como se já tivesse passado boa parte da vida empunhando aquele tipo de arma.",
         "Agora, Luminus segue explorando Aurora em busca de relíquias e respostas sobre seu passado. É reservado e observador, mas extremamente leal àqueles que considera amigos."
       ] },
-      { titulo: "Arma", paragrafos: ["Um enorme machado, tomado da criatura poderosa que ele derrotou em Aurora."] }
+      { titulo: "O espírito de corvo", paragrafos: ["Era um guerreiro humano com um espírito de corvo astral. Morreu numa batalha, e o espírito tomou o corpo: virou uma criatura-corvo com traços humanos, perdeu as memórias e acordou num barco rumo a Aurora."] },
+      { titulo: "Arma", paragrafos: ["O Machado da Alma Corvina: tomado de uma criatura colossal nas ruínas de Aurora e transformado pelo espírito."] }
     ]
   },
   slime_san: {
@@ -669,7 +731,7 @@ const FICHAS = {
     ]
   },
   berreta: {
-    nome: "Berreta", sub: "O Sorriso Costurado", cor: "rosa",
+    nome: "Berreta", sub: "O Sorriso Costurado", cor: "rosa", arma: "risada_final",
     frase: "Ele não é só rápido. Ele é imprevisível.",
     info: [["Classe", "Ladino (Assassinato)"], ["Raça / facção", "Morto-vivo, Horda"], ["Idade", "41 anos (morreu aos 28)"]],
     secoes: [
@@ -840,6 +902,33 @@ const FICHAS = {
         "Uma espada pesada que emite magma e um escudo que aguenta tudo."
       ] }
     ]
+  },
+  xynolote: {
+    nome: "Xynolote", sub: "Meio axolote, alquimista", cor: "roxo", arma: "sais_glacier",
+    secoes: [{ titulo: "Sobre", paragrafos: [
+      "Meio axolote, praticante de alquimia. Veio da vila de Glacier, onde aprendeu com o mestre Baltazar, e carrega no corpo cristais de Glacier.",
+      "Noelle, sua amada, virou um axolote pálido. Ele a leva consigo num jarro."
+    ] }]
+  },
+  gusta: {
+    nome: "Gusta", sub: "Tiefling, bruxo ritualístico", cor: "azul", arma: "grimorio_gusta",
+    info: [["Origem", "Pinho-Torto, um vilarejo pequeno e afastado"]],
+    secoes: [{ titulo: "Sobre", paragrafos: [
+      "Fez um pacto com uma entidade que não sabe identificar: num ritual incompleto, algo respondeu do outro lado do véu.",
+      "Foi para Aurora atrás de materiais raros, segredos esquecidos e pistas de quem está do outro lado da dívida."
+    ] }]
+  },
+  capy: {
+    nome: "Capy", sub: "Alquimista", cor: "verde", arma: "capy_alquimia",
+    secoes: [{ titulo: "Sobre", paragrafos: ["Alquimista. As poções dele forçam o organismo de quem respira, e a exaustão vem no fim. Nos outros, não nele."] }]
+  },
+  pietro: {
+    nome: "Pietro", sub: "Dono do Grimório dos Dois Céus", cor: "amarelo", arma: "grimorio_dois_ceus",
+    secoes: [{ titulo: "Sobre", paragrafos: ["História ainda não escrita."] }]
+  },
+  lumen: {
+    nome: "Lumen", sub: "Engenheiro", cor: "azul", arma: "nanobos",
+    secoes: [{ titulo: "Sobre", paragrafos: ["Veio de outra realidade, onde o NanoBo's já foi inventado. Não sabe lutar, então a arma luta de um jeito mais defensivo."] }]
   },
   wosm: {
     nome: "Wosm", sub: "Monge da Ca'ahp-Oei'rah", cor: "amarelo", arma: "cores_do_monge",
