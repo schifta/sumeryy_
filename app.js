@@ -206,7 +206,13 @@ function abrirFicha(id) {
   let html = `<div class="wiki-topo"><div class="imagem">${retrato}</div>
     <div><p class="tipo">Personagem</p><h2>${esc(f.nome)}</h2><p>${esc(f.sub || "")}</p></div></div>`;
   if (f.frase) html += `<p class="descricao">“${esc(f.frase)}”</p>`;
-  if (f.info) html += `<table>${f.info.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</table>`;
+  if (f.rpg) {
+    const r = f.rpg, at = r.atributos || {};
+    const nomes = ["Força", "Destreza", "Constituição", "Intelecto", "Sabedoria", "Carisma"];
+    html += `<table class="ficha-rpg"><tr><th>Raça</th><td>${esc(r.raca || "?")}</td></tr><tr><th>Idade</th><td>${esc(r.idade || "?")}</td></tr><tr><th>Profissão</th><td>${esc(r.profissao || "?")}</td></tr></table>`;
+    html += `<div class="atributos">${nomes.map((n) => `<div><span>${n}</span><b>${esc(at[n] ?? "?")}</b></div>`).join("")}</div>`;
+  }
+  if (f.info) html += `<table>${f.info.filter(([k]) => !(f.rpg && k === "Idade")).map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</table>`;
   for (const s of f.secoes) {
     html += `<h4>${esc(s.titulo)}</h4>`;
     const paragrafos = s.daArma && arma ? arma.lore : s.paragrafos;

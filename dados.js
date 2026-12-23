@@ -659,6 +659,7 @@ const CAPITULOS_SUETAM = [
 
 const FICHAS = {
   deus: {
+    rpg: { raca: "Divindade", idade: "?", profissao: "Criador" },
     nome: "Deus", sub: "O criador", cor: "ouro",
     frase: "Nenhuma criatura é pequena demais para ser amada. Nem a galinha que atravessa a rua sem motivo.",
     info: [["Natureza", "Criador de todas as coisas"], ["Arma", "Ainda não revelada"]],
@@ -683,6 +684,7 @@ const FICHAS = {
     ]
   },
   summer: {
+    rpg: { raca: "?", idade: "?", profissao: "Líder" },
     nome: "Summer", sub: "A líder", cor: "amarelo",
     secoes: [{ titulo: "História", paragrafos: [
       "Uma líder impressionante, enviada por Deus para ressuscitar Aurora, essa cidade tão poderosa.",
@@ -690,6 +692,7 @@ const FICHAS = {
     ] }]
   },
   cornelia: {
+    rpg: { raca: "?", idade: "?", profissao: "?" },
     nome: "Cornélia", sub: "???", cor: "vermelho", arma: "tridente_abissal",
     secoes: [{ titulo: "História", paragrafos: [
       "Assim que Cornélia pisou nas terras de Aurora, a cidade sumiu. Ela continuou no mesmo lugar, mas seus habitantes desapareceram, deixando qualquer coisa para trás.",
@@ -697,6 +700,7 @@ const FICHAS = {
     ] }]
   },
   luminus: {
+    rpg: { raca: "Criatura-corvo (era humano)", idade: "?", profissao: "Caçador de relíquias" },
     nome: "Luminus", sub: "Caçador de relíquias", cor: "azul", arma: "machado_corvina",
     frase: "Seu passado está perdido, mas suas habilidades parecem lembrar de tudo.",
     secoes: [
@@ -711,6 +715,7 @@ const FICHAS = {
     ]
   },
   slime_san: {
+    rpg: { raca: "Slime fundido a um Ghoul", idade: "Séculos", profissao: "Mago (F. Arcano)" },
     nome: "Slime San", sub: "F. Arcano", cor: "verde", img: "assets/img/personagens/slime_san.png",
     secoes: [
       { titulo: "História", paragrafos: [
@@ -731,6 +736,7 @@ const FICHAS = {
     ]
   },
   berreta: {
+    rpg: { raca: "Morto-vivo", idade: "41 (morreu aos 28)", profissao: "Ladino assassino" },
     nome: "Berreta", sub: "O Sorriso Costurado", cor: "rosa", arma: "risada_final",
     frase: "Ele não é só rápido. Ele é imprevisível.",
     info: [["Classe", "Ladino (Assassinato)"], ["Raça / facção", "Morto-vivo, Horda"], ["Idade", "41 anos (morreu aos 28)"]],
@@ -757,11 +763,13 @@ const FICHAS = {
     ]
   },
   schifta: {
+    rpg: { raca: "?", idade: "?", profissao: "Bardo" },
     nome: "Schifta", sub: "O bardo", cor: "roxo", arma: "black_lily",
     downloads: [["Skin CPM (Schifta_Bardo.cpmmodel)", "assets/downloads/Schifta_Bardo.cpmmodel"]],
     secoes: [{ titulo: "História", paragrafos: null, daArma: true }]
   },
   suetam: {
+    rpg: { raca: "?", idade: "?", profissao: "?" },
     nome: "Suetam", sub: "suetam7w7", cor: "azul", arma: "arco_lua", img: "assets/img/personagens/suetam.png",
     frase: "O homem fadado a morrer todos os dias para continuar vivendo...",
     secoes: [
@@ -774,6 +782,7 @@ const FICHAS = {
     ]
   },
   c4rn3s: {
+    rpg: { raca: "Constructo", idade: "?", profissao: "Explorador" },
     arma: "atlas_polvora", "nome": "C4RN3S",
     "sub": "C.4.R.N.3.S",
     "cor": "laranja",
@@ -807,6 +816,7 @@ const FICHAS = {
     ]
   },
   biruta: {
+    rpg: { raca: "?", idade: "?", profissao: "Mercador das Ruínas" },
     arma: "ultima_ruina", nome: "Biruta", sub: "Mercador das Ruínas", cor: "amarelo", img: "assets/img/personagens/biruta.png",
     info: [["Classe", "Profanado"]],
     secoes: [
@@ -826,6 +836,7 @@ const FICHAS = {
     ]
   },
   kaleu: {
+    rpg: { raca: "Linhagem vampírica", idade: "?", profissao: "?" },
     nome: "Kaleu", sub: "0_foco", cor: "vermelho", img: "assets/img/personagens/0_foco.png", arma: "cajado_sangue",
     info: [["Linhagem", "Vampírica"], ["Apelido", "0_foco"]],
     secoes: [
@@ -839,6 +850,7 @@ const FICHAS = {
     ]
   },
   aurel_veyr: {
+    rpg: { raca: "?", idade: "?", profissao: "Feiticeiro" },
     nome: "Aurel Veyr", sub: "O Cavalheiro do Último Limiar", cor: "roxo",
     frase: "Toda história merece um encerramento. Nem toda história recebe um digno.",
     info: [
@@ -865,6 +877,7 @@ const FICHAS = {
     ]
   },
   draco: {
+    rpg: { raca: "Dragão do mar abissal", idade: "?", profissao: "Cozinheiro" },
     nome: "Draco", sub: "Dragão do mar abissal", cor: "azul", img: "assets/img/personagens/draco.png",
     info: [["Detentor de", "Tridente de Poseidon"]],
     secoes: [{ titulo: "História", paragrafos: [
@@ -872,6 +885,7 @@ const FICHAS = {
     ] }]
   },
   gabriel: {
+    rpg: { raca: "Anão", idade: "?", profissao: "Fazendeiro (diz ele)" },
     nome: "Gabriel", sub: "Anão fazendeiro (diz ele)", cor: "laranja", img: "assets/img/personagens/gabriel.png", arma: "foice_ancestral",
     downloads: [["Skin CPM (Gabriel_Anao.cpmmodel)", "assets/downloads/Gabriel_Anao.cpmmodel"]],
     secoes: [
@@ -886,6 +900,7 @@ const FICHAS = {
     ]
   },
   vcp: {
+    rpg: { raca: "?", idade: "?", profissao: "Ferreiro" },
     arma: "espada_vcp", nome: "VCP", sub: "Ferreiro de fogo", cor: "vermelho", img: "assets/img/personagens/vcp.png",
     frase: "Sem saber se foi salvo ou exilado.",
     secoes: [
@@ -904,6 +919,7 @@ const FICHAS = {
     ]
   },
   xynolote: {
+    rpg: { raca: "Meio axolote", idade: "?", profissao: "Alquimista" },
     nome: "Xynolote", sub: "Meio axolote, alquimista", cor: "roxo", arma: "sais_glacier",
     secoes: [{ titulo: "Sobre", paragrafos: [
       "Meio axolote, praticante de alquimia. Veio da vila de Glacier, onde aprendeu com o mestre Baltazar, e carrega no corpo cristais de Glacier.",
@@ -911,6 +927,7 @@ const FICHAS = {
     ] }]
   },
   gusta: {
+    rpg: { raca: "Tiefling", idade: "?", profissao: "Bruxo ritualístico" },
     nome: "Gusta", sub: "Tiefling, bruxo ritualístico", cor: "azul", arma: "grimorio_gusta",
     info: [["Origem", "Pinho-Torto, um vilarejo pequeno e afastado"]],
     secoes: [{ titulo: "Sobre", paragrafos: [
@@ -919,18 +936,22 @@ const FICHAS = {
     ] }]
   },
   capy: {
+    rpg: { raca: "?", idade: "?", profissao: "Alquimista" },
     nome: "Capy", sub: "Alquimista", cor: "verde", arma: "capy_alquimia",
     secoes: [{ titulo: "Sobre", paragrafos: ["Alquimista. As poções dele forçam o organismo de quem respira, e a exaustão vem no fim. Nos outros, não nele."] }]
   },
   pietro: {
+    rpg: { raca: "?", idade: "?", profissao: "?" },
     nome: "Pietro", sub: "Dono do Grimório dos Dois Céus", cor: "amarelo", arma: "grimorio_dois_ceus",
     secoes: [{ titulo: "Sobre", paragrafos: ["História ainda não escrita."] }]
   },
   lumen: {
+    rpg: { raca: "?", idade: "?", profissao: "Engenheiro" },
     nome: "Lumen", sub: "Engenheiro", cor: "azul", arma: "nanobos",
     secoes: [{ titulo: "Sobre", paragrafos: ["Veio de outra realidade, onde o NanoBo's já foi inventado. Não sabe lutar, então a arma luta de um jeito mais defensivo."] }]
   },
   wosm: {
+    rpg: { raca: "?", idade: "28", profissao: "Monge" },
     nome: "Wosm", sub: "Monge da Ca'ahp-Oei'rah", cor: "amarelo", arma: "cores_do_monge",
     info: [["Idade", "28 anos"]],
     secoes: [
@@ -944,14 +965,17 @@ const FICHAS = {
     ]
   },
   oldcat: {
+    rpg: { raca: "?", idade: "?", profissao: "Ferreiro arcano" },
     nome: "OldCat", sub: "Ferreiro arcano", cor: "laranja", arma: "martelo_oldcat",
     secoes: [{ titulo: "Sobre", paragrafos: ["Ferreiro arcano. A runa do seu martelo leva o nome de Fenna, sua falecida esposa."] }]
   },
   morth: {
+    rpg: { raca: "?", idade: "?", profissao: "Artífice" },
     nome: "Morth", sub: "Artífice", cor: "laranja",
     secoes: [{ titulo: "Sobre", paragrafos: ["Pai de Wosm. Um pouco distante em personalidade, mas sempre presente na infância do filho, que guarda dele memórias calorosas, protetoras e de confiança. Wosm trabalhou com ele desde cedo."] }]
   },
   fenna: {
+    rpg: { raca: "?", idade: "?", profissao: "?" },
     nome: "Fenna", sub: "Falecida", cor: "roxo", arma: "martelo_oldcat",
     secoes: [{ titulo: "Sobre", paragrafos: ["Falecida esposa de OldCat. A Runa da Lágrima de Fenna, no topo do martelo, leva o seu nome."] }]
   }

@@ -215,3 +215,9 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .bancada .tag { display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: .8rem; background: #ff9a3a22; color: #ffb36b; margin: 2px; }
 .bancada .tag.m { background: #b98bff22; color: #cdb4ff; }
 .bancada table { font-size: .9rem; }
+
+.atributos { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin: 10px 0 14px; }
+.atributos div { border: 1px solid var(--cor, #888); border-radius: 8px; padding: 6px 2px; text-align: center; }
+.atributos span { display: block; font-size: 11px; opacity: .75; }
+.atributos b { font-size: 20px; }
+@media (max-width: 600px) { .atributos { grid-template-columns: repeat(3, 1fr); } }
