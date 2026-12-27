@@ -141,25 +141,6 @@ const ARMAS = [
     evolucao: "Níveis 1 a 5."
   },
   {
-    id: "katana_nichirin", nome: "Katana Nichirin", tipo: "Katana", cor: "#e2506b",
-    img: "assets/img/armas/katana_nichirin.png", simbolo: "⚔",
-    lore: null,
-    descricao: "Corte limpo e detalhes roxos que brilham ao longo da lâmina. Cada corte duplo desperta uma energia arcana que acelera quem a empunha: feitiços mais fortes, recargas mais curtas e conjuração mais rápida. É a ponte entre a espada e o feitiço.",
-    resumo: "Katana com detalhes roxos, que mistura corte e magia.",
-    habilidades: [
-      { nome: "Corte duplo (ativa)", desc: "Dois cortes seguidos e, depois, um bônus mágico por 10 segundos: mais poder mágico, recarga menor e conjuração mais rápida." }
-    ],
-    numeros: [
-      ["Dano", "11", "22"],
-      ["Velocidade de ataque", "1,6", "2,0"],
-      ["Dano de cada corte", "90%", "130%"],
-      ["Recarga", "10 s", "7 s"],
-      ["Bônus de poder mágico", "+15%", "+35%"],
-      ["Redução de recarga", "10%", "25%"]
-    ],
-    evolucao: "Níveis 1 a 5."
-  },
-  {
     dono: "0_foco", id: "cajado_sangue", nome: "Cajado de Sangue", tipo: "Cajado / Foice / Lança", cor: "#c42a2a",
     img: "assets/img/armas/cajado_sangue.png", simbolo: "♦",
     lore: null,
@@ -383,7 +364,7 @@ const SECOES_MAPA = [
       { ficha: "summer", nome: "Summer", cor: "amarelo", sub: "A líder", linhas: ["Enviada por Deus para ressuscitar Aurora."] },
       { ficha: "cornelia", nome: "Cornélia", cor: "vermelho", sub: "???", linhas: ["Quando pisou em Aurora, os habitantes sumiram."] },
       { ficha: "luminus", nome: "Luminus", cor: "azul", sub: "Caçador de relíquias", linhas: ["Perdeu as memórias e acordou num barco a caminho de Aurora."] },
-      { ficha: "slime_san", nome: "Slime San", cor: "verde", sub: "F. Arcano", img: "assets/img/personagens/slime_san.png", linhas: ["Antigo Rei do Conhecimento, hoje metade slime, metade ghoul."] },
+      { ficha: "slime_san", nome: "Slime San", cor: "verde", sub: "F. Arcano", img: "assets/img/personagens/slime_san.png", linhas: ["Antigo Rei do Conhecimento, hoje professor de Nova Aurora."] },
       { ficha: "berreta", nome: "Berreta", cor: "rosa", sub: "O Sorriso Costurado", linhas: ["Morto-vivo da Horda que mata pela reação."] },
       { ficha: "schifta", nome: "Schifta", cor: "roxo", sub: "O bardo",
         linhas: ["Sua alma está vinculada à Black Lily."] },
@@ -396,8 +377,8 @@ const SECOES_MAPA = [
         linhas: ["De linhagem vampírica, fugiu do reino levando um orbe de sangue no olho."] },
       { ficha: "aurel_veyr", nome: "Aurel Veyr", cor: "roxo", sub: "O Cavalheiro do Último Limiar",
         linhas: ["Feiticeiro ligado ao Arcano XIII que atravessou um ritual para este mundo."] },
-      { ficha: "draco", nome: "Draco", cor: "azul", sub: "Dragão do mar abissal", img: "assets/img/personagens/draco.png",
-        linhas: ["Cozinheiro apaixonado, detentor do tridente de Poseidon."] },
+      { ficha: "draco", nome: "Drago", cor: "azul", sub: "Dragão do mar abissal", img: "assets/img/personagens/draco.png",
+        linhas: ["Veio do reino de Drakomar, apaixonado pela cozinha dos humanos."] },
       { ficha: "gabriel", nome: "Gabriel", cor: "laranja", sub: "Anão fazendeiro (diz ele)", img: "assets/img/personagens/gabriel.png",
         linhas: ["Filho de um guerreiro anão. Carrega a foice de guerra do pai."] },
       { ficha: "vcp", nome: "VCP", cor: "vermelho", sub: "Ferreiro de fogo", img: "assets/img/personagens/vcp.png",
@@ -715,24 +696,25 @@ const FICHAS = {
     ]
   },
   slime_san: {
-    rpg: { raca: "Slime fundido a um Ghoul", idade: "Séculos", profissao: "Mago (F. Arcano)" },
+    rpg: { raca: "Slime", idade: "Séculos", profissao: "Professor (F. Arcano)" },
     nome: "Slime San", sub: "F. Arcano", cor: "verde", img: "assets/img/personagens/slime_san.png",
     secoes: [
       { titulo: "História", paragrafos: [
         "Slime nem sempre foi um slime, e nem mesmo pertence a este universo. Originalmente era uma entidade que poderia ser chamada de Rei do Conhecimento: um dos seres mais poderosos do universo, que dominava toda a essência da magia, das runas, dos feitiços e dos encantamentos. Por sua enorme fome por conhecimento, os antigos o apelidaram de Ghoul of Knowledge.",
-        "No auge de sua existência, juntou-se aos maiores artesãos, ferreiros e artífices para criar o cajado mais poderoso de todos os tempos. Algo deu errado: explosões e ondas mágicas catastróficas transformaram o local num deserto cheio de tornados e raios mágicos. Para salvar a região, Slime conteve o poder do cajado com seu corpo e sua alma. Conseguiu, mas seu corpo foi transmutado em um slime, fraco demais para qualquer coisa.",
+        "No auge de sua existência, juntou-se aos maiores artesãos, ferreiros e artífices para criar a obra mágica mais poderosa de todos os tempos. Algo deu errado: explosões e ondas mágicas catastróficas transformaram o local num deserto cheio de tornados e raios mágicos. Para salvar a região, Slime conteve aquele poder com seu corpo e sua alma. Conseguiu, mas seu corpo foi transmutado em um slime, fraco demais para qualquer coisa.",
         "Os governantes daquela era, que o odiavam por seus feitos e conhecimentos, aproveitaram para matá-lo. Slime já esperava por isso e havia deixado pronto um feitiço que o levaria para longe quando sua energia vital ficasse baixa. Mas alguém tinha mexido na sua base de magia, e ele foi teleportado para outro universo, preso numa masmorra de monstros.",
-        "Lá encontrou um Ghoul faminto, quase morrendo. Os dois perceberam que o lugar corroía suas almas aos poucos. Slime propôs um feitiço ousado: fundir seu corpo de slime ao do Ghoul para escaparem juntos, com o risco de um dos dois sumir para sempre. O Ghoul aceitou na hora, dizendo que, se sumisse, Slime deveria viver da melhor forma possível para honrá-lo. A fusão funcionou, com muita dor, mas o novo corpo trouxe uma fome insaciável por vida e uma enorme sensibilidade ao Sol.",
-        "Anos depois, vagando pelas montanhas sob a lua e as estrelas, Slime seguiu uma melodia de flauta até um ser de terno elegante, com a cabeça rodeada de estrelas e uma pequena lua. Ele disse ser um dos deuses daquele mundo, que sabia o que tinha acontecido com Slime e o Ghoul, e que tentaria ajudar com a parte Ghoul dominante. Ao se despedir, disse que com certeza iriam se esbarrar de novo. Slime pediu que, na próxima vez, ele tocasse algo mais alegre."
+        "Lá encontrou um Ghoul faminto, quase morrendo. Os dois perceberam que o lugar corroía suas almas aos poucos. Slime propôs um feitiço ousado: fundir seu corpo de slime ao do Ghoul para escaparem juntos, com o risco de um dos dois sumir para sempre. O Ghoul aceitou na hora e prometeu que, se um dos dois sumisse, viveria da melhor forma possível para honrar o amigo Slime. A fusão funcionou, com muita dor, mas o novo corpo trouxe uma fome insaciável por vida e uma enorme sensibilidade ao Sol.",
+        "Anos depois, vagando pelas montanhas sob a lua e as estrelas, Slime seguiu uma melodia de flauta até um ser de terno elegante, com a cabeça rodeada de estrelas e uma pequena lua. Ele disse ser um dos deuses daquele mundo, que sabia o que tinha acontecido com Slime e o Ghoul, e que tentaria ajudar com a parte Ghoul dominante. Ao se despedir, disse que com certeza iriam se esbarrar de novo. Slime pediu que, na próxima vez, ele tocasse algo mais alegre.",
+        "Mas a fome por conhecimento nunca passou, e Slime continuou viajando por dimensões atrás de mais. Num pacto, tentou ganhar um corpo, e o preço foi alto: perdeu o corpo do Ghoul e, com ele, todo o conhecimento que tinha juntado em séculos.",
+        "Quem o salvou foi alguém que ele já conhecia. O ser da flauta, de terno elegante e cabeça de estrelas, era um disfarce: era Deus o tempo todo, e o reencontro prometido tinha chegado. Deus lhe deu um corpo novo e guardou o que restava dele num livro. Hoje Slime carrega esse livro, reescreve aos poucos o que perdeu e virou professor de todos em Nova Aurora."
       ] },
       { titulo: "Habilidades", lista: [
         "Slime-pédia: um conhecimento enorme de séculos, forte em magia e arqueologia, vindo de ruínas e mausoléus esquecidos ou apagados da história.",
-        "Fúria Ghoul: com pouca vida, a parte Ghoul entra em jogo e o deixa mais forte e resistente, mas completamente faminto.",
         "Corpo Gelatinoso: o corpo borrachudo de slime não leva dano de queda."
       ] },
-      { titulo: "Arma única: Cajado de 2 Mundos", paragrafos: [
-        "Um cajado de pura magia, ligado à sua alma, feito no lugar chamado O Véu do Multiverso pelos maiores artesãos, ferreiros e artífices. Por ser portado por um ser que divide corpo e alma com outra criatura, carrega a essência dos dois mundos."
-      ], lista: ["Eficiência ao lançar feitiços", "Armazenamento de mana imenso", "Bônus em magia de Ender", "Bônus em magia de sangue"] }
+      { titulo: "Arma: Grimório do Saber Entre Mundos", paragrafos: [
+        "O livro de um professor. Começa com as páginas apagadas, e elas voltam a se escrever conforme ele encontra as coisas do mundo. Só ele consegue abrir."
+      ] }
     ]
   },
   berreta: {
@@ -878,10 +860,11 @@ const FICHAS = {
   },
   draco: {
     rpg: { raca: "Dragão do mar abissal", idade: "?", profissao: "Cozinheiro" },
-    nome: "Draco", sub: "Dragão do mar abissal", cor: "azul", img: "assets/img/personagens/draco.png",
-    info: [["Detentor de", "Tridente de Poseidon"]],
-    secoes: [{ titulo: "História", paragrafos: [
-      "\"Sou um dragão do mar abissal que vive nos fundos do mar. Um certo dia apareceu um humano na minha vila: um vendedor de comida da superfície. Desde então fiquei apaixonado por cozinhar, testei muitas receitas e decidi explorar a superfície para aprender mais sobre os humanos e a comida. Fui principalmente para uma vila chamada Nova Aurora.\""
+    nome: "Drago", sub: "Dragão do mar abissal", cor: "azul", img: "assets/img/personagens/draco.png",
+    info: [["Origem", "Reino de Drakomar"]],
+    secoes: [{ titulo: "O Dragão do Abismo", paragrafos: [
+      "\"Sou um dragão do mar abissal e vivo nos fundos do mar, no reino de Drakomar. Um certo dia, apareceu um humano na minha vila: um vendedor de comida da superfície. Desde então, fiquei apaixonado por cozinhar. Testei muitas receitas e comecei a sonhar em explorar a superfície para aprender mais sobre os humanos e a comida deles.",
+      "Assim, parti para a superfície e cheguei a uma vila costeira chamada Nova Aurora. Carrego o meu próprio desejo: aprender os segredos da cozinha humana.\""
     ] }]
   },
   gabriel: {

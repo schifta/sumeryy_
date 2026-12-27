@@ -21,7 +21,7 @@
     biruta: T("Biruta", 54, "menor", 78, "sawtooth", 0.5),
     kaleu: T("Kaleu", 50, "menor", 62, "sawtooth", 0.45),
     aurel_veyr: T("Aurel Veyr", 52, "frigio", 64, "sine", 0.45),
-    draco: T("Draco", 48, "dorico", 74, "triangle", 0.5),
+    draco: T("Drago", 48, "dorico", 74, "triangle", 0.5),
     gabriel: T("Gabriel", 55, "maior", 96, "square", 0.6),
     vcp: T("VCP", 45, "frigio", 88, "sawtooth", 0.55),
     xynolote: T("Xynolote", 63, "japones", 68, "sine", 0.5),
