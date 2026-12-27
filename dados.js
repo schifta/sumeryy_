@@ -72,23 +72,25 @@ const LORE_NOVA_AURORA = {
 // ---------------------------------------------------------------------
 const ARMAS = [
   {
-    dono: "Schifta", id: "black_lily", nome: "Black Lily", tipo: "Rapieira", cor: "#a77bff",
+    dono: "Schifta", id: "black_lily", nome: "Black Lily, Réquiem da Alma Vinculada", tipo: "Rapieira", cor: "#a77bff",
     img: "assets/img/armas/black_lily.png", simbolo: "✦",
     lore: [
       "Schifta, o bardo, teve de tocar uma música alegre para os assassinos de sua família para sobreviver.",
       "Depois de ser resgatado por uma patrulha do rei de seu reino, ficou tão triste que suas músicas viraram sofrimento. Para se vingar dos assassinos, tocou a pior e mais dolorosa música por horas, amaldiçoando todos eles.",
       "Mas isso veio com um custo: as maldições deixaram Schifta sem felicidade e vincularam sua alma à Black Lily, uma rapieira que dá a habilidade de ultra velocidade e tem uma lâmina tão afiada que penetra armadura."
     ],
-    descricao: "Uma lâmina tão negra que parece beber a luz ao redor. Na forma negra, o lírio da guarda dorme fechado em botão. Quando a espada floresce, as pétalas se abrem, a lâmina embranquece e passa a brilhar. Pétalas flutuam em espiral em volta do fio, e cada corte deixa um rastro violeta. Quem a empunha troca a proteção da armadura pela chance de nunca ser tocado.",
-    resumo: "Rapieira rápida com duas formas: a preta, que parece sugar a luz, e a branca, que emite luz.",
+    descricao: "Envolta na capa, a lâmina é negra e espera. Quando a faixa cai, a White Lily, o Réquiem Desvelado, mostra a forma pura: branca, brilhante e com pétalas em volta do fio. Quem a empunha troca a proteção da armadura pela chance de nunca ser tocado.",
+    resumo: "Rapieira rápida que fica enrolada numa capa. As habilidades só aparecem quando a capa sai e ela vira a White Lily.",
     habilidades: [
-      { nome: "Sangramento", desc: "Os golpes fazem o inimigo sangrar: 10% do dano da arma por segundo, durante 3 segundos." },
-      { nome: "Habilidade ativa", desc: "Por 10 segundos você perde os efeitos da armadura (ela continua no corpo), mas ganha 90% de chance de esquiva e uma aura de invisibilidade. A cada golpe a velocidade de ataque sobe, até +1,5. Recarga de 60 s." },
-      { nome: "Florescer Fatal", desc: "Teleporta várias vezes numa área de 10 blocos, cortando a cada salto (35% do dano por teleporte) e fechando com um golpe final de 80% do dano." },
-      { nome: "Forma branca", desc: "Causa dano verdadeiro extra, que ignora armadura." }
+      { nome: "Com a capa (Black Lily)", desc: "Metade do dano é físico e metade é mágico. Nenhuma habilidade da Lily funciona enquanto ela está enrolada." },
+      { nome: "Tirar e pôr a capa", desc: "Botão direito tira a faixa devagar e revela a White Lily. Para enrolar de volta: capa na mão direita, White Lily na esquerda e botão direito." },
+      { nome: "Corte Absoluto (White Lily)", desc: "Cada golpe causa de 20% a 55% do dano a mais como dano verdadeiro, que ignora armadura e derruba escudos." },
+      { nome: "Sangramento (White Lily)", desc: "O alvo perde 10% do dano da espada por segundo, durante 3 segundos." },
+      { nome: "Florescer Fatal (White Lily)", desc: "Botão direito: teleporta entre os inimigos numa área de 10 blocos (35% do dano em cada corte) e fecha com uma tempestade de cortes de 80% do dano. Recarga de 60 s." },
+      { nome: "Depois do Florescer", desc: "Por 10 segundos você fica invisível e com 90% de chance de esquiva, mas sem os efeitos da armadura. Cada golpe aumenta a velocidade de ataque, até +1,5." }
     ],
     numeros: [
-      ["Dano", "10", "20"],
+      ["Dano", "5,25", "10,5"],
       ["Velocidade de ataque", "1,8", "2,6"],
       ["Dano verdadeiro extra", "20%", "55%"],
       ["Teleportes do Florescer Fatal", "7", "11"]
@@ -96,7 +98,7 @@ const ARMAS = [
     evolucao: "Níveis 1 a 5."
   },
   {
-    dono: "Cornélia", id: "tridente_abissal", nome: "Tridente Abissal", tipo: "Tridente", cor: "#3fc7e8",
+    dono: "Cornélia", id: "tridente_abissal", nome: "Tridente Abissal, Domínio do Leviatã", tipo: "Tridente", cor: "#3fc7e8",
     img: "assets/img/armas/tridente_abissal.png", simbolo: "♆",
     lore: [
       "Cornélia controlava o Leviatã com este tridente.",
@@ -105,19 +107,19 @@ const ARMAS = [
     descricao: "Diamante, ouro gasto pelo mar e uma gema que pulsa presa por garras douradas. Na base, uma cabeça de leviatã morde o cabo. Uma fita de água sobe em espiral até as pontas, onde um pequeno leviatã de água nada em círculos, como se obedecesse à arma.",
     resumo: "Tridente de diamante cercado por gotas de água animadas, que solta mini leviatãs.",
     habilidades: [
-      { nome: "Mordida Abissal (passiva)", desc: "Cada golpe corpo a corpo aumenta o dano em 5%, acumulando até 5 vezes." },
+      { nome: "Mordida Abissal (passiva)", desc: "Cada golpe corpo a corpo aumenta o dano em 5%, acumulando até 5 vezes, e deixa o alvo encharcado e lento." },
       { nome: "Leviatãs (ativa)", desc: "Tem 5 cargas em vez de recarga: cada aperto do botão solta um mini leviatã na direção do inimigo. Ao acertar, ele morde, causa dano em área e aumenta sua velocidade de ataque. Cada carga volta em 5 segundos." }
     ],
     numeros: [
-      ["Dano", "10", "18"],
+      ["Dano", "8", "14,5"],
       ["Velocidade de ataque", "1,3", "1,6"],
-      ["Mordida do leviatã", "4", "8"],
-      ["Dano em área do leviatã", "2", "5"]
+      ["Mordida do leviatã", "3,2", "6,4"],
+      ["Dano em área do leviatã", "1,6", "4"]
     ],
     evolucao: "Evolui com Escamas de Leviatã. Elas têm 10% de chance de cair quando alguém mata a Cornélia usando o tridente (não precisa dar o último golpe)."
   },
   {
-    dono: "Gabriel", id: "foice_ancestral", nome: "Foice Ancestral", tipo: "Foice", cor: "#5fd38a",
+    dono: "Gabriel", id: "foice_ancestral", nome: "Foice Ancestral, Colheita da Guerra", tipo: "Foice", cor: "#5fd38a",
     img: "assets/img/armas/foice_ancestral.png", simbolo: "☾",
     lore: [
       "A gigantesca foice de guerra que Gabriel herdou do pai, um grande guerreiro da linha de frente do reino anão.",
@@ -141,47 +143,50 @@ const ARMAS = [
     evolucao: "Níveis 1 a 5."
   },
   {
-    dono: "0_foco", id: "cajado_sangue", nome: "Cajado de Sangue", tipo: "Cajado / Foice / Lança", cor: "#c42a2a",
+    dono: "Kaleu", id: "cajado_sangue", nome: "Cajado de Sangue, Herança Escarlate", tipo: "Cajado / Foice", cor: "#c42a2a",
     img: "assets/img/armas/cajado_sangue.png", simbolo: "♦",
-    lore: null,
-    descricao: "Uma arma que não se decide, e é por isso que é perigosa. Como cajado, alimenta a magia de sangue e enche a reserva de mana. Num piscar vira foice, no outro vira lança, e nas formas de lâmina cada golpe devolve um pouco de vida a quem a empunha.",
-    resumo: "Uma arma com três formas: cajado, foice e lança.",
+    lore: ["Herança de uma linhagem que bebe a própria vida. O maior tesouro da família de Kaleu, uma espécie de orbe parasita de sangue, entrou no olho dele. Na fuga, dentro do velho barco, o sangue subiu do olho, endureceu e virou o cajado."],
+    descricao: "Uma arma que não se decide, e é por isso que é perigosa. Como cajado, alimenta a magia de sangue e enche a reserva de mana. Num piscar a pedra se liquefaz e vira foice, e aí cada golpe devolve um pouco de vida a quem a empunha.",
+    resumo: "Uma arma com duas formas: cajado, para a magia de sangue, e foice, para lutar de perto.",
     habilidades: [
-      { nome: "Transformar", desc: "Troca entre as três formas. Os bônus de magia só valem na forma de cajado." },
-      { nome: "Cajado", desc: "Aumenta o poder de magia de sangue, o poder mágico, a mana máxima e reduz a recarga das magias." },
-      { nome: "Foice e Lança", desc: "Formas corpo a corpo que roubam vida a cada golpe." }
+      { nome: "Herança de Sangue", desc: "Segurando o cajado, magias de sangue do Iron's Spells causam o dobro do dano. As de outras escolas não ferem ninguém." },
+      { nome: "Forma Cajado", desc: "Aumenta o poder de magia de sangue, o poder mágico e a mana máxima, e reduz a recarga das magias." },
+      { nome: "Forma Foice", desc: "Forma de combate: parte do dano dos golpes volta como vida." },
+      { nome: "Remodelar", desc: "Agachar + botão direito troca entre as duas formas (na Foice basta o botão direito)." }
     ],
     numeros: [
       ["Dano (cajado)", "7", "14"],
-      ["Dano (foice)", "13", "26"],
-      ["Dano (lança)", "10", "19"],
+      ["Dano (foice)", "18", "36"],
       ["Poder de magia de sangue", "+15%", "+30%"],
       ["Mana máxima", "+100", "+200"],
-      ["Roubo de vida", "4%", "8%"]
+      ["Roubo de vida (foice)", "4%", "8%"]
     ],
     evolucao: "Níveis 1 a 5."
   },
   {
-    dono: "Suetam", id: "arco_lua", nome: "Arco da Lua", tipo: "Arco", cor: "#b9b4ff",
+    dono: "Suetam", id: "arco_lua", nome: "Arco da Lua, Arauto das Fases", tipo: "Arco", cor: "#b9b4ff",
     img: "assets/img/arco_lua.png", simbolo: "☽",
-    lore: null,
+    lore: [
+      "Suetam sobe o monte toda noite para ver, na lua, a amiga que perdeu. Uma noite ela caiu de lá, trazendo um arco.",
+      "Para devolvê-la ao céu, ele puxou a corda e atirou na lua. Ela voltou para o seu lugar, e o poder ficou com ele."
+    ],
     descricao: "Fino como um raio de luar, com uma lua crescente e estrelas presas na ponta. O Arco da Lua muda com o céu: na lua cheia as flechas pesam mais, na lua nova atravessam o que estiver no caminho. A Constelação marca os inimigos como estrelas num mapa e depois apaga todas de uma vez.",
     resumo: "Arco fino e longo, com uma lua crescente e estrelas na ponta. Muda de efeito com a fase da lua.",
     habilidades: [
       { nome: "Fases da lua", desc: "Na lua cheia as flechas causam 30% a mais de dano. Na lua nova cada flecha atravessa 2 inimigos." },
       { nome: "Constelação (ativa)", desc: "Marca até 5 inimigos num raio de 20 blocos e depois detona as marcas, causando dano em área." },
-      { nome: "Espelhos", desc: "Se só houver um alvo, espelhos aparecem em volta dele e disparam feixes de luz por 3 segundos." }
+      { nome: "Espelhos", desc: "Se só houver um alvo, espelhos aparecem em volta dele e disparam feixes de luz por 4 segundos." }
     ],
     numeros: [
       ["Recarga da Constelação", "18 s", "12 s"],
-      ["Dano de cada marca", "3", "6"],
-      ["Dano da detonação", "8", "16"],
-      ["Dano por feixe dos espelhos", "2", "4"]
+      ["Dano de cada marca", "4", "8"],
+      ["Dano da detonação", "11", "22"],
+      ["Dano por feixe dos espelhos", "2,5", "5"]
     ],
     evolucao: "Níveis 1 a 5."
   },
   {
-    id: "martelo_oldcat", nome: "Martelo de OldCat", tipo: "Martelo", cor: "#ffb347",
+    id: "martelo_oldcat", nome: "Coração Estelar, Martelo de OldCat", tipo: "Martelo", cor: "#ffb347",
     img: "assets/img/martelo_oldcat.png", simbolo: "⚒",
     dono: "OldCat",
     lore: [
@@ -197,19 +202,20 @@ const ARMAS = [
     descricao: "Mithril de um lado, coração de estrela do outro. Cada martelada soa como uma forja trabalhando, e a quarta chama um raio do céu. No topo, uma lágrima de cristal guarda um coração violeta que só desperta quando o portador está à beira da morte.",
     resumo: "Martelo pesado de mithril e coração de estrela, que chama raios.",
     habilidades: [
-      { nome: "Forja Estelar", desc: "Um combo de 4 marteladas. A última solta um raio." },
+      { nome: "Forja Estelar", desc: "Um combo de 4 marteladas. Na terceira, o martelo é arremessado no alvo e volta para a mão. Na quarta, cai um raio." },
+      { nome: "Golpe no ar", desc: "Se o golpe não acerta ninguém, mas há um inimigo na mira a até 10 blocos, o martelo voa nele." },
       { nome: "Queda da Estrela (ativa)", desc: "Um martelo espectral aparece girando e solta 6 raios em volta." },
       { nome: "Lágrima de Fenna", desc: "Com 20% de vida ou menos, a runa desperta e os raios ficam violeta, curando você." }
     ],
     numeros: [
-      ["Dano", "15", "30"],
+      ["Dano", "12", "24"],
       ["Velocidade de ataque", "0,9", "1,12"],
       ["Recarga da Queda da Estrela", "25 s", "17 s"]
     ],
     evolucao: "Níveis 1 a 5."
   },
   {
-    id: "cores_do_monge", nome: "As Cores de um Monge", tipo: "Punhos", cor: "#f2c94c",
+    id: "cores_do_monge", nome: "As Cores de um Monge, Punhos da Serenidade", tipo: "Punhos", cor: "#f2c94c",
     img: "assets/img/armas/cores_do_monge.png", simbolo: "☯",
     dono: "Wosm",
     lore: [
@@ -222,39 +228,40 @@ const ARMAS = [
     resumo: "Luta com as mãos, num estilo calmo e paciente.",
     habilidades: [
       { nome: "Combo de 6 golpes", desc: "Os ataques seguem uma sequência de seis golpes de mão, num ritmo calmo e preciso." },
-      { nome: "Barragem (botão direito)", desc: "Uma chuva de socos, um a cada instante, com seis braços fantasmas translúcidos e uma rajada de vento em volta." },
-      { nome: "Fervor da Roda", desc: "Golpes seguidos e pacientes aumentam a força da habilidade." }
+      { nome: "Barragem (botão direito)", desc: "Uma chuva de socos com seis braços fantasmas translúcidos e uma rajada de vento em volta. Enquanto ela dura, você recebe 70% menos dano." },
+      { nome: "Meia Lua", desc: "O fim da Barragem: um golpe forte que empurra o alvo para o lado e o deixa tonto e lento." },
+      { nome: "Fervor da Roda", desc: "Golpes seguidos e pacientes aumentam a força da Barragem e da Meia Lua, até 1,3 vez. Zera depois de 4 segundos sem acertar." }
     ],
     numeros: [
-      ["Dano", "6", "12"],
+      ["Dano", "8,5", "17"],
       ["Velocidade de ataque", "2,2", "2,6"],
-      ["Recarga da barragem", "15 s", "11 s"]
+      ["Recarga da barragem", "18 s", "14 s"]
     ],
     evolucao: "Níveis 1 a 5."
   },
   {
-    dono: "VCP", id: "espada_vcp", nome: "Espada e Escudo do Pai do VCP", tipo: "Espada e escudo", cor: "#ff6a2a",
+    dono: "VCP", id: "espada_vcp", nome: "Coração de Magma e Baluarte Inabalável, Obra-Prima do Pai", tipo: "Espada e escudo", cor: "#ff6a2a",
     img: "assets/img/armas/espada_vcp.png", simbolo: "🗡",
     descricao: "A obra-prima do pai do VCP: uma espada pesada rachada por dentro, onde o magma dorme, e um escudo que aguenta tudo.",
     lore: ["A obra-prima do pai: um metal desconhecido, comprado de um mercador viajante. Estranhamente afiada, nunca perde o fio."],
     resumo: "Espada pesada com escudo que nunca quebra. Sem o escudo ela fica mais rápida; com ele, abre uma cratera de magma.",
-    habilidades: [], numeros: [], evolucao: ""
+    habilidades: [], numeros: [], evolucao: "Níveis 1 a 5."
   },
   {
-    dono: "Biruta", id: "ultima_ruina", nome: "Última Ruína", tipo: "Espada", cor: "#9b5cff",
+    dono: "Biruta", id: "ultima_ruina", nome: "Última Ruína, Lâmina da Bênção Restante", tipo: "Espada", cor: "#9b5cff",
     img: "assets/img/armas/ultima_ruina.png", simbolo: "✠",
     descricao: "A cicatriz dourada de uma espada profanada.",
     lore: ["Foi uma espada abençoada, feita para enfrentar criaturas das trevas. A energia do espírito estilhaçou sua luz e corrompeu o metal."],
     resumo: "Espada corrompida que avança como um vulto, lê o combate em runas e desperta quando o dono está quase caindo.",
-    habilidades: [], numeros: [], evolucao: ""
+    habilidades: [], numeros: [], evolucao: "Níveis 1 a 5."
   },
   {
-    dono: "C4RN3S", id: "atlas_polvora", nome: "Atlas de Pólvora", tipo: "Pistolas / Rifle / Lançador", cor: "#ffb13a",
+    dono: "C4RN3S", id: "atlas_polvora", nome: "Atlas de Pólvora, Bússola do Horizonte", tipo: "Pistolas / Rifle / Lançador", cor: "#ffb13a",
     img: "assets/img/armas/atlas_polvora.png", simbolo: "✹",
     descricao: "Uma só arma que se monta em três formas: Gêmeas, Horizonte e Farol.",
-    lore: ["Feitas para quem quer conhecer cada canto do mundo."],
+    lore: ["Feita para quem quer conhecer cada canto do mundo. Atlas é o nome do cientista que criou o C4RN3S, e a arma leva o nome dele."],
     resumo: "Arma de fogo com três formas: duas pistolas, um rifle de longa distância e um lançador explosivo que revela inimigos e minérios.",
-    habilidades: [], numeros: [], evolucao: ""
+    habilidades: [], numeros: [], evolucao: "Níveis 1 a 5."
   },
   {
     dono: "Luminus", id: "machado_corvina", nome: "Machado da Alma Corvina, Arauto do Eclipse", tipo: "Machado / foice", cor: "#4fa8ff",
@@ -262,55 +269,149 @@ const ARMAS = [
     descricao: "Penas negras, energia azul e uma cabeça de corvo de asas abertas que acende os olhos conforme desperta.",
     lore: ["Tomado de uma criatura colossal nas ruínas de Aurora e transformado pelo espírito de corvo astral que vive em Luminus."],
     resumo: "Golpes trazem um corvo que voa na cara do alvo; plana segurando o machado; segurar o botão direito ergue um escudo de corvos e solta um enxame em cone.",
-    habilidades: [], numeros: [], evolucao: ""
+    habilidades: [], numeros: [], evolucao: "Níveis 1 a 5."
   },
   {
     dono: "Xynolote", id: "sais_glacier", nome: "Sais de Glacier", tipo: "Sais / katana", cor: "#b58cff",
     img: "assets/img/armas/sais_glacier.png", simbolo: "❄",
     descricao: "Sais pequenas, como kunais, que voltam sozinhas para a mão certa.",
-    lore: null,
+    lore: ["Uma coisa viva não dá sem receber. Na estrada de Glacier, Xynolote foi cercado por lobos no meio da nevasca. Os cristais que ele carrega no corpo rasgaram os seus braços e viraram as sais."],
     resumo: "Meditando, as duas se juntam numa katana por 30 s. A Troca Equivalente rouba vida no primeiro golpe, mas a dívida é cobrada depois.",
-    habilidades: [], numeros: [], evolucao: ""
+    habilidades: [], numeros: [], evolucao: "Níveis 1 a 5."
   },
   {
-    dono: "Berreta", id: "risada_final", nome: "Risada Final", tipo: "Adagas gêmeas", cor: "#e85aa8",
+    dono: "Berreta", id: "risada_final", nome: "Risada Final, Presas do Sorriso Costurado", tipo: "Adagas gêmeas", cor: "#e85aa8",
     img: "assets/img/armas/risada_final.png", simbolo: "🗡",
     descricao: "Lâminas curvas e finas, com ranhuras para guardar veneno, presas a correntes.",
-    lore: ["Dizem que foram banhadas em toxinas extraídas nas ruínas de Undercity."],
+    lore: ["O VCP forjou as duas adagas. De madrugada, estudando, Berreta pôs veneno nelas, e o veneno virou algo pior.", "Quem não sabe disso diz que foram banhadas em toxinas extraídas nas ruínas de Undercity."],
     resumo: "Arremessa as adagas nas correntes e gira tudo em volta; os ataques envenenam.",
-    habilidades: [], numeros: [], evolucao: ""
+    habilidades: [], numeros: [], evolucao: "Níveis 1 a 5."
   },
   {
-    dono: "Gusta", id: "grimorio_gusta", nome: "Grimório do Pacto", tipo: "Grimório", cor: "#4f7dff",
+    dono: "Gusta", id: "grimorio_gusta", nome: "Grimório Vivo do Pacto", tipo: "Grimório", cor: "#4f7dff",
     img: "assets/img/armas/grimorio_gusta.png", simbolo: "👁",
     descricao: "O caderno de rituais de Gusta, que escureceu, rachou e agora pulsa. Tem um olho na capa e uma vela azul na lombada.",
-    lore: null,
+    lore: ["Era só o velho caderno de rituais de Gusta. Na noite do pacto, a energia da entidade tomou conta dele: o couro escureceu, rachou e começou a pulsar."],
     resumo: "Magias da escola Pacto na roda do Iron's Spells, liberadas pelo nível do livro. Toda ajuda do outro lado vira dívida.",
-    habilidades: [], numeros: [], evolucao: ""
+    habilidades: [], numeros: [], evolucao: "Níveis 1 a 5."
   },
   {
     dono: "Pietro", id: "grimorio_dois_ceus", nome: "Grimório dos Dois Céus", tipo: "Grimório", cor: "#f2c94c",
     img: "assets/img/armas/grimorio_dois_ceus.png", simbolo: "☀",
     descricao: "Um grimório com dois modos: Sol e Lua.",
-    lore: null,
+    lore: ["\"O Sol concede sua luz, e a Lua a guarda para aqueles que caminham na escuridão.\" (Antiga Escritura de Solaria)", "Os pais de Pietro lhe entregaram o livro adormecido, na oficina da família. Ele só acordou durante um eclipse, num templo em ruínas de Aurora."],
     resumo: "Magias que mudam conforme o céu escolhido.",
-    habilidades: [], numeros: [], evolucao: ""
+    habilidades: [], numeros: [], evolucao: "Níveis 1 a 5."
   },
   {
-    dono: "Capy", id: "capy_alquimia", nome: "Bracelete e Bolsa do Alquimista", tipo: "Bracelete + bolsa de tanques", cor: "#7ad36b",
+    dono: "Capy", id: "capy_alquimia", nome: "Bracelete e Bolsa Alquímica do Capy", tipo: "Bracelete + bolsa de tanques", cor: "#7ad36b",
     img: "assets/img/armas/capy_bracelete.png", simbolo: "⚗",
     descricao: "Um bracelete com líquido da cor do tanque escolhido e uma bolsa de frascos nas costas.",
-    lore: null,
+    lore: ["O kit nasceu no dia em que a máscara de alquimista do Capy explodiu."],
     resumo: "Respira as próprias poções como buff, envenena a lâmina e faz chover poções numa área: as boas nos aliados, as ruins nos outros.",
-    habilidades: [], numeros: [], evolucao: ""
+    habilidades: [], numeros: [], evolucao: "Níveis 1 a 5."
   },
   {
     dono: "Lumen", id: "nanobos", nome: "NanoBo's", tipo: "Bracelete de nanotecnologia", cor: "#5fd3ff",
     img: "assets/img/armas/nanobos.png", simbolo: "⚙",
     descricao: "Um bracelete de outra realidade, onde essa arma já foi inventada. Os nanobots montam escudo, chave, pistão e bloco.",
-    lore: null,
+    lore: ["Uma arma de outra realidade, remendada com o que havia à mão: metade dos nanobots ficou do outro lado."],
     resumo: "Combo defensivo que troca de forma (e às vezes emperra). Com energia cheia vira um mecha grande por 60 s.",
-    habilidades: [], numeros: [], evolucao: ""
+    habilidades: [], numeros: [], evolucao: "Níveis 1 a 5."
+  },
+  {
+    dono: "Aurel Veyr", id: "vesper", nome: "Vesper, a Lâmina do Último Limiar", tipo: "Foice de duas formas", cor: "#b9a3e8",
+    img: "assets/img/armas/vesper.png", simbolo: "⚘",
+    descricao: "Uma foice de lâmina violeta, com espinhos e flores pálidas subindo pelo cabo.",
+    lore: [
+      "Para Aurel, a carta XIII não é crueldade nem destruição: ela representa as mudanças inevitáveis. Quando A Vigília, a sua rapieira, quebrou, a Vesper nasceu dela."
+    ],
+    resumo: "Foice com duas formas: uma rápida, contra um inimigo só, e outra larga e pesada, contra grupos.",
+    habilidades: [
+      { nome: "Forma I, O Silêncio", desc: "Estocadas rápidas, melhor contra um alvo só." },
+      { nome: "Forma II, O Último Limiar", desc: "Golpes largos e pesados, melhor contra grupos. Abre no nível 5, com um corte em volta." },
+      { nome: "Flor do Último Adeus (passiva)", desc: "Golpes seguidos no mesmo alvo abrem nele uma flor branca que causa dano mágico." },
+      { nome: "Toque do Crepúsculo", desc: "Uma estocada longa que atravessa todos na linha e mostra o contorno de quem foi ferido." },
+      { nome: "Véu Pálido", desc: "Por alguns segundos você leva menos dano mágico. Ao usar, desfaz um efeito negativo." }
+    ],
+    numeros: [], evolucao: "Níveis 1 a 5. Ainda em teste: chega ao servidor numa próxima atualização."
+  },
+  {
+    dono: "Slime San", id: "grimorio_slime", nome: "Grimório do Saber Entre Mundos", tipo: "Grimório", cor: "#38c7ff",
+    img: "assets/img/armas/grimorio_slime.png", simbolo: "📖",
+    descricao: "O livro de um professor, com o rosto de slime espiando por cima das páginas.",
+    lore: [
+      "Quando Slime perdeu o conhecimento de séculos, Deus guardou o que restava dele neste livro. As páginas começam apagadas e voltam a se escrever conforme ele encontra as coisas do mundo. Só ele consegue abrir."
+    ],
+    resumo: "Livro de magias do professor: ajuda o grupo com aulas e protege contra o que já foi estudado.",
+    habilidades: [
+      { nome: "Magia Pressurizada", desc: "Botão esquerdo: seis blocos de slime atiram na mira." },
+      { nome: "Escudo de blocos", desc: "Agachado com os seis blocos ativos, leva menos dano vindo da frente. Gasta mana." },
+      { nome: "Lição Aprendida (passiva)", desc: "Menos dano dos monstros que já estão escritos no livro. Estudar também é proteção." },
+      { nome: "Aula", desc: "Antes da luta, deixa os magos com menos gasto e recarga, os guerreiros com golpes mais rápidos e todos com uma Casca de Gel." }
+    ],
+    numeros: [], evolucao: "Níveis 1 a 5. Ainda em teste: chega ao servidor numa próxima atualização."
+  },
+  {
+    dono: "Samanta", id: "relicario_verdejante", nome: "Relicário Verdejante, Cajado da Generosidade", tipo: "Cajado de cura", cor: "#8fe0a0",
+    img: "assets/img/armas/relicario_verdejante.png", simbolo: "❀",
+    descricao: "Um cajado com uma pequena estufa de vidro na ponta. Dentro do vidro cabe um jardim inteiro, e ele floresce mais quando é dividido.",
+    lore: [
+      "Samanta tinha uma única flor, e a usou para curar um desconhecido. Na estufa morta nasceu um broto, e o broto virou o cajado."
+    ],
+    resumo: "Cajado de cura: pétalas que voam em volta dos aliados, vinhas que prendem e um jardim que levanta quem caiu.",
+    habilidades: [
+      { nome: "Pétala Generosa (botão direito)", desc: "Uma pétala voa em volta do aliado na mira, ou de você, e cura enquanto voa." },
+      { nome: "Vinhas da Redoma", desc: "Prendem os inimigos de uma área e causam dano. Bosses só levam o dano." },
+      { nome: "Jardim da Generosidade", desc: "Só abre com a mana cheia e gasta toda ela. Samanta se prende ao chão, e o jardim cura os aliados em volta e levanta quem cair." }
+    ],
+    numeros: [], evolucao: "Níveis 1 a 5. Ainda em teste: chega ao servidor numa próxima atualização."
+  },
+  {
+    dono: "Bibi Altruísta", id: "kaede_no_omoi", nome: "Kaede no Omoi, Os Sentimentos de Kaede", tipo: "Katana", cor: "#ff9ec4",
+    img: "assets/img/armas/kaede_no_omoi.png", simbolo: "🌸",
+    descricao: "Uma katana de lâmina rosada, coberta de flores, com cabo de madeira viva.",
+    lore: [
+      "\"Uma semente não conhece a árvore que se tornará, assim como uma árvore não conhece a lâmina que dela nascerá.\"",
+      "A lâmina é feita dos minerais que a árvore Flora absorveu da terra de Nova Aurora, e o cabo é da madeira que ela ofereceu. Não guarda a alma de Kaede: é uma homenagem ao amor e aos ensinamentos que ela deixou."
+    ],
+    resumo: "A katana grande do Bibi, usada na mão direita junto com a Tsugikage.",
+    habilidades: [
+      { nome: "Serenidade do Florescer (botão direito)", desc: "No instante exato, anula o golpe inteiro e fortalece o próximo. Segurando, reduz o dano recebido." },
+      { nome: "Jardim das Mil Lâminas", desc: "A lâmina se desfaz em pétalas que giram em volta do Bibi e cortam quem chega perto." },
+      { nome: "Tríade do Florescer", desc: "Precisa das duas espadas. Três golpes: um quebra a armadura, um faz sangrar e o último devolve vida." }
+    ],
+    numeros: [], evolucao: "Níveis 1 a 5. Ainda em teste: chega ao servidor numa próxima atualização."
+  },
+  {
+    dono: "Bibi Altruísta", id: "tsugikage", nome: "Tsugikage, Sombra do Legado", tipo: "Wakizashi", cor: "#7f8ab8",
+    img: "assets/img/armas/tsugikage.png", simbolo: "⚔",
+    descricao: "Uma lâmina curta e escura, segurada para trás na mão esquerda.",
+    lore: [
+      "\"Uma espada não se torna importante por causa de quem a empunhou antes. Ela se torna importante pelas decisões daquele que a carrega.\"",
+      "Foi confiada a Bibi por Miyamoto Musashi, seu mestre, quando chegou a hora de partir para resgatar Kaede. Foi Bibi quem lhe deu o nome."
+    ],
+    resumo: "A lâmina curta do Bibi, par da Kaede no Omoi.",
+    habilidades: [
+      { nome: "Serenidade do Florescer (botão direito)", desc: "O mesmo parry da Kaede no Omoi." },
+      { nome: "Corte do Legado", desc: "Avança sobre o inimigo e o prende numa série de cortes que se fecha no fim. Bosses só levam o dano." }
+    ],
+    numeros: [], evolucao: "Níveis 1 a 5. Ainda em teste: chega ao servidor numa próxima atualização."
+  },
+  {
+    dono: "Arquimago", id: "orbes_destino", nome: "Orbes do Destino", tipo: "Colar com três orbes", cor: "#6fd0ff",
+    img: "assets/img/armas/orbes_destino.png", simbolo: "✺",
+    descricao: "Um colar de metal negro que guarda três orbes: Algor, o gelo; Fulgor, o raio; e Ardor, o fogo. Na mão, elas se erguem e giram em volta do Arquimago.",
+    lore: [
+      "Num vale de Nova Aurora, o Arquimago encontrou o gelo, o raio e o fogo brigando por território. Com muita magia, selou os três no colar que levava no pescoço."
+    ],
+    resumo: "Misture as três orbes para criar fórmulas de gelo, raio e fogo. Só ataque: não cura nem protege.",
+    habilidades: [
+      { nome: "As três orbes", desc: "Escolha a ordem de Algor, Fulgor e Ardor e conjure: cada mistura é uma fórmula diferente." },
+      { nome: "Fórmulas prontas", desc: "Ao subir de nível, algumas fórmulas podem ser usadas direto, sem misturar." },
+      { nome: "Um só dono", desc: "As orbes só obedecem ao Arquimago. Se o colar sair do pescoço, elas se apagam até voltar para ele." }
+    ],
+    numeros: [], evolucao: "Níveis 1 a 5. Ainda em teste: chega ao servidor numa próxima atualização."
   }
 ];
 
@@ -372,7 +473,7 @@ const SECOES_MAPA = [
       { ficha: "c4rn3s", nome: "C4RN3S", cor: "laranja", sub: "Constructo explorador", img: "assets/img/personagens/c4rn3s.png",
         linhas: ["Não sei se sou humano. Mas sei que quero conhecer este mundo."] },
       { ficha: "biruta", nome: "Biruta", cor: "amarelo", sub: "Mercador das Ruínas", img: "assets/img/personagens/biruta.png",
-        linhas: ["Ex-detetive e mercador de relíquias fundido a um espírito antigo."] },
+        linhas: ["Um homem feliz, até libertar o que não devia. Hoje carrega a corrupção num corpo de pato."] },
       { ficha: "kaleu", nome: "Kaleu", cor: "vermelho", sub: "0_foco", img: "assets/img/personagens/0_foco.png",
         linhas: ["De linhagem vampírica, fugiu do reino levando um orbe de sangue no olho."] },
       { ficha: "aurel_veyr", nome: "Aurel Veyr", cor: "roxo", sub: "O Cavalheiro do Último Limiar",
@@ -385,9 +486,12 @@ const SECOES_MAPA = [
         linhas: ["Ferreiro da capital. Forjou as armas de uma revolução."] },
       { ficha: "xynolote", nome: "Xynolote", cor: "roxo", sub: "Meio axolote, alquimista", linhas: ["Leva Noelle, sua amada, num jarro."] },
       { ficha: "gusta", nome: "Gusta", cor: "azul", sub: "Tiefling, bruxo ritualístico", linhas: ["Algo respondeu do outro lado do véu."] },
-      { ficha: "capy", nome: "Capy", cor: "verde", sub: "Alquimista", linhas: ["História ainda não escrita."] },
-      { ficha: "pietro", nome: "Pietro", cor: "amarelo", sub: "Dono do Grimório dos Dois Céus", linhas: ["História ainda não escrita."] },
+      { ficha: "capy", nome: "Capy", cor: "verde", sub: "Capivara alquimista", linhas: ["Respira as próprias poções. A história dele ainda não foi escrita."] },
+      { ficha: "pietro", nome: "Pietro", cor: "amarelo", sub: "Taumaturgo de Solaria", linhas: ["Ganhou dos pais um livro que só acordou num eclipse."] },
       { ficha: "lumen", nome: "Lumen", cor: "azul", sub: "Engenheiro", linhas: ["Veio de outra realidade."] },
+      { ficha: "samanta", nome: "Samanta", cor: "verde", sub: "Botanista", img: "assets/img/armas/relicario_verdejante.png", linhas: ["Atravessou mundos para ajudar Nova Aurora."] },
+      { ficha: "bibi", nome: "Bibi Altruísta", cor: "rosa", sub: "O Samurai das Flores", img: "assets/img/armas/kaede_no_omoi.png", linhas: ["Aprendeu a lutar porque amava."] },
+      { ficha: "arquimago", nome: "Arquimago", cor: "azul", sub: "O portador das três orbes", img: "assets/img/armas/orbes_destino.png", linhas: ["Carrega no pescoço o gelo, o raio e o fogo."] },
       { ficha: "wosm", nome: "Wosm", cor: "amarelo", sub: "Monge", img: "assets/img/armas/cores_do_monge.png",
         linhas: ["Monge da Ca'ahp-Oei'rah, 28 anos."] },
       { ficha: "oldcat", nome: "OldCat", cor: "laranja", sub: "Ferreiro arcano", img: "assets/img/martelo_oldcat.png",
@@ -697,7 +801,7 @@ const FICHAS = {
   },
   slime_san: {
     rpg: { raca: "Slime", idade: "Séculos", profissao: "Professor (F. Arcano)" },
-    nome: "Slime San", sub: "F. Arcano", cor: "verde", img: "assets/img/personagens/slime_san.png",
+    nome: "Slime San", sub: "F. Arcano", cor: "verde", arma: "grimorio_slime", img: "assets/img/personagens/slime_san.png",
     secoes: [
       { titulo: "História", paragrafos: [
         "Slime nem sempre foi um slime, e nem mesmo pertence a este universo. Originalmente era uma entidade que poderia ser chamada de Rei do Conhecimento: um dos seres mais poderosos do universo, que dominava toda a essência da magia, das runas, dos feitiços e dos encantamentos. Por sua enorme fome por conhecimento, os antigos o apelidaram de Ghoul of Knowledge.",
@@ -732,13 +836,13 @@ const FICHAS = {
         "Berreta não mata por dinheiro nem por vingança. Ele mata pela reação. Acredita que existe uma piada perfeita: o momento em que medo, surpresa e dor se alinham de forma artística. Prepara mortes como encenações e quer ver o exato instante em que alguém percebe que vai morrer. E sorri."
       ] },
       { titulo: "Arma: Adagas Gêmeas \"Risada Final\"", paragrafos: [
-        "Lâminas curvas e finas, com ranhuras para guardar veneno. Dizem que foram banhadas em toxinas extraídas nas ruínas de Undercity. Os ataques aplicam veneno."
+        "Lâminas curvas e finas, com ranhuras para guardar veneno. Foram forjadas pelo VCP. De madrugada, estudando, Berreta pôs veneno nelas, e o veneno virou algo pior."
       ] },
       { titulo: "Habilidades", lista: [
-        "Dano Distorcido (passiva): metade do dano vira dano mágico. Ele não corta só carne, corta percepção.",
-        "Véu do Truque: some por um instante, e o ataque ao reaparecer é mais forte.",
+        "Dano Distorcido (passiva): 20% do dano vira dano mágico. Ele não corta só carne, corta percepção.",
+        "Véu do Truque (ainda fora do jogo): some por um instante, e o ataque ao reaparecer é mais forte.",
         "Caixa do Pavor: armadilha grotesca que fere e aterroriza (até 2 ativas).",
-        "Lâmina Envenenada: arremessa uma adaga com toxina concentrada.",
+        "Lâmina Envenenada (ainda fora do jogo): arremessa uma adaga com toxina concentrada.",
         "Reflexo Distorcido: um clone imperfeito, com quem pode trocar de lugar, que explode em agulhas venenosas ao morrer.",
         "Espetáculo Macabro: com 4 cargas de veneno, todo ataque envenena e inimigos com medo sofrem muito mais. Depois, o corpo dele \"ri\" e se desfaz um pouco."
       ] }
@@ -759,6 +863,9 @@ const FICHAS = {
         "Passou a primeira metade da vida sozinho numa casinha na floresta, longe de tudo, com uma bolsa de broche de lua cujo significado ainda não conhecia. Ali viviam os vivaris, criaturas que fugiam dele, até que ele libertou uma jovem vivari presa num arbusto de espinhos. Ela voltou dias depois para agradecer, e os dois viraram amigos.",
         "Ao conhecer a cidade do reino, viu vivaris presos em celas de ferro. Invadiu o castelo de madrugada para libertá-los e, quando os guardas o cercaram, o cântico dos vivaris despertou o broche de lua, que derrubou os guardas com um feixe de luz. A magia o deixou fraco, e ele acordou na aldeia dos vivaris, onde a amiga lhe deu uma máscara de raposa.",
         "No vigésimo primeiro dia, soldados do reino atacaram a aldeia. Fugindo de mãos dadas com ele, a amiga foi morta por um soldado. Naquele dia ele também morreu, e continua morrendo todos os dias. Do seu mundo restou só a máscara, que esconde as lágrimas de uma história inteira."
+      ] },
+      { titulo: "Arma: Arco da Lua", paragrafos: [
+        "Toda noite ele sobe o monte para ver, na lua, a amiga que perdeu. Uma noite ela caiu de lá com um arco. Ele atirou na lua para devolvê-la ao céu, e o poder ficou com ele."
       ] },
       { titulo: "Livro 1", livro: CAPITULOS_SUETAM }
     ]
@@ -798,22 +905,26 @@ const FICHAS = {
     ]
   },
   biruta: {
-    rpg: { raca: "?", idade: "?", profissao: "Mercador das Ruínas" },
+    rpg: { raca: "Eonir (era humano)", idade: "?", profissao: "Mercador das Ruínas" },
     arma: "ultima_ruina", nome: "Biruta", sub: "Mercador das Ruínas", cor: "amarelo", img: "assets/img/personagens/biruta.png",
     info: [["Classe", "Profanado"]],
     secoes: [
-      { titulo: "História", paragrafos: [
-        "Antes de ter penas amarelas e um bico laranja, Biruta era um ex-detetive que virou mercador de relíquias, sempre andando com seu clássico sobretudo bege, chapéu fedora e gravata amarela. Ele liderava uma equipe de exploradores durões e leais, preparados para passar meses acampados nos lugares mais isolados do mundo. O problema é que, além da coragem, Biruta e seu grupo tinham uma ganância enorme por tesouros raros e curiosidade demais para deixar qualquer mistério quieto. No meio deles estava sua parceira mais próxima, uma antiga paixão para quem ele nunca achou o momento certo de se declarar. Nas costas, carregava uma espada grande de duas mãos abençoada, feita para enfrentar criaturas das trevas.",
-        "Em uma expedição fundo nas ruínas da selva, o grupo chegou a uma câmara subterrânea tomada por raízes e musgo. Lá dentro, preso por correntes místicas, estava um espírito estranho, com traços que misturavam humano e pato. A criatura pareceu se interessar por Biruta logo de cara e revelou que só poderia ser solta se eles reunissem algumas runas espalhadas pelas armadilhas do templo. Mesmo sabendo que aquilo cheirava a perigo, a curiosidade de descobrir o que aquela entidade escondia e a ganância pelas recompensas falaram mais alto. Biruta e sua equipe foram atrás das runas, enfrentando dias de armadilhas mortais até decifrarem o enigma que abria um altar escondido atrás do prisioneiro.",
-        "Assim que encaixaram as runas no altar, o templo começou a desabar e o espírito, agora livre, mostrou sua verdadeira natureza hostil. A luta no subsolo foi brutal. Quando o grupo, já ferido e exausto, achou que tinha vencido, a entidade aproveitou o descuido, atravessou o peito de Biruta e tomou conta do seu corpo. Uma onda de energia sombria estilhaçou a luz sagrada da espada abençoada e corrompeu o metal na hora. Preso dentro da própria mente, sem conseguir mexer um dedo, Biruta teve que assistir às próprias mãos atacarem os companheiros que tentavam salvá-lo. Ele viu a mulher que amava cair diante dos seus olhos e o grupo inteiro ser massacrado pelo líder em quem mais confiava, antes de serem deixados para trás sob os escombros.",
-        "Preso à energia daquela criatura, Biruta descobriu que tinha parado de envelhecer. Depois de anos vagando pelo mundo, as duas almas foram se misturando até virarem uma só consciência, o que deu a ele a aparência atual de pato humanoide e apagou parte de suas memórias para que conseguisse suportar o peso do que aconteceu. Mudado pela fusão, ele deixou a vida de negócios e investigações de lado para seguir um instinto muito mais voltado para o combate. Ainda assim, a vontade de explorar o desconhecido nunca sumiu. Hoje, carregando o antigo título de Mercador das Ruínas como um eco do passado, Biruta chegou a Nova Aurora atraído pela magia antiga dessas terras, pronto para desbravar templos esquecidos e encarar qualquer ameaça que cruzar o seu caminho."
+      { titulo: "O sorriso antes da tempestade", paragrafos: [
+        "Nascido sob tempestades ancestrais, Biruta sempre carregou no sangue o destino silencioso dos Eonir, uma raça antiga moldada para servir de receptáculo às maiores calamidades que o mundo ousava temer. Mas, durante muito tempo, nenhuma profecia pesou sobre seus ombros mais do que a própria vontade de viver.",
+        "Antes da maldição, antes das runas e do silêncio dos escombros, Biruta era, acima de tudo, uma pessoa profundamente feliz. Daquelas que entravam em qualquer lugar iluminando o ambiente, com o sorriso fácil, o raciocínio rápido e uma curiosidade quase infantil por tudo que o mundo tinha a oferecer. Ainda humano, ganhou a vida como detetive e mercador de relíquias, percorrendo estradas empoeiradas, bibliotecas antigas e feiras esquecidas, sempre com seu chapéu bem ajustado, o cachecol balançando ao vento e um bom humor que desarmava até os clientes mais desconfiados.",
+        "Ele não caminhava sozinho. Tinha ao seu lado companheiros leais, parceiros de estrada que riam das suas tiradas e dividiam o calor da fogueira depois de cada descoberta. Além deles, carregava no peito o amor da mulher que amava, razão de muitos dos seus planos para o futuro. O mundo era grande, cheio de enigmas, e Biruta acreditava de verdade que estava apenas começando a aproveitar cada pedaço dele."
+      ] },
+      { titulo: "O Profanado", paragrafos: [
+        "Em uma expedição a um templo antigo na selva, ele libertou uma entidade. Invadido e controlado por ela, foi forçado a assistir ao massacre dos seus companheiros e da sua amada pelas próprias mãos, enquanto sua antiga espada era corrompida e se tornava a Última Ruína.",
+        "Não teve direito ao descanso da morte. Após anos de tortura e fusão forçada, teve seu poder comprimido no corpo de um pato amaldiçoado: uma jaula viva, criada para impedir que a entidade consumisse o mundo.",
+        "Soterrado por anos na escuridão, emergiu sozinho como O Profanado, carregando no corpo a dualidade entre o antigo mercador (sobretudo, óculos e equipamento de explorador) e a corrupção violeta que tenta vazar de seu lado esquerdo."
       ] },
       { titulo: "Habilidades", lista: [
-        "Investida da Ruína (Ativa): Biruta concentra a energia do espírito no corpo e avança rápido como um vulto sombrio na direção do alvo. O primeiro golpe logo depois do avanço causa dano crítico pesado, ignora parte da armadura e da resistência mágica do inimigo e solta uma onda de choque roxa que empurra quem estiver por perto para trás.",
-        "Faro de Detetive (Passiva): Aumenta a sorte (Luck) ao abrir baús de estruturas, melhorando a chance de encontrar artefatos e relíquias raras.",
-        "Alma Entrelaçada (Passiva): Garante imunidade (ou alta resistência) ao efeito de Wither e reduz o dano mágico recebido, reflexo direto da fusão com o espírito antigo.",
+        "Investida da Ruína (Ativa): Biruta concentra a energia da entidade no corpo e avança rápido como um vulto sombrio na direção do alvo. O primeiro golpe logo depois do avanço causa dano crítico pesado, ignora parte da armadura do inimigo e solta uma onda de choque roxa que empurra quem estiver por perto para trás.",
+        "Faro de Detetive (Passiva, ainda fora do jogo): Aumenta a sorte (Luck) ao abrir baús de estruturas, melhorando a chance de encontrar artefatos e relíquias raras.",
+        "Alma Entrelaçada (Passiva): Garante imunidade ao efeito de Wither (menos o do Wither chefe), reflexo direto da fusão com a entidade.",
         "Leitura de Combate (Passiva): O olhar atento que sobrou dos tempos de detetive encontra brechas na guarda do oponente. Acertar golpes seguidos no mesmo alvo aumenta aos poucos o dano causado e a chance de acerto crítico.",
-        "Sobrevivente dos Escombros (Passiva): Quando a vida cai abaixo de 30%, o instinto do espírito desperta por alguns segundos, dando resistência a impacto e aumento de dano físico para virar a luta."
+        "Sobrevivente dos Escombros (Passiva): Quando a vida cai abaixo de 30%, a luz que restou na espada desperta por alguns segundos, dando Resistência e Força para virar a luta."
       ] }
     ]
   },
@@ -828,23 +939,26 @@ const FICHAS = {
         "Movido pela vontade de contrariar tudo o que sua linhagem representava, decidiu seguir justamente o caminho que mais desprezavam: a magia. Utilizando livros e os poucos conhecimentos que conseguia encontrar, começou a estudar e treinar escondido, até que acabou sendo descoberto e condenado à morte pelos próprios pais.",
         "Sem outra alternativa, decidiu fugir do reino. Antes de partir foi visitar o maior tesouro de sua família, uma espécie de orbe/parasita de sangue que entrou em seu olho.",
         "Sem tempo para compreender o que havia acontecido, fugiu e encontrou um velho barco, utilizando-o para escapar. Após uma viagem inesperada, acabou chegando em Nova Aurora."
+      ] },
+      { titulo: "Arma: Cajado de Sangue", paragrafos: [
+        "Nasceu na fuga, dentro do velho barco: o sangue subiu do olho, endureceu e virou o cajado."
       ] }
     ]
   },
   aurel_veyr: {
     rpg: { raca: "?", idade: "?", profissao: "Feiticeiro" },
-    nome: "Aurel Veyr", sub: "O Cavalheiro do Último Limiar", cor: "roxo",
+    nome: "Aurel Veyr", sub: "O Cavalheiro do Último Limiar", cor: "roxo", arma: "vesper",
     frase: "Toda história merece um encerramento. Nem toda história recebe um digno.",
     info: [
       ["Classe", "Feiticeiro"],
       ["Afinidade", "Arcano XIII — A Morte (mundo de origem)"],
-      ["Arma", "A Vigília (rapieira de lâmina fina)"],
+      ["Arma", "Vesper, a Lâmina do Último Limiar"],
       ["Foco ritualístico", "Carta XIII herdada de sua mãe"],
       ["Personalidade", "Reservado, elegante, observador, educado, disciplinado, curioso e pragmático"]
     ],
     secoes: [
       { titulo: "Pertences", lista: [
-        "A Vigília: uma rapieira comum, sem encantamento extraordinário conhecido.",
+        "A Vigília: a rapieira comum com que ele chegou, sem encantamento extraordinário conhecido. Quando ela quebrou, nasceu a Vesper.",
         "Carta XIII: a carta herdada de sua mãe, guardada como lembrança e foco ritualístico.",
         "Grimório pessoal: caderno de anotações, interpretações, registros de fenômenos e observações.",
         "Kit ritualístico: pequenos frascos, velas, materiais de escrita e componentes simples usados em seus estudos."
@@ -902,36 +1016,94 @@ const FICHAS = {
     ]
   },
   xynolote: {
-    rpg: { raca: "Meio axolote", idade: "?", profissao: "Alquimista" },
+    rpg: { raca: "Meio axolote, meio humano", idade: "?", profissao: "Alquimista" },
     nome: "Xynolote", sub: "Meio axolote, alquimista", cor: "roxo", arma: "sais_glacier",
-    secoes: [{ titulo: "Sobre", paragrafos: [
-      "Meio axolote, praticante de alquimia. Veio da vila de Glacier, onde aprendeu com o mestre Baltazar, e carrega no corpo cristais de Glacier.",
-      "Noelle, sua amada, virou um axolote pálido. Ele a leva consigo num jarro."
-    ] }]
+    secoes: [
+      { titulo: "História", paragrafos: [
+        "Xynolote nasceu de um ovo, numa lagoa seca. Meio axolote e meio humano, cresceu escondido perto de uma vila, vivendo do que encontrava à noite pelos becos, e achava que essa era a sua natureza.",
+        "Tudo mudou numa noite de lua cheia, quando conheceu Noelle à beira de um riacho. Ela também era meio axolote e vivia escondida, mas sonhava em ser humana e viver de verdade. Procurou o alquimista da vila atrás disso e acabou transformada num pequeno axolote pálido.",
+        "Xynolote fugiu com os grimórios do alquimista e com Noelle num jarro às costas, decidido a aprender alquimia para trazê-la de volta. Quase morreu na neve, mas foi acolhido em Glacier por Baltazar, o Fulgurante, Senhor dos Sete Flocos, que lhe ensinou o que sabia em troca de casa limpa, roupa lavada e comida pronta.",
+        "Vendo Noelle envelhecer, aceitou um ritual antigo: pôr no próprio corpo os cristais que nascem em Glacier, para que a magia da cidade vivesse nele. Levou cinco semanas para conseguir se levantar.",
+        "Baltazar já não tinha como ensinar o resto e o mandou para uma cidade mais especializada em seres como ele: Nova Aurora. Xynolote partiu com os grimórios e com Noelle, contando a ela sobre um lugar que nenhum dos dois conhecia."
+      ] }
+    ]
   },
   gusta: {
     rpg: { raca: "Tiefling", idade: "?", profissao: "Bruxo ritualístico" },
     nome: "Gusta", sub: "Tiefling, bruxo ritualístico", cor: "azul", arma: "grimorio_gusta",
     info: [["Origem", "Pinho-Torto, um vilarejo pequeno e afastado"]],
     secoes: [{ titulo: "Sobre", paragrafos: [
-      "Fez um pacto com uma entidade que não sabe identificar: num ritual incompleto, algo respondeu do outro lado do véu.",
+      "Fez um pacto com uma entidade que não sabe identificar: num ritual incompleto, algo respondeu do outro lado do véu. Naquela noite, a energia da entidade tomou conta do seu velho caderno de rituais: o couro escureceu, rachou e começou a pulsar. Hoje ele é o Grimório Vivo do Pacto.",
       "Foi para Aurora atrás de materiais raros, segredos esquecidos e pistas de quem está do outro lado da dívida."
     ] }]
   },
   capy: {
-    rpg: { raca: "?", idade: "?", profissao: "Alquimista" },
-    nome: "Capy", sub: "Alquimista", cor: "verde", arma: "capy_alquimia",
-    secoes: [{ titulo: "Sobre", paragrafos: ["Alquimista. As poções dele forçam o organismo de quem respira, e a exaustão vem no fim. Nos outros, não nele."] }]
+    rpg: { raca: "Capivara", idade: "?", profissao: "Alquimista" },
+    nome: "Capy", sub: "Capivara alquimista", cor: "verde", arma: "capy_alquimia",
+    secoes: [{ titulo: "Sobre", paragrafos: ["Alquimista. As poções dele forçam o organismo de quem respira, e a exaustão vem no fim. Nos outros, não nele.", "O bracelete e a bolsa nasceram no dia em que a máscara dele explodiu. O resto da história ainda não foi escrito."] }]
   },
   pietro: {
-    rpg: { raca: "?", idade: "?", profissao: "?" },
-    nome: "Pietro", sub: "Dono do Grimório dos Dois Céus", cor: "amarelo", arma: "grimorio_dois_ceus",
-    secoes: [{ titulo: "Sobre", paragrafos: ["História ainda não escrita."] }]
+    rpg: { raca: "?", idade: "?", profissao: "Taumaturgo" },
+    nome: "Pietro", sub: "Taumaturgo de Solaria", cor: "amarelo", arma: "grimorio_dois_ceus",
+    secoes: [{ titulo: "Sobre", paragrafos: ["Constrói máquinas movidas a mana.", "Cresceu na oficina dos pais, em Solaria. Foi lá que eles lhe entregaram um livro adormecido, que só acordou durante um eclipse, num templo em ruínas de Aurora: o Grimório dos Dois Céus."] }]
   },
   lumen: {
     rpg: { raca: "?", idade: "?", profissao: "Engenheiro" },
     nome: "Lumen", sub: "Engenheiro", cor: "azul", arma: "nanobos",
     secoes: [{ titulo: "Sobre", paragrafos: ["Veio de outra realidade, onde o NanoBo's já foi inventado. Não sabe lutar, então a arma luta de um jeito mais defensivo."] }]
+  },
+  samanta: {
+    rpg: { raca: "Humana (desde a travessia)", idade: "?", profissao: "Botanista" },
+    nome: "Samanta", sub: "Botanista", cor: "verde", arma: "relicario_verdejante", img: "assets/img/armas/relicario_verdejante.png",
+    secoes: [
+      { titulo: "História", paragrafos: [
+        "Samanta veio de outro mundo, onde era conhecida pela generosidade. Quando soube do período delicado que Nova Aurora vivia, decidiu ir ajudar. A travessia entre os mundos a deixou humana.",
+        "Em Nova Aurora, estuda plantas, alquimia e artes mágicas. Cuida da própria estufa, prepara poções medicinais e faz encantamentos de cura."
+      ] },
+      { titulo: "Arma: Relicário Verdejante", paragrafos: [
+        "Ela tinha uma única flor, e a usou para curar um desconhecido. Na estufa morta nasceu um broto, e o broto virou o cajado."
+      ] }
+    ]
+  },
+  bibi: {
+    rpg: { raca: "Humano", idade: "Aparenta 40 a 50", profissao: "Samurai" },
+    nome: "Bibi Altruísta", sub: "O Samurai das Flores", cor: "rosa", arma: "kaede_no_omoi", img: "assets/img/armas/kaede_no_omoi.png",
+    frase: "A jornada de Bibi não é recuperar o passado, e sim descobrir o que ainda pode florescer.",
+    info: [["Origem", "Shizunami, uma província costeira"], ["Mestre", "Miyamoto Musashi"]],
+    secoes: [
+      { titulo: "Shizunami e Kaede", paragrafos: [
+        "Bibi nunca desejou ser guerreiro. Em Shizunami, vivia da terra e do mar, e foi perto da floresta que conheceu Kaede, um espírito da natureza. Os dois se casaram e dividiram uma vida simples.",
+        "Essa paz acabou quando os capangas de Cornélia tomaram a região, descobriram quem Kaede era e a levaram. Bibi tentou reagir, mas não sabia lutar."
+      ] },
+      { titulo: "O discípulo de Musashi", paragrafos: [
+        "Quase morto e ainda agarrado à espada, foi encontrado por Miyamoto Musashi, que o ensinou a lutar e a não deixar a dor decidir quem ele se tornaria. Bibi treinava em segredo com duas lâminas: \"Porque talvez uma não seja suficiente para proteger tudo aquilo que amo.\"",
+        "Na hora da partida, o mestre lhe confiou uma antiga espada sua, que Bibi chamou de Tsugikage, a Sombra do Legado."
+      ] },
+      { titulo: "Kaede e Flora", paragrafos: [
+        "Anos depois, Bibi resgatou Kaede, mas o cativeiro e o veneno já a tinham enfraquecido. Viveram juntos o tempo que restava. Antes de morrer, ela lhe deu uma semente e um pedido: que a vida que nascesse dali fosse livre para ser ela mesma.",
+        "Da semente nasceu Flora. Ela não é Kaede que voltou, e sim uma nova existência. Foi Flora quem guiou Bibi até Nova Aurora."
+      ] },
+      { titulo: "Nova Aurora", paragrafos: [
+        "Bibi tinha deixado a guerra para trás, mas voltou a erguer a espada para proteger as pessoas que começavam a construir um lar ali. Com a madeira e os minerais que Flora oferecia, criou a Kaede no Omoi, Os Sentimentos de Kaede.",
+        "O tempo perto da essência de Kaede parou o seu envelhecimento: viveu muito mais do que aparenta, mas continua podendo se ferir, adoecer e morrer."
+      ] },
+      { titulo: "Armas", lista: [
+        "Kaede no Omoi, Os Sentimentos de Kaede: a katana rosada, na mão direita.",
+        "Tsugikage, Sombra do Legado: a lâmina curta e escura, segurada para trás na mão esquerda."
+      ] }
+    ]
+  },
+  arquimago: {
+    rpg: { raca: "?", idade: "?", profissao: "Arquimago" },
+    nome: "Arquimago", sub: "O portador das três orbes", cor: "azul", arma: "orbes_destino", img: "assets/img/armas/orbes_destino.png",
+    secoes: [
+      { titulo: "História", paragrafos: [
+        "Antes de as eras atuais começarem, os antigos círculos de magia dividiam o conhecimento em escolas separadas, por medo do que aconteceria se uma única mente reunisse todas elas. Os poucos que tentaram fundir o frio, o raio e o fogo tiveram o corpo partido pela própria energia.",
+        "Num vale de Nova Aurora, o Arquimago encontrou os três brigando por território e, com muita magia, selou todos no colar de metal negro que levava no pescoço. Desde então as três orbes giram em volta dele: Algor, o gelo que paralisa; Fulgor, a tempestade que rasga o céu; e Ardor, o fogo que reduz tudo a cinzas. Elas reconheceram nele o único portador capaz de suportar o peso da conjuração completa.",
+        "Cada vez que as esferas mudam de posição no ar, uma nova fórmula nasce, sem depender de preces ou aliados. O arsenal dele não existe para curar ou proteger ninguém na retaguarda, mas para apagar qualquer ameaça do mapa.",
+        "O preço desse domínio é o próprio vínculo: se um dia o colar for arrancado do seu pescoço, as três orbes se apagam e o silêncio retorna aos grimórios até que a relíquia volte às mãos de seu único dono."
+      ] }
+    ]
   },
   wosm: {
     rpg: { raca: "?", idade: "28", profissao: "Monge" },
@@ -943,7 +1115,7 @@ const FICHAS = {
         "A Arte Reativa: passiva com tempo de carga; prestando atenção no inimigo, esquiva e nega o 2º golpe. Pode ser ensinada.",
         "Ginga: posição de defesa que aumenta a defesa e o alcance, mas reduz o movimento pela metade.",
         "Meia Lua: giro com chute na têmpora, crítico, que joga o alvo para o lado com tontura e lentidão.",
-        "Fervor da Roda: quanto mais golpes seguidos, maior o dano do golpe especial, até 2x."
+        "Fervor da Roda: quanto mais golpes seguidos, maior o dano do golpe especial, até 1,3x."
       ] }
     ]
   },
