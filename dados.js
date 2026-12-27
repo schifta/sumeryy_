@@ -396,8 +396,8 @@ const SECOES_MAPA = [
         linhas: ["De linhagem vampírica, fugiu do reino levando um orbe de sangue no olho."] },
       { ficha: "aurel_veyr", nome: "Aurel Veyr", cor: "roxo", sub: "O Cavalheiro do Último Limiar",
         linhas: ["Feiticeiro ligado ao Arcano XIII que atravessou um ritual para este mundo."] },
-      { ficha: "draco", nome: "Draco", cor: "azul", sub: "Dragão do mar abissal", img: "assets/img/personagens/draco.png",
-        linhas: ["Cozinheiro apaixonado, detentor do tridente de Poseidon."] },
+      { ficha: "draco", nome: "Drago", cor: "azul", sub: "Dragão do mar abissal", img: "assets/img/personagens/draco.png",
+        linhas: ["Veio do reino de Drakomar, apaixonado pela cozinha dos humanos."] },
       { ficha: "gabriel", nome: "Gabriel", cor: "laranja", sub: "Anão fazendeiro (diz ele)", img: "assets/img/personagens/gabriel.png",
         linhas: ["Filho de um guerreiro anão. Carrega a foice de guerra do pai."] },
       { ficha: "vcp", nome: "VCP", cor: "vermelho", sub: "Ferreiro de fogo", img: "assets/img/personagens/vcp.png",
@@ -878,10 +878,11 @@ const FICHAS = {
   },
   draco: {
     rpg: { raca: "Dragão do mar abissal", idade: "?", profissao: "Cozinheiro" },
-    nome: "Draco", sub: "Dragão do mar abissal", cor: "azul", img: "assets/img/personagens/draco.png",
-    info: [["Detentor de", "Tridente de Poseidon"]],
-    secoes: [{ titulo: "História", paragrafos: [
-      "\"Sou um dragão do mar abissal que vive nos fundos do mar. Um certo dia apareceu um humano na minha vila: um vendedor de comida da superfície. Desde então fiquei apaixonado por cozinhar, testei muitas receitas e decidi explorar a superfície para aprender mais sobre os humanos e a comida. Fui principalmente para uma vila chamada Nova Aurora.\""
+    nome: "Drago", sub: "Dragão do mar abissal", cor: "azul", img: "assets/img/personagens/draco.png",
+    info: [["Origem", "Reino de Drakomar"]],
+    secoes: [{ titulo: "O Dragão do Abismo", paragrafos: [
+      "\"Sou um dragão do mar abissal e vivo nos fundos do mar, no reino de Drakomar. Um certo dia, apareceu um humano na minha vila: um vendedor de comida da superfície. Desde então, fiquei apaixonado por cozinhar. Testei muitas receitas e comecei a sonhar em explorar a superfície para aprender mais sobre os humanos e a comida deles.",
+      "Assim, parti para a superfície e cheguei a uma vila costeira chamada Nova Aurora. Carrego o meu próprio desejo: aprender os segredos da cozinha humana.\""
     ] }]
   },
   gabriel: {
