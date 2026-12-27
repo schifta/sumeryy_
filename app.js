@@ -171,7 +171,7 @@ function abrirWiki(id) {
       bal.st.map((r) => `<tr><td>${esc(r[1])}</td>${lv.map((l) => `<td class="num${l === nivel ? " on" : ""}">${BAL.unit(BAL.v(r[0], l), r[2])}</td>`).join("")}</tr>`).join("") +
       (bal.fx.length ? `<tr><th colspan="6" class="fixo">Iguais em todo nível</th></tr>` + bal.fx.map((r) =>
         `<tr><td>${esc(r[1])}</td><td class="num" colspan="5">${BAL.unit(BAL.v(r[0], 1), r[2])}</td></tr>`).join("") : "") +
-      `</table></div><p class="nota">Valores atuais da configuração do mod (11/12). O admin pode mudar em jogo com /schiftaswords.</p>`;
+      `</table></div><p class="nota">Valores atuais da configuração do mod (27/12). O admin pode mudar em jogo com /schiftaswords.</p>`;
     html += `<h4>Como sobe de nível</h4><p>${esc(bal.how)}</p>`;
   } else if (arma.numeros.length) {
     html += `<h4>Números</h4><table><tr><th></th><th class="num">Nível 1</th><th class="num">Nível 5</th></tr>` +
